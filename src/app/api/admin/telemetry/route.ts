@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   // Opcional: valida se ADMIN_SECRET foi fornecido, ou libera se origin for localhost
   const url = new URL(req.url);
-  const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  const isLocal = process.env.NODE_ENV !== "production" && (url.hostname === "localhost" || url.hostname === "127.0.0.1");
   if (!isLocal && !autorizadoAdmin(req)) {
     return NextResponse.json({ erro: "nao-autorizado" }, { status: 401 });
   }

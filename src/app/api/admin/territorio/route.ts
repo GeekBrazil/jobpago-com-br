@@ -7,8 +7,12 @@ export const dynamic = "force-dynamic";
 let cnpjPool: Pool | null = null;
 function getCnpjPool(): Pool {
   if (!cnpjPool) {
+    const connectionString = process.env.CNPJ_DATABASE_URL;
+    if (!connectionString) {
+      throw new Error("CNPJ_DATABASE_URL não definida no ambiente.");
+    }
     cnpjPool = new Pool({
-      connectionString: process.env.CNPJ_DATABASE_URL || "postgresql://postgres:postgres_secure_pass_123@localhost:5432/cnpj_nacional",
+      connectionString,
       max: 5,
       idleTimeoutMillis: 10000,
     });
@@ -18,7 +22,8 @@ function getCnpjPool(): Pool {
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const isLocal = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  // Só em desenvolvimento: o hostname vem do cabeçalho Host (forjável), nunca confiar em produção.
+  const isLocal = process.env.NODE_ENV !== "production" && (url.hostname === "localhost" || url.hostname === "127.0.0.1");
   if (!isLocal && !autorizadoAdmin(req)) {
     return NextResponse.json({ erro: "nao-autorizado" }, { status: 401 });
   }
@@ -28,7 +33,12 @@ export async function GET(req: Request) {
   const latParam = parseFloat(url.searchParams.get("lat") || "");
   const lonParam = parseFloat(url.searchParams.get("lon") || "");
 
-  const pool = getCnpjPool();
+  let pool: Pool;
+  try {
+    pool = getCnpjPool();
+  } catch {
+    return NextResponse.json({ erro: "sem-banco" }, { status: 503 });
+  }
 
   if (url.searchParams.get("mode") === "heatmap") {
     try {
