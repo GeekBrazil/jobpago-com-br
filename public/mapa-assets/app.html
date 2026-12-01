@@ -1,0 +1,530 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de Apoio Territorial · JobPago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/mapa-assets/vendor/leaflet.css">
+<style>
+:root{--bg:#090c10;--surf:#0f141c;--surf2:#151c27;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--tx:#f1f5f9;--mut:#8b97ab;--am:#f5a524;--ok:#34d399;--cy:#38bdf8;--mono:"JetBrains Mono",ui-monospace,monospace;--sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--tx)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hero-map{position:relative;width:100%;height:calc(100vh - 58px);min-height:560px;overflow:hidden;border-bottom:1px solid var(--line2);transition:height .28s cubic-bezier(.22,1,.36,1)}
+.hero-map.recolhido{height:44vh;min-height:280px}
+.hero-map #map{width:100%;height:100%;background:#090c10}
+
+/* Painel flutuante estilo instrumento cartográfico */
+.hud{position:absolute;top:14px;left:14px;z-index:900;width:392px;max-width:calc(100vw - 28px);max-height:calc(100% - 68px);display:flex;flex-direction:column;background:var(--surf);border:1px solid var(--line2);border-radius:14px;box-shadow:0 20px 48px rgba(0,0,0,.62);overflow:hidden}
+.hud.min{width:auto;max-height:none}.hud.min .hud-body,.hud.min .hud-foot{display:none}
+.hud-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#0b0f15}
+.hud-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.hud-title i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(52,211,153,.16)}
+.hud-body{overflow-y:auto;display:flex;flex-direction:column}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);background:#0b0f15}
+.tabs button{padding:10px;border:0;background:transparent;color:var(--mut);font:inherit;font-weight:700;font-size:12px;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.tabs button.on{color:var(--tx);border-color:var(--am)}
+.in{padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.row{display:flex;gap:7px;align-items:center}.row>*{flex:1;min-width:0}
+.in input,.in select{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;font-size:13px;transition:border-color .15s}
+.in input:focus,.in select:focus{outline:none;border-color:var(--am)}
+.mini{padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--surf2);color:var(--tx);font:inherit;font-size:12px;font-weight:700;cursor:pointer;flex:0 0 auto;white-space:nowrap;transition:border-color .15s,background .15s}
+.mini:hover{border-color:rgba(255,255,255,.32);background:#1b2432}.mini.am{background:var(--am);color:#140e00;border-color:var(--am)}.mini:disabled{opacity:.45;cursor:default}
+.btn-full{width:100%;padding:9px 12px;border-radius:9px;border:0;background:var(--am);color:#140e00;font:inherit;font-size:13px;font-weight:800;cursor:pointer;letter-spacing:-.01em;transition:filter .15s}
+.btn-full:hover{filter:brightness(1.07)}.btn-full:disabled{opacity:.5;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--mut);cursor:pointer;user-select:none;transition:all .15s}
+.chip.on{color:var(--tx);border-color:var(--c,var(--am));background:color-mix(in srgb,var(--c,var(--am)) 14%,var(--bg))}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--c,var(--am))}
+.checks{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut)}
+.checks label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.checks input{width:auto;accent-color:var(--am)}
+.cnt{font-size:12px;color:var(--mut);line-height:1.4;font-variant-numeric:tabular-nums}
+.hud-foot{padding:9px 14px;border-top:1px solid var(--line);background:#0b0f15;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cob{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line)}.cob>div{flex:1;min-width:0}.cob b{font-size:13px;display:block}.cob span{font-size:11.5px;color:var(--mut)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.bar{height:4px;border-radius:9px;background:var(--bg);margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--am)}
+#fila{font-size:12px;color:var(--am);min-height:16px}
+.cob-list{max-height:280px;overflow-y:auto}
+
+/* Barra de recolher/esticar no rodapé do mapa */
+.map-footer{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:910;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--surf);border:1px solid var(--line2);box-shadow:0 12px 32px rgba(0,0,0,.6)}
+.map-footer span{font-size:12px;color:#cbd5e1;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-footer button{border:0;background:var(--am);color:#140e00;font:inherit;font-size:12px;font-weight:800;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+
+/* Segunda dobra: Ficha da empresa selecionada + Tabela operacional */
+.dobra2{max-width:1380px;margin:0 auto;padding:16px 20px 72px}
+.detalhe{display:none;scroll-margin-top:76px;margin-bottom:20px;padding:16px 20px;border-radius:14px;border:1px solid rgba(245,165,36,.38);background:var(--surf);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.detalhe.on{display:block;animation:cardFocus .7s ease-out}@keyframes cardFocus{0%{box-shadow:0 0 0 3px rgba(245,165,36,.75),0 16px 40px rgba(0,0,0,.35)}100%{box-shadow:0 16px 40px rgba(0,0,0,.35)}}
+.skel-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pulse-dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--am);flex:0 0 auto}
+.pulse-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--am);animation:ringPulse 1.5s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes ringPulse{0%{transform:scale(.7);opacity:.85}100%{transform:scale(2.1);opacity:0}}
+.skel-bar{height:2px;width:100%;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;margin-top:10px}
+.skel-bar i{display:block;height:100%;width:0;background:var(--am);animation:progFill .45s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes progFill{0%{width:12%}70%{width:84%}100%{width:96%}}
+.skel-line{height:12px;border-radius:6px;background:linear-gradient(90deg,#121821 0%,#1c2533 50%,#121821 100%);background-size:200% 100%;animation:skelSweep 1.35s ease-in-out infinite}
+@keyframes skelSweep{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.det-reveal .det-top,.det-reveal .det-box{opacity:0;transform:translateY(8px);animation:cardReveal .26s cubic-bezier(.22,1,.36,1) forwards}
+.det-reveal .det-box:nth-child(1){animation-delay:.05s}.det-reveal .det-box:nth-child(2){animation-delay:.10s}.det-reveal .det-box:nth-child(3){animation-delay:.15s}
+@keyframes cardReveal{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pulse-dot::after,.skel-line,.det-reveal .det-top,.det-reveal .det-box{animation:none;opacity:1;transform:none}}
+.det-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.det-kicker{font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--am);margin-bottom:4px}
+.det-top h3{margin:0;font-size:clamp(19px,2.4vw,24px);font-weight:800;letter-spacing:-.02em}
+.det-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.det-box{padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.det-box h4{margin:0 0 10px;font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.det-box p{margin:5px 0;font-size:13px;line-height:1.45;color:#e2e8f0}
+.det-box .mut{color:var(--mut);font-size:12px}
+
+.d2-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.d2-head h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}.d2-sub{font-size:13px;color:var(--mut);margin-top:3px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--mut);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.pill.on{background:rgba(245,165,36,.14);color:var(--am);border-color:rgba(245,165,36,.45)}
+.tbl-wrap{border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--surf)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;padding:11px 14px;background:#0b0f15;color:var(--mut);font-family:var(--mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:hover td{background:rgba(255,255,255,.025)}
+.tag{display:inline-block;padding:2px 7px;border-radius:5px;font-family:var(--mono);font-size:11px;font-weight:500;background:rgba(255,255,255,.06);color:#cbd5e1;margin:2px 4px 2px 0}
+.tag.e{background:rgba(52,211,153,.14);color:#34d399}.tag.r{background:rgba(56,189,248,.14);color:#38bdf8}.tag.b{background:rgba(245,165,36,.14);color:#f5a524}.tag.c{background:rgba(148,163,184,.12);color:#94a3b8}
+.acoes{display:flex;flex-wrap:wrap;gap:5px}
+.acoes a,.acoes button{padding:5px 9px;border-radius:7px;border:1px solid var(--line2);background:var(--bg);color:var(--tx);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;transition:border-color .15s,color .15s}
+.acoes a:hover,.acoes button:hover{border-color:var(--am);color:var(--am)}
+.acoes .save{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.38);color:#34d399}
+.socios-txt{font-size:12px;color:#cbd5e1;margin-top:5px;line-height:1.4}
+
+.modal-bg{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.76);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex}
+.modal{width:100%;max-width:520px;background:var(--surf);border:1px solid var(--line2);border-radius:14px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.75)}
+.modal h3{margin:0 0 6px;font-size:17px;font-weight:800}.modal p{margin:0 0 12px;font-size:12.5px;color:var(--mut)}
+.modal label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+.modal input{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;font-size:13px}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:760px){.hud{width:calc(100vw - 24px);left:12px;top:12px}.map-footer span{display:none}.tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl tr{border-bottom:1px solid var(--line);padding:8px 0}.tbl td{border:0;padding:5px 12px}}
+</style></head><body>
+<header class="top" id="topBar"></header>
+
+<section class="hero-map" id="hero">
+ <div id="map"></div>
+ <aside class="hud" id="hud">
+  <div class="hud-head">
+   <span class="hud-title"><i></i>Inteligência Territorial</span>
+   <div style="display:flex;gap:6px">
+    <button class="mini" id="gps" title="Centralizar na minha localização">GPS</button>
+    <button class="mini" id="toggleHud">Recolher</button>
+   </div>
+  </div>
+  <div class="hud-body">
+   <div class="tabs"><button id="t1" class="on">Busca & Filtros</button><button id="t2" style="display:none">Cobertura Brasil</button></div>
+   <div class="in" id="p1">
+    <div class="row">
+     <select id="uf" style="flex:0 0 74px"></select>
+     <input id="mun" type="search" placeholder="Município (ex: Aquiraz)">
+    </div>
+    <input id="q" type="search" placeholder="Empresa, CNPJ, rua ou bairro (ex: Aquiraz motos)">
+    <input id="socio" type="search" placeholder="Nome do sócio (aproximado)">
+    <div class="row">
+     <button class="btn-full" id="btnDb">Buscar no Banco (CNPJ + Sócios)</button>
+     <button class="mini" id="btnLimpar" style="display:none">Limpar</button>
+    </div>
+    <div id="reversoBox" style="display:none;border-top:1px solid var(--line);padding-top:8px;margin-top:2px;flex-direction:column;gap:6px">
+     <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em">Reverso · Ponto do Google Maps</span>
+      <button class="mini" id="btnGoogleLado" title="Abrir Google Maps acoplado na metade direita da tela">Google ao lado</button>
+     </div>
+     <div class="row">
+      <input id="gPointUrl" type="search" placeholder="Cole link do Google Maps ou lat, lon">
+      <button class="mini am" id="btnGooglePonto">Achar</button>
+     </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="checks">
+     <label><input id="exato" type="checkbox"> Só exato/rua</label>
+     <label><input id="via" type="checkbox"> Só rodovia</label>
+     <label><input id="mei" type="checkbox" checked> Incluir MEI</label>
+    </div>
+    <div class="cnt" id="cnt"></div>
+   </div>
+   <div class="in" id="p2" style="display:none">
+    <div class="row"><select id="uf2"></select><select id="fs"><option value="nao">Não rastreados</option><option value="p">Parciais</option><option value="c">Completos</option><option value="todos">Todos</option></select></div>
+    <div class="row"><button class="mini am" id="todos">Rastrear visíveis (até 50)</button><button class="mini" id="canc">Cancelar fila</button></div>
+    <div class="cnt" id="cnt2"></div><div id="fila"></div>
+    <div class="cob-list" id="listaCob"></div>
+   </div>
+  </div>
+  <div class="hud-foot">
+   <span class="cnt mono" id="hudStatus">Pronto</span>
+   <button class="mini am" id="goD2">Tabela e Ficha ↓</button>
+  </div>
+ </aside>
+ <div class="map-footer">
+  <span id="mfSel">Clique em um pino ou empresa para ver sócios e telefones</span>
+  <button id="btnRecolherMap">Recolher mapa · Ver detalhes ↑</button>
+ </div>
+</section>
+
+<section class="dobra2" id="dobra2">
+ <div class="detalhe" id="detalheCard"></div>
+ <div class="d2-head">
+  <div>
+   <h2 id="d2Title">Empresas & Enriquecimento Google</h2>
+   <div class="d2-sub" id="d2Sub">Pesquise por empresa, CNPJ, rua ou sócio no painel acima e atualize coordenadas direto do Google Maps.</div>
+  </div>
+  <div class="pills" id="precPills">
+   <button class="pill on" data-p="all">Todas</button>
+   <button class="pill" data-p="e">Exato</button>
+   <button class="pill" data-p="r">Na rua</button>
+   <button class="pill" data-p="b">Bairro</button>
+   <button class="pill" data-p="c">Sem pino</button>
+   <select id="ordem" class="pill" style="color:var(--tx)">
+    <option value="padrao">Ordem padrão / GPS</option>
+    <option value="nome">Nome A–Z</option>
+    <option value="prec">Maior precisão</option>
+   </select>
+  </div>
+ </div>
+ <div class="tbl-wrap">
+  <table class="tbl">
+   <thead><tr><th>Empresa / CNPJ</th><th>Endereço & Precisão</th><th>Sócios / CNAE</th><th>Google & Ações</th></tr></thead>
+   <tbody id="tbody"></tbody>
+  </table>
+ </div>
+</section>
+
+<div class="modal-bg" id="modalBg">
+ <div class="modal">
+  <h3 id="mTitle">Atualizar empresa com Google</h3>
+  <p id="mSub">Busque no Google Maps, copie o link da barra de endereço (ou lat, lon) e cole abaixo para salvar como Exato no banco.</p>
+  <div style="display:flex;gap:8px;margin-bottom:8px">
+   <a class="mini" id="mLinkMaps" target="_blank" rel="noopener">Abrir Google Maps</a>
+   <a class="mini" id="mLinkSearch" target="_blank" rel="noopener">Buscar no Google</a>
+  </div>
+  <label>Link do Google Maps ou Coordenadas (lat, lon)</label>
+  <input id="mUrl" class="mono" placeholder="https://www.google.com/maps/place/.../@-3.9012,-38.3915,17z">
+  <div class="row" style="margin-top:8px">
+   <div><label>Telefone</label><input id="mTel" placeholder="(85) 99999-9999"></div>
+   <div><label>Bairro</label><input id="mBairro" placeholder="Bairro"></div>
+  </div>
+  <div class="row" style="margin-top:8px">
+   <div><label>Logradouro</label><input id="mLog" placeholder="Rua / Av"></div>
+   <div style="flex:0 0 110px"><label>Número</label><input id="mNum" placeholder="Nº"></div>
+  </div>
+  <div id="mMsg" style="font-size:12px;margin-top:10px;color:var(--am)"></div>
+  <div class="modal-foot">
+   <button class="mini" id="mClose">Cancelar</button>
+   <button class="mini am" id="mSave">Salvar no banco</button>
+  </div>
+ </div>
+</div>
+
+<script src="/mapa-assets/vendor/leaflet.js"></script><script>
+window.TIPOS={posto:{n:"Posto",c:"#f5a524",ic:""},hospedagem:{n:"Hospedagem",c:"#38bdf8",ic:""},alimentacao:{n:"Alimentação",c:"#fb7185",ic:""},auto:{n:"Auto e moto",c:"#a78bfa",ic:""},comercio:{n:"Comércio",c:"#34d399",ic:""},turismo:{n:"Turismo",c:"#22d3ee",ic:""},lazer:{n:"Lazer",c:"#facc15",ic:""},servicos:{n:"Serviços",c:"#94a3b8",ic:""},saude:{n:"Saúde",c:"#f472b6",ic:""},ensino:{n:"Ensino",c:"#fdba74",ic:""}};
+window.PREC={e:["Localização exata","Coordenada confirmada"],r:["Localização na rua","Rua achada no OpenStreetMap"],b:["Aproximada no bairro","Posição média do bairro"],c:["Só a cidade","Sem pino no mapa até confirmar"]};
+window.topo=function(){
+  const brand = new URLSearchParams(location.search).get("brand") || "jobpago";
+  const isAlan = brand === "allancandido";
+  document.getElementById("topBar").innerHTML = isAlan
+    ? `<div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;background:#0b0f15;border-bottom:1px solid rgba(255,255,255,.1)"><a href="/pt" style="font-weight:800;font-size:16px;color:#f1f5f9;text-decoration:none">allancandido<span style="color:#f5a524">.com</span> <span style="font-weight:500;color:#8b97ab;font-size:12px">· Prospecção Territorial B2B</span></a><div style="display:flex;gap:12px;align-items:center"><a href="/pt/novos-negocios" style="color:#8b97ab;font-size:13px;text-decoration:none">Novos Negócios</a><a href="/pt/assinar" style="background:#f5a524;color:#140e00;font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:8px;text-decoration:none">Acesso PRO</a></div></div>`
+    : `<div style="display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;background:#0b0f15;border-bottom:1px solid rgba(255,255,255,.1)"><a href="/" style="font-weight:800;font-size:16px;color:#f1f5f9;text-decoration:none">Job<span style="color:#f5a524">Pago</span> <span style="font-weight:500;color:#8b97ab;font-size:12px">· Mapa de Apoio & Parceiros</span></a><div style="display:flex;gap:12px;align-items:center"><a href="/parceiros" style="color:#8b97ab;font-size:13px;text-decoration:none">Parceiros</a><a href="/cadastrar" style="background:#f5a524;color:#140e00;font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:8px;text-decoration:none">Cadastrar negócio</a></div></div>`;
+};
+</script><script>
+topo("mapa");
+const $=id=>document.getElementById(id),esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const map=L.map("map",{preferCanvas:true,zoomControl:false}).setView([-3.90,-38.39],12);
+L.control.zoom({position:"bottomright"}).addTo(map);
+const rua=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"© Esri"}).addTo(map);
+const sat=L.layerGroup([L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"© Esri · Maxar"}),L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:18})]);
+L.control.layers({"Ruas":rua,"Satélite":sat},null,{position:"topright"}).addTo(map);
+
+const ativos=new Set(Object.keys(TIPOS));
+let IS_ADMIN=false,IS_PRO=false;const IS_ALAN=new URLSearchParams(location.search).get("brand")==="allancandido";
+let MUN={},COB={},DATA=[],DB_RES=null,GOOGLE_PONTO=null,UFATUAL="CE",aba=1,JOBS={atual:null,fila:[],jobs:{}},MEU=null,FILTRO_P="all",EDIT_ITEM=null;
+const camadaCob=L.layerGroup().addTo(map),camadaLugares=L.layerGroup().addTo(map),camadaEu=L.layerGroup().addTo(map),camadaGoogle=L.layerGroup().addTo(map);
+const STC={c:["Completo","#34d399"],p:["Parcial","#f5a524"],n:["Não rastreado","#64748b"]};
+const st=c=>COB[c]?COB[c].s:"n";
+const normTxt=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function distM(a,b){const x=(a[0]-b[0])*111000,y=(a[1]-b[1])*111000*Math.cos(a[0]*Math.PI/180);return Math.hypot(x,y)}
+function fmtCnpj(c){c=String(c||"").replace(/\D/g,"");return c.length===14?c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5"):c}
+function limpaMei(s){return String(s||"").replace(/^\d{2}\.\d{3}\.\d{3}\s+/,"").trim()}
+function googleSearchUrl(p){const nm=limpaMei(p.fantasia||p.n);return "https://www.google.com/search?q="+encodeURIComponent(p.fantasia?`"${nm}" ${p.m||""} ${p.uf||UFATUAL}`:`"${nm}" ${p.cnpj||p.m||""}`.trim())}
+function googleMapsUrl(p){const end=[p.logradouro,p.numero,p.bairro||p.b,p.m,p.uf||UFATUAL].filter(Boolean).join(" ");const nm=limpaMei(p.fantasia||p.n);return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.fantasia?`${nm} ${end}`:(end||`${nm} ${p.m||""}`))}
+function waDigits(t){let d=String(t||"").replace(/\D/g,"");if(d.length===10&&/^[6-9]/.test(d[2]))d=d.slice(0,2)+"9"+d.slice(2);return d}
+
+for(const[k,t]of Object.entries(TIPOS)){
+ const e=document.createElement("span");e.className="chip on";e.style.setProperty("--c",t.c);
+ e.innerHTML=`<i></i>${t.n}`;
+ e.onclick=()=>{ativos.has(k)?ativos.delete(k):ativos.add(k);e.classList.toggle("on");desenhar()};
+ $("chips").appendChild(e);
+}
+
+$("toggleHud").onclick=()=>{$("hud").classList.toggle("min");$("toggleHud").textContent=$("hud").classList.contains("min")?"Filtros":"Recolher"};
+$("goD2").onclick=()=>setMapaRecolhido(true,true);
+function focarCard(el){
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function setMapaRecolhido(rec,rolar=false){
+ $("hero").classList.toggle("recolhido",rec);
+ if(rec){$("hud").classList.add("min");$("toggleHud").textContent="Filtros"}
+ $("btnRecolherMap").textContent=rec?"Esticar mapa · Tela cheia ↓":"Recolher mapa · Ver detalhes ↑";
+ setTimeout(()=>{map.invalidateSize();if(rec&&rolar)window.scrollTo({top:0,behavior:"smooth"})},310);
+}
+$("btnRecolherMap").onclick=()=>setMapaRecolhido(!$("hero").classList.contains("recolhido"));
+function setAba(n){aba=n;$("t1").classList.toggle("on",n==1);$("t2").classList.toggle("on",n==2);$("p1").style.display=n==1?"":"none";$("p2").style.display=n==2?"":"none";n==1?desenhar():listaCob()}
+$("t1").onclick=()=>setAba(1);$("t2").onclick=()=>setAba(2);
+
+async function selecionarEmpresa(p,recolher=false){
+ $("mfSel").textContent=`Selecionada: ${p.n}`;
+ const card=$("detalheCard");
+ card.classList.remove("on","det-reveal");
+ void card.offsetWidth;
+ card.classList.add("on");
+ card.innerHTML=`
+  <div class="det-top" style="border-bottom-color:var(--line)">
+   <div>
+    <div class="skel-head"><span class="pulse-dot"></span><span class="det-kicker" style="margin:0">Receita Federal · Carregando sócios e contatos</span></div>
+    <h3>${esc(p.n)}</h3>
+    <div class="skel-bar"><i></i></div>
+   </div>
+  </div>
+  <div class="det-grid">
+   <div class="det-box"><h4>Sócios</h4><div class="skel-line" style="width:72%;margin-bottom:8px"></div><div class="skel-line" style="width:48%"></div></div>
+   <div class="det-box"><h4>Contato Direto</h4><div class="skel-line" style="width:58%;margin-bottom:8px"></div><div class="skel-line" style="width:66%"></div></div>
+   <div class="det-box"><h4>Endereço & CNAE</h4><div class="skel-line" style="width:84%;margin-bottom:8px"></div><div class="skel-line" style="width:54%"></div></div>
+  </div>`;
+ if(recolher){setMapaRecolhido(true,false);setTimeout(()=>focarCard(card),90)}
+ const [r]=await Promise.all([api("/api/mapa/empresa",{cnpj:p.cnpj,id:p.id}),new Promise(res=>setTimeout(res,460))]);
+ if(!r.ok||!r.item){card.innerHTML=`<div class="det-top"><div><h3>${esc(p.n)}</h3><div class="mut">${esc(r.erro||"Sem detalhes adicionais no banco.")}</div></div></div>`;return}
+ const d=r.item;
+ const pr=PREC[p.p]||PREC.c;
+ const end=[d.logradouro,d.numero,d.complemento,d.bairro,d.cep?`CEP ${d.cep}`:"",`${d.m}/${d.uf}`].filter(Boolean).join(", ");
+ const telDigits=(d.telefone||"").replace(/\D/g,"");
+ const waTel=waDigits(d.telefone);
+ const cap=d.capital!=null?`R$ ${Number(d.capital).toLocaleString("pt-BR",{minimumFractionDigits:2})}`:"—";
+ const ctaHref=IS_ALAN?"/pt/assinar":"/parceiros";
+ const ctaTxt=IS_ALAN?"Desbloquear Sócios e WhatsApp (PRO)":"Sou o dono · Reivindicar lugar";
+ const socHtml=d.restrito
+  ?`<p class="mut">${d.socios_count?`${d.socios_count} sócio(s) registrado(s) na Receita.`:"Dados de QSA/sócios protegidos."}</p><p style="margin-top:8px"><a class="mini am" style="display:inline-block;text-decoration:none" href="${ctaHref}" target="_top">${ctaTxt}</a></p>`
+  :((d.socios&&d.socios.length)?d.socios.map(s=>`<p><b>${esc(s.nome)}</b><br><span class="mut">${esc(s.qual||"Sócio")}${s.entrada?` · entrada ${esc(s.entrada)}`:""}${s.faixa?` · faixa ${esc(s.faixa)}`:""}</span></p>`).join(""):`<p class="mut">Sem sócios cadastrados (EI / MEI individual ou sem QSA na base).</p>`);
+ card.classList.add("det-reveal");
+ card.innerHTML=`
+  <div class="det-top">
+   <div>
+    <div class="det-kicker">Ficha cadastral & inteligência local</div>
+    <h3>${esc(d.n)}</h3>
+    <div style="margin-top:4px;font-size:13px;color:var(--mut)">${esc(d.razao)}${d.cnpj?` · <span class="mono">${fmtCnpj(d.cnpj)}</span>`:""}</div>
+    <div style="margin-top:8px"><span class="tag ${p.p}">${pr[0]}</span>${d.natureza?`<span class="tag">${esc(d.natureza)}</span>`:""}${d.abertura?`<span class="tag">Abertura ${esc(d.abertura)}</span>`:""}<span class="tag">Capital ${cap}</span></div>
+   </div>
+   <div class="acoes">
+    ${d.lat!=null?`<button onclick="focar(${d.lat},${d.lon},'${esc(d.n)}')">Ver no mapa</button>`:""}
+    <a href="${googleSearchUrl(d)}" target="_blank" rel="noopener">Google</a>
+    <a href="${googleMapsUrl(d)}" target="_blank" rel="noopener">Google Maps</a>
+    ${IS_ADMIN?`<button class="save" id="detEditBtn">Atualizar c/ Google</button>`:``}
+    <button onclick="$('detalheCard').classList.remove('on')">Fechar</button>
+   </div>
+  </div>
+  <div class="det-grid">
+   <div class="det-box">
+    <h4>Sócios (${d.socios.length})</h4>
+    ${socHtml}
+   </div>
+   <div class="det-box">
+    <h4>Contato Direto</h4>
+    <p><b>Telefone:</b> ${d.telefone?`<a class="mono" href="tel:${telDigits}" style="color:var(--am);text-decoration:none">${esc(d.telefone)}</a>`:"<span class='mut'>Não informado</span>"}</p>
+    ${waTel.length>=10?`<p><a href="https://wa.me/55${waTel}" target="_blank" rel="noopener" style="color:var(--ok);text-decoration:none;font-size:12px;font-weight:700">Abrir WhatsApp (+55 ${waTel})</a></p>`:""}
+    <p><b>E-mail:</b> ${d.email?`<a href="mailto:${esc(d.email)}" style="color:#cbd5e1">${esc(d.email)}</a>`:"<span class='mut'>Não informado</span>"}</p>
+   </div>
+   <div class="det-box">
+    <h4>Endereço & CNAE</h4>
+    <p>${esc(end)}</p>
+    <p class="mut" style="margin-top:6px"><span class="mono">${esc(d.cnae)}</span> · ${esc(d.cnae_desc||"—")}</p>
+   </div>
+  </div>`;
+ if($("detEditBtn"))$("detEditBtn").onclick=()=>abrirModal(Object.assign({},p,d));
+ if(recolher)setTimeout(()=>focarCard(card),320);
+}
+
+function pop(p){
+ const t=TIPOS[p.g]||{ic:"",n:p.cnae_desc||"Empresa",c:"#38bdf8"};
+ const pr=PREC[p.p]||PREC.c;
+ const end=[p.logradouro,p.numero,p.bairro||p.b,p.m].filter(Boolean).join(", ");
+ const gq=encodeURIComponent(`${p.n} ${p.m||""} ${p.uf||UFATUAL}`.trim());
+ const pj=JSON.stringify(p).replace(/'/g,"&#39;");
+ return `<div class="pop"><b>${esc(p.n)}</b><div class="m">${esc(t.n)} · ${esc(end||p.m)}</div><span class="st ${p.p==="e"||p.p==="r"?"cad":""}">${pr[0]}</span><div style="display:flex;gap:6px;margin-top:8px"><a class="b" style="flex:1;margin:0" href="#" onclick='selecionarEmpresa(${pj},true);return false'>Ver sócios e ficha</a><a class="b" style="flex:1;margin:0;background:#1e293b;color:#fff" href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank">Google Maps</a></div></div>`;
+}
+
+function getListaAtual(){
+ if(DB_RES)return DB_RES.slice();
+ const q=normTxt($("q").value.trim()),mun=normTxt($("mun").value.trim()),v=$("via").checked,ex=$("exato").checked,mei=$("mei").checked;
+ return DATA.filter(p=>ativos.has(p.g)&&(!v||p.via)&&(!ex||p.p==="e"||p.p==="r")&&(mei||!p.mei)&&(!mun||normTxt(p.m).includes(mun))&&(!q||normTxt(p.n).includes(q)||normTxt(p.m).includes(q)||normTxt(p.b).includes(q)||String(p.id).includes(q)));
+}
+
+function desenhar(){
+ const base=getListaAtual();
+ const ord=$("ordem").value;
+ let f=base.filter(p=>FILTRO_P==="all"||p.p===FILTRO_P);
+ if(ord==="nome")f.sort((a,b)=>a.n.localeCompare(b.n));
+ else if(ord==="prec"){const w={e:0,r:1,b:2,c:3};f.sort((a,b)=>(w[a.p]??9)-(w[b.p]??9))}
+ else if(MEU)f.sort((a,b)=>(a.lat==null?1e9:distM(MEU,[a.lat,a.lon]))-(b.lat==null?1e9:distM(MEU,[b.lat,b.lon])));
+
+ camadaLugares.clearLayers();const pts=[],vistos={};
+ f.forEach(p=>{
+  if(p.lat==null)return;
+  const k=p.lat.toFixed(5)+","+p.lon.toFixed(5);const idx=vistos[k]=(vistos[k]||0)+1;
+  let la=p.lat,lo=p.lon;
+  if(idx>1){const ang=idx*2.39996,r=0.00009*Math.sqrt(idx);la+=Math.sin(ang)*r;lo+=Math.cos(ang)*r}
+  const b=p.p==="b";const cor=(TIPOS[p.g]&&TIPOS[p.g].c)||"#38bdf8";
+  camadaLugares.addLayer(L.circleMarker([la,lo],{radius:b?4:6,weight:b?1:1.5,dashArray:b?"2":null,color:b?"#eef1f6":"#090c10",fillColor:cor,fillOpacity:b?.45:.95}).on("click",()=>selecionarEmpresa(p,false)).bindPopup(()=>pop(p),{maxWidth:290}));
+  pts.push([la,lo]);
+ });
+
+ const sem=f.filter(p=>p.lat==null).length;
+ $("cnt").textContent=DB_RES?`Busca no banco: ${f.length} resultado(s) · ${f.length-sem} no mapa`:`${f.length.toLocaleString("pt-BR")} lugares · ${(f.length-sem).toLocaleString("pt-BR")} no mapa`+(sem?` · ${sem} sem pino`:"");
+ $("hudStatus").textContent=`${f.length.toLocaleString("pt-BR")} exibidos`;
+ $("goD2").textContent=`Tabela e Ficha (${Math.min(f.length,250)}${f.length>250?"+":""}) ↓`;
+ $("d2Title").textContent=DB_RES?`Resultados da busca cirúrgica (${f.length})`:`Empresas de ${UFATUAL} (${f.length.toLocaleString("pt-BR")})`;
+ renderTabela(f);
+ if((DB_RES||$("q").value.trim()||$("mun").value.trim())&&pts.length&&pts.length<=300)map.fitBounds(pts,{maxZoom:15,padding:[40,40]});
+}
+
+function renderTabela(f){
+ const slice=f.slice(0,250);
+ if(!slice.length){$("tbody").innerHTML=`<tr><td colspan="4" style="text-align:center;color:var(--mut);padding:28px">Nenhum resultado com os filtros atuais. Use <b>Buscar no Banco (CNPJ + Sócios)</b> acima.</td></tr>`;return}
+ $("tbody").innerHTML=slice.map((p,i)=>{
+  const pr=PREC[p.p]||PREC.c;const t=TIPOS[p.g]||{ic:"",n:p.cnae_desc||"Empresa"};
+  const end=[p.logradouro,p.numero,p.bairro||p.b,p.m?`${p.m}/${p.uf||UFATUAL}`:""].filter(Boolean).join(" · ");
+  const dm=p.dist_m!=null?p.dist_m:(GOOGLE_PONTO&&p.lat!=null?distM([GOOGLE_PONTO.lat,GOOGLE_PONTO.lon],[p.lat,p.lon]):(MEU&&p.lat!=null?distM(MEU,[p.lat,p.lon]):null));
+  const ds=dm!=null?(dm<1000?` · <b class="mono">${Math.round(dm)} m</b>`:` · <b class="mono">${(dm/1000).toFixed(1)} km</b>`):"";
+  const soc=(p.socios||[]).map(s=>`${esc(s.nome)} <span style="color:var(--mut)">(${esc(s.qual||"Sócio")})</span>`).join("<br>");
+  return `<tr>
+   <td><b>${esc(p.n)}</b>${p.razao&&p.razao!==p.n?`<div style="font-size:11.5px;color:var(--mut)">${esc(p.razao)}</div>`:""}<div style="margin-top:4px">${p.cnpj?`<span class="tag">${fmtCnpj(p.cnpj)}</span>`:""}${p.mei?'<span class="tag">MEI</span>':""}${p.telefone?`<span class="tag">${esc(p.telefone)}</span>`:""}</div></td>
+   <td><div>${esc(end||p.m)}</div><div style="margin-top:5px"><span class="tag ${p.p}">${pr[0]}</span>${ds}</div></td>
+   <td><div style="font-size:12px">${esc(t.n)}${p.cnae?` · <span class="mono" style="color:var(--mut)">${esc(p.cnae)}</span>`:""}</div>${soc?`<div class="socios-txt">${soc}</div>`:""}</td>
+   <td><div class="acoes">
+    <button class="det" data-idx="${i}">Ficha & Sócios</button>
+    ${p.lat!=null?`<button onclick="focar(${p.lat},${p.lon},'${esc(p.n)}')">Mapa</button>`:""}
+    <a href="${googleSearchUrl(p)}" target="_blank" rel="noopener">Google</a>
+    <a href="${googleMapsUrl(p)}" target="_blank" rel="noopener">Maps</a>
+    ${IS_ADMIN?(GOOGLE_PONTO&&p.cnpj?`<button class="save bind-gp" data-idx="${i}">Vincular a este ponto</button>`:`<button class="save" data-idx="${i}">Atualizar c/ Google</button>`):``}
+   </div></td>
+  </tr>`;
+ }).join("");
+ document.querySelectorAll(".acoes .det").forEach(b=>b.onclick=()=>selecionarEmpresa(slice[+b.dataset.idx],true));
+ document.querySelectorAll(".acoes .save:not(.bind-gp)").forEach(b=>b.onclick=()=>abrirModal(slice[+b.dataset.idx]));
+ document.querySelectorAll(".acoes .bind-gp").forEach(b=>b.onclick=async()=>{
+  const it=slice[+b.dataset.idx];if(!GOOGLE_PONTO||!it.cnpj)return;
+  b.disabled=true;b.textContent="Salvando...";
+  const r=await api("/api/mapa/enriquecer",{cnpj:it.cnpj,ibge:it.ibge,lat:GOOGLE_PONTO.lat,lon:GOOGLE_PONTO.lon,g:it.g});
+  if(r.ok){it.lat=r.lat;it.lon=r.lon;it.p="e";b.textContent="Salvo Exato ✓";await recarregar()}
+  else{b.disabled=false;b.textContent="Vincular a este ponto";alert(r.erro||"Erro ao salvar")}
+ });
+}
+
+window.focar=(lat,lon,nome)=>{setMapaRecolhido(false);$("hero").scrollIntoView({behavior:"smooth"});map.setView([lat,lon],17);L.popup().setLatLng([lat,lon]).setContent(`<b>${nome}</b>`).openOn(map)};
+
+async function abrirModal(p){
+ EDIT_ITEM=p;
+ $("mTitle").textContent=`Atualizar: ${p.n}`;
+ $("mSub").textContent=p.cnpj?`CNPJ ${fmtCnpj(p.cnpj)} · ${p.m}/${p.uf||UFATUAL}`:`${p.m}/${UFATUAL}`;
+ $("mUrl").value=p.lat!=null?`${p.lat}, ${p.lon}`:"";
+ $("mTel").value=p.telefone||"";
+ $("mBairro").value=p.bairro||p.b||"";
+ $("mLog").value=p.logradouro||"";
+ $("mNum").value=p.numero||"";
+ $("mMsg").textContent="";
+ $("mLinkMaps").href=googleMapsUrl(p);
+ $("mLinkSearch").href=googleSearchUrl(p);
+ $("modalBg").classList.add("open");
+}
+$("mClose").onclick=()=>$("modalBg").classList.remove("open");
+$("mSave").onclick=async()=>{
+ if(!EDIT_ITEM)return;
+ if(!EDIT_ITEM.cnpj){$("mMsg").textContent="Abra a ficha ou busque no banco antes para vincular os 14 dígitos do CNPJ.";return}
+ $("mSave").disabled=true;$("mMsg").textContent="Salvando no banco local...";
+ const r=await api("/api/mapa/enriquecer",{cnpj:EDIT_ITEM.cnpj,ibge:EDIT_ITEM.ibge,google_url:$("mUrl").value,telefone:$("mTel").value,bairro:$("mBairro").value,logradouro:$("mLog").value,numero:$("mNum").value,g:EDIT_ITEM.g});
+ $("mSave").disabled=false;
+ if(!r.ok){$("mMsg").textContent="Erro: "+(r.erro||"falha");return}
+ EDIT_ITEM.lat=r.lat;EDIT_ITEM.lon=r.lon;EDIT_ITEM.p="e";EDIT_ITEM.telefone=r.telefone;
+ $("mMsg").textContent="Salvo no PostgreSQL e atualizado no mapa como Exato.";
+ await recarregar();
+ setTimeout(()=>$("modalBg").classList.remove("open"),700);
+};
+
+async function buscarBanco(){
+ const q=$("q").value.trim(),socio=$("socio").value.trim(),mun=$("mun").value.trim();
+ if(!q&&!socio){alert("Digite o nome da empresa/CNPJ/rua ou o nome aproximado do sócio.");return}
+ $("btnDb").disabled=true;$("btnDb").textContent="Buscando no cnpj_nacional...";
+ const r=await api("/api/mapa/buscar",{uf:UFATUAL,municipio:mun,q,socio,limit:100});
+ $("btnDb").disabled=false;$("btnDb").textContent="Buscar no Banco (CNPJ + Sócios)";
+ if(!r.ok){alert(r.erro||"Erro na busca");return}
+ DB_RES=r.itens||[];$("btnLimpar").style.display="";
+ desenhar();
+ if(!DB_RES.some(x=>x.lat!=null))setMapaRecolhido(true);
+}
+$("btnDb").onclick=buscarBanco;
+$("btnLimpar").onclick=()=>{DB_RES=null;GOOGLE_PONTO=null;camadaGoogle.clearLayers();$("btnLimpar").style.display="none";$("q").value="";$("socio").value="";$("gPointUrl").value="";desenhar()};
+$("btnGoogleLado").onclick=()=>{
+ const c=map.getCenter();
+ const sx=screen.availLeft||0,sy=screen.availTop||0,sw=screen.availWidth,sh=screen.availHeight,half=Math.floor(sw/2);
+ try{window.moveTo(sx,sy);window.resizeTo(half,sh)}catch{}
+ const win=window.open(`https://www.google.com/maps/@${c.lat.toFixed(5)},${c.lng.toFixed(5)},${map.getZoom()}z`,"gmaps_lado",`popup=1,width=${half},height=${sh},left=${sx+half},top=${sy},resizable=1,scrollbars=1,location=1`);
+ if(win){try{win.moveTo(sx+half,sy);win.resizeTo(half,sh)}catch{}}
+ $("hudStatus").textContent="Google Maps aberto (se maximizado, use Super+← / Super+→)";
+};
+async function acharPorPonto(){
+ const u=$("gPointUrl").value.trim();if(!u)return alert("Cole um link do Google Maps ou coordenadas (lat, lon).");
+ $("btnGooglePonto").disabled=true;$("btnGooglePonto").textContent="...";
+ const r=await api("/api/mapa/por-ponto",{google_url:u,uf:UFATUAL,radius_m:400});
+ $("btnGooglePonto").disabled=false;$("btnGooglePonto").textContent="Achar";
+ if(!r.ok)return alert(r.erro||"Não foi possível ler esse ponto.");
+ GOOGLE_PONTO={lat:r.lat,lon:r.lon,place_name:r.place_name};
+ DB_RES=r.itens||[];$("btnLimpar").style.display="";
+ camadaGoogle.clearLayers();
+ camadaGoogle.addLayer(L.circle([r.lat,r.lon],{radius:r.radius_m||400,color:"#f5a524",weight:1.5,dashArray:"4 4",fillColor:"#f5a524",fillOpacity:.08}));
+ camadaGoogle.addLayer(L.circleMarker([r.lat,r.lon],{radius:8,weight:3,color:"#fff",fillColor:"#f5a524",fillOpacity:1}).bindPopup(`<b>Ponto do Google</b>${r.place_name?`<br>${esc(r.place_name)}`:""}<br>${r.lat}, ${r.lon}`).openPopup());
+ map.setView([r.lat,r.lon],17);
+ desenhar();
+ $("d2Title").textContent=`Empresas perto do ponto do Google (${DB_RES.length}${r.place_name?" · "+r.place_name:""})`;
+}
+$("btnGooglePonto").onclick=acharPorPonto;
+$("gPointUrl").addEventListener("keydown",e=>{if(e.key==="Enter")acharPorPonto()});
+["q","socio","mun"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")buscarBanco()}));
+
+document.querySelectorAll("#precPills .pill[data-p]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#precPills .pill[data-p]").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");FILTRO_P=b.dataset.p;desenhar();
+});
+$("ordem").onchange=desenhar;
+
+$("gps").onclick=()=>{
+ if(!navigator.geolocation)return alert("Navegador sem geolocalização.");
+ $("gps").disabled=true;
+ navigator.geolocation.getCurrentPosition(pos=>{
+  MEU=[pos.coords.latitude,pos.coords.longitude];$("gps").disabled=false;
+  camadaEu.clearLayers();camadaEu.addLayer(L.circleMarker(MEU,{radius:8,weight:3,color:"#fff",fillColor:"#3b82f6",fillOpacity:1}).bindPopup("Você está aqui"));
+  map.setView(MEU,15);desenhar();
+ },err=>{$("gps").disabled=false;alert("Não foi possível obter sua localização: "+err.message)},{enableHighAccuracy:true,timeout:10000});
+};
+
+function popCob(c){const m=MUN[c],s=st(c),d=COB[c],j=JOBS.jobs[c];return `<div class="pop"><b>${esc(m.n)}/${m.u}</b><div class="m">${STC[s][0]}${d?` · ${d.n.toLocaleString("pt-BR")} lugares (${d.e+d.r} exatos/na rua)`:""}</div><a class="b" href="#" onclick="rastrear('${c}');return false">${s==="c"?"Refinar ruas deste município":"Rastrear esta localidade"}</a><small>${j&&!j.ok&&j.fase?esc(j.fase):"Consulta ao banco de CNPJ + Overpass/OSM + CEP, rodando neste computador."}</small></div>`}
+function desenharCob(){camadaCob.clearLayers();Object.entries(MUN).forEach(([c,m])=>{if(UFATUAL!=="BR"&&m.u!==UFATUAL)return;const s=st(c);camadaCob.addLayer(L.circleMarker([m.lat,m.lon],{radius:s==="n"?3:7,weight:s==="n"?1:2,color:STC[s][1],fillColor:STC[s][1],fillOpacity:s==="n"?.25:.18}).bindPopup(()=>popCob(c),{maxWidth:260}))})}
+function listaCob(){if(aba!=2)return;const uf=$("uf2").value,fs=$("fs").value;const arr=Object.entries(MUN).filter(([c,m])=>(uf==="BR"||m.u===uf)&&(fs==="todos"||(fs==="nao"?st(c)==="n":st(c)===fs))).sort((a,b)=>a[1].n.localeCompare(b[1].n));window._vis=arr.map(a=>a[0]);$("cnt2").textContent=`${arr.length.toLocaleString("pt-BR")} municípios (${uf})`;$("listaCob").innerHTML=arr.slice(0,250).map(([c,m])=>{const s=st(c),d=COB[c],j=JOBS.jobs[c],ativo=JOBS.atual===c,naFila=JOBS.fila.includes(c);const pct=j&&j.total?Math.round(100*j.feitos/j.total):0;return `<div class="cob"><div><b><i class="dot" style="background:${STC[s][1]}"></i>${esc(m.n)} <small style="color:var(--mut)">${m.u}</small></b><span>${STC[s][0]}${d?` · ${d.n.toLocaleString("pt-BR")} lugares · ${d.e+d.r} exatos/rua`:""}${ativo?` · ${esc(j&&j.fase||"iniciando")}`:naFila?" · na fila":""}</span>${ativo&&j&&j.total?`<div class="bar"><i style="width:${pct}%"></i></div>`:""}</div><button class="mini ${s==="n"?"am":""}" ${ativo||naFila?"disabled":""} onclick="rastrear('${c}')">${ativo?"…":naFila?"Fila":s==="c"?"Refinar":"Rastrear"}</button></div>`}).join("")}
+
+async function api(url,body){const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","X-Central":"1"},body:JSON.stringify(body||{})});return r.json()}
+window.rastrear=async c=>{const r=await api("/api/rastrear",{ibge:[c]});if(r.erro)alert(r.erro);poll()};
+$("todos").onclick=async()=>{const v=(window._vis||[]).slice(0,50);if(!v.length)return;if(!confirm(`Colocar ${v.length} município(s) na fila de rastreio?`))return;const r=await api("/api/rastrear",{ibge:v});if(r.erro)alert(r.erro);poll()};
+$("canc").onclick=async()=>{await api("/api/cancelar");poll()};
+
+let ant=null,tick=0;
+async function poll(){try{const r=await fetch("/api/jobs");if(!r.ok)return;JOBS=await r.json();if(!JOBS||!JOBS.fila)return}catch{return}
+ const a=JOBS.atual,j=a&&JOBS.jobs[a];$("fila").textContent=a?`Rastreando ${MUN[a]?MUN[a].n:a}: ${j&&j.fase||"iniciando"}${j&&j.total?` (${j.feitos}/${j.total})`:""} · fila: ${JOBS.fila.length}`:(JOBS.fila.length?`Fila: ${JOBS.fila.length}`:"Nenhum rastreio em andamento.");
+ if(ant!==a||(a&&++tick%6==0))await recarregar();ant=a;if(aba==2)listaCob();
+ clearTimeout(window._pt);window._pt=setTimeout(poll,a||JOBS.fila.length?5000:15000)}
+
+async function recarregar(){COB=await (await fetch("/mapa-assets/data/cobertura.json?"+Date.now())).json().catch(()=>({}));DATA=UFATUAL!=="BR"?await (await fetch(`/mapa-assets/data/uf/${UFATUAL}.json?`+Date.now())).json().catch(()=>[]):[];desenharCob();desenhar();if(aba==2)listaCob()}
+function opcoesUF(sel,br){const ufs=[...new Set(Object.values(MUN).map(m=>m.u))].sort();sel.innerHTML=(br?'<option value="BR">Brasil (cobertura)</option>':"")+ufs.map(u=>`<option>${u}</option>`).join("")}
+function enquadrar(){const ms=Object.values(MUN).filter(m=>UFATUAL==="BR"||m.u===UFATUAL);if(ms.length)map.fitBounds(L.latLngBounds(ms.map(m=>[m.lat,m.lon])),{padding:[30,30]})}
+$("uf").onchange=async()=>{UFATUAL=$("uf").value;$("uf2").value=UFATUAL;DB_RES=null;await recarregar();enquadrar()};
+$("uf2").onchange=async()=>{UFATUAL=$("uf2").value;if(UFATUAL!=="BR")$("uf").value=UFATUAL;await recarregar();enquadrar();listaCob()};
+$("fs").onchange=listaCob;["q","mun","via","exato","mei"].forEach(i=>$(i).addEventListener(i==="q"||i==="mun"?"input":"change",()=>{if(!DB_RES)desenhar()}));
+(async()=>{try{const ac=await (await fetch("/api/mapa/acesso")).json();IS_ADMIN=!!ac.admin;IS_PRO=!!ac.pro;if(IS_ADMIN){$("t2").style.display="";$("reversoBox").style.display="flex"}}catch{}MUN=await (await fetch("/mapa-assets/data/municipios_br.json")).json();opcoesUF($("uf"),false);opcoesUF($("uf2"),true);$("uf").value="CE";$("uf2").value="CE";await recarregar();poll()})();
+</script></body></html>
