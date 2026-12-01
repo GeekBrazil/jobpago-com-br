@@ -101,18 +101,19 @@ export async function POST(req: Request) {
     const byId = new Map<string, Record<string, unknown>>();
     const cnpjs: string[] = [];
     for (const r of rows) {
-      const cid = String(r.cnpj).slice(0, 12);
+      const cnpj = String(r.cnpj);
+      const cid = cnpj.slice(0, 12);
       if (byId.has(cid)) continue;
-      cnpjs.push(r.cnpj);
+      cnpjs.push(cnpj);
       const laR = r.latitude != null ? Math.round(Number(r.latitude) * 1e6) / 1e6 : null;
       const loR = r.longitude != null ? Math.round(Number(r.longitude) * 1e6) / 1e6 : null;
       byId.set(cid, {
-        cnpj: r.cnpj, id: cid, n: limparMei(r.nome_fantasia || r.razao_social),
-        razao: (r.razao_social || "").trim(), fantasia: (r.nome_fantasia || "").trim(),
-        cnae: r.cnae_principal || "", cnae_desc: r.cnae_descricao || "",
-        logradouro: r.logradouro || "", numero: r.numero || "", complemento: r.complemento || "",
-        bairro: r.bairro || "", cep: r.cep || "", m: r.municipio || "", uf: r.uf || "",
-        telefone: r.telefone || "", email: r.email || "",
+        cnpj, id: cid, n: limparMei(String(r.nome_fantasia || r.razao_social || "")),
+        razao: String(r.razao_social || "").trim(), fantasia: String(r.nome_fantasia || "").trim(),
+        cnae: String(r.cnae_principal || ""), cnae_desc: String(r.cnae_descricao || ""),
+        logradouro: String(r.logradouro || ""), numero: String(r.numero || ""), complemento: String(r.complemento || ""),
+        bairro: String(r.bairro || ""), cep: String(r.cep || ""), m: String(r.municipio || ""), uf: String(r.uf || ""),
+        telefone: String(r.telefone || ""), email: String(r.email || ""),
         lat: laR, lon: loR, p: laR != null ? "e" : "c",
         dist_m: laR != null && loR != null ? haversineM(la, lo, laR, loR) : null,
         socios: [] as Array<{ nome: string; qual: string }>,
