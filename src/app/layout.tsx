@@ -10,6 +10,7 @@ import IdiomaFlutuante from "@/components/IdiomaFlutuante";
 import { idiomaServidor } from "@/lib/idiomaServidor";
 import { L } from "@/lib/i18n";
 import CenarioLitoral from "@/components/CenarioLitoral";
+import LeadMagnetModal from "@/components/LeadMagnetModal";
 
 const fontDisplay = Bricolage_Grotesque({
   variable: "--font-display",
@@ -139,6 +140,7 @@ export default async function RootLayout({
               <IdiomaFlutuante />
             </IdiomaProvider>
             <IndicacaoNoWhats />
+            <LeadMagnetModal />
             <Script src="/pwa.js" strategy="afterInteractive" />
             {/* rastreio próprio + passo de 1 toque antes do WhatsApp — arquivo único servido pelo allancandido.com */}
             <Script src="https://allancandido.com/r.js" data-site="jobpago" data-cor="#F59E0B" strategy="afterInteractive" />

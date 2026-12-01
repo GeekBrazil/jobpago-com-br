@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import RendaNaCidade from "@/components/RendaNaCidade";
 import EcossistemaIANegocios from "@/components/EcossistemaIANegocios";
+import SecaoComercioLocal from "@/components/SecaoComercioLocal";
 import { useIdioma } from "@/components/useIdioma";
 import { L } from "@/lib/i18n";
 import { tCategoria, tHonra } from "@/lib/traducoesCadastro";
@@ -123,6 +124,9 @@ export default function Home() {
             </a>
             <a href="#refugio-estrada" className="hover:text-amber-400 transition-colors">
               {L(idioma, "Onde dormir", "Dónde dormir", "Where to sleep")}
+            </a>
+            <a href="#comercio-local" className="hover:text-amber-400 transition-colors">
+              Comércio Local
             </a>
           </nav>
 
@@ -441,6 +445,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── SEÇÃO COMÉRCIO LOCAL (CARDS COM COMPARTILHAMENTO) ── */}
+      <SecaoComercioLocal />
 
       {/* ── MODAL DETALHES DA VAGA ── */}
       {selectedJob && (

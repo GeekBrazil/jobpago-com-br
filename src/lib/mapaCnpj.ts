@@ -28,9 +28,9 @@ export function parseGoogleCoords(text: string | null | undefined): [number, num
   if (!text) return null;
   const s = String(text).trim();
   const pats = [
-    /@(-?\d+\.\d+),(-?\d+\.\d+)/,
     /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,
     /[?&](?:q|ll|center)=(-?\d+\.\d+)[,\s]+(-?\d+\.\d+)/,
+    /@(-?\d+\.\d+),(-?\d+\.\d+)/,
     /(-?\d{1,2}\.\d{4,})[,\s]+(-?\d{1,3}\.\d{4,})/,
   ];
   for (const pat of pats) {

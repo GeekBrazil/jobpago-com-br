@@ -17,6 +17,20 @@ const cabecalhos = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: "/campus",
+        destination: "/allan",
+        permanent: false,
+      },
+      {
+        source: "/campus/:path*",
+        destination: "/allan",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: cabecalhos }];
   },

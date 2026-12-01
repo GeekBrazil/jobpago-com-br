@@ -10,15 +10,9 @@ export default function CampoTelefone({
   onChange, id, className = "", required = true,
 }: { onChange: (valor: string) => void; id?: string; className?: string; required?: boolean }) {
   const [idioma] = useIdioma();
-  const [iso, setIso] = useState(idioma === "es" ? "AR" : idioma === "en" ? "US" : "BR");
+  const [iso, setIso] = useState("BR");
   const [numero, setNumero] = useState("");
   const ddi = PAISES.find(([p]) => p === iso)?.[1] ?? "55";
-
-  // país do navegador (es-AR, en-GB…) quando o campo ainda está vazio
-  useEffect(() => {
-    const regiao = navigator.language.split("-")[1]?.toUpperCase();
-    if (regiao && PAISES.some(([p]) => p === regiao)) setIso(regiao);
-  }, []);
 
   const nomes = useMemo(() => {
     try {
@@ -57,7 +51,15 @@ export default function CampoTelefone({
         autoComplete="tel-national"
         value={numero}
         onChange={(e) => trocar(iso, e.target.value)}
-        placeholder={ddi === "55" ? "(24) 99999-9999" : idioma === "en" ? "Number with area code" : "Número con código de área"}
+        placeholder={
+          ddi === "55"
+            ? "(85) 99999-9999"
+            : idioma === "en"
+            ? "Phone number with area code"
+            : idioma === "es"
+            ? "Número con código de área"
+            : "(85) 99999-9999"
+        }
         className="min-w-0 flex-1 rounded-xl bg-black/30 border border-white/10 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 font-mono"
       />
     </div>

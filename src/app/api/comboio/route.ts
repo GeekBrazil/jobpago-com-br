@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 
 export async function GET() {
   const u = await usuarioLogado();
-  if (!u) return NextResponse.json({ erro: "login" }, { status: 401 });
+  if (!u) return NextResponse.json({ inscrito: null, logado: false }, { status: 200 });
   const pool = (await garantirTabelasIndicacao())!;
   const { rows } = await pool.query(`SELECT status, trecho, como FROM comboio WHERE usuario_id = $1`, [u.id]);
   return NextResponse.json({ inscrito: rows[0] ?? null });

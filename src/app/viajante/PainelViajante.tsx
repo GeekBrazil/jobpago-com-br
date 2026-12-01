@@ -125,9 +125,9 @@ export default function PainelViajante() {
   const [erroEst, setErroEst] = useState("");
 
   useEffect(() => {
-    fetch("/api/viajante")
+    fetch("/api/viajante?optional=1")
       .then(async (r) => {
-        if (r.status === 401) {
+        if (!r.ok || r.status === 401) {
           setP({ logado: false } as Perfil);
           return;
         }
@@ -161,11 +161,15 @@ export default function PainelViajante() {
   const [comboio, setComboio] = useState<{ status: string } | null | undefined>(undefined);
   const [trecho, setTrecho] = useState("");
   useEffect(() => {
+    if (!p?.logado) {
+      setComboio(null);
+      return;
+    }
     fetch("/api/comboio")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => setComboio(j?.inscrito ?? null))
       .catch(() => setComboio(null));
-  }, []);
+  }, [p?.logado]);
 
   async function entrarComboio() {
     const r = await fetch("/api/comboio", {

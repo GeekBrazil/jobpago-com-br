@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useIdioma } from "@/components/useIdioma";
 import { L } from "@/lib/i18n";
@@ -14,11 +14,51 @@ function abrirWhats(msg: string) {
   else window.open(url, "_blank", "noopener,noreferrer");
 }
 
+const CENAS_KEYNOTE = [
+  {
+    tempo: 0,
+    tag: "01 · RÉPLICA 3D + PIX DIRETO",
+    titulo: "Casa Rosa 3D",
+    sub: "Seu cliente gira o chalé em 3D, ouve o mar e reserva no seu Pix sem comissão",
+    href: "/casarosa?ref=allan",
+  },
+  {
+    tempo: 3.5,
+    tag: "02 · COMÉRCIO LOCAL & 3D",
+    titulo: "Economize Moto Peças",
+    sub: "Fachada em LED contínuo, cenários de Oficina e Rodovia 3D com orçamento no WhatsApp",
+    href: "/economize",
+  },
+  {
+    tempo: 7.0,
+    tag: "03 · PORTAIS DE TURISMO",
+    titulo: "Visite Aquiraz & Visite Prado",
+    sub: "Guias turísticos interativos, mapas e atendimento 24h para municípios e litoral",
+    href: "https://visiteaquiraz.com.br",
+  },
+  {
+    tempo: 10.5,
+    tag: "04 · DASHBOARDS & DADOS",
+    titulo: "Painéis Públicos & Leilões",
+    sub: "Inteligência territorial, imóveis e monitoramento com atualização contínua",
+    href: "https://allancandido.com/ferramentas",
+  },
+  {
+    tempo: 14.0,
+    tag: "05 · PLATAFORMA & MAPA GPS",
+    titulo: "JobPago.com.br",
+    sub: "Conexão entre viajantes e negócios locais com mapa ao vivo e pagamento direto",
+    href: "/",
+  },
+];
+
 export default function PerfilAllanClient() {
   const [idioma] = useIdioma();
   const [xrayActive, setXrayActive] = useState(false);
   const [fps, setFps] = useState(120);
   const [abaAtiva, setAbaAtiva] = useState<"todos" | "software" | "ia" | "drone" | "foto360">("todos");
+  const [cenaAtiva, setCenaAtiva] = useState(0);
+  const [comSomKeynote, setComSomKeynote] = useState(false);
   const [modalBastidoresCasaRosa, setModalBastidoresCasaRosa] = useState(false);
   const [statusCasaRosa, setStatusCasaRosa] = useState({
     carregado: false,
@@ -27,28 +67,46 @@ export default function PerfilAllanClient() {
     datasBloqueadas: 0,
     totalReservas: 0,
   });
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     let cancelado = false;
-    Promise.allSettled([
-      fetch("/casarosa/api/admin/config").then((r) => (r.ok ? r.json() : null)),
-      fetch("/casarosa/api/admin/reservas").then((r) => (r.ok ? r.json() : null)),
-    ]).then(([cfgRes, resRes]) => {
-      if (cancelado) return;
-      const cfg = cfgRes.status === "fulfilled" ? cfgRes.value?.config : null;
-      const metricas = resRes.status === "fulfilled" ? resRes.value?.metricas : null;
-      setStatusCasaRosa({
-        carregado: true,
-        valorFimDeSemana: Number(cfg?.valorPadraoFimDeSemana) || 1200,
-        valorFeriado: Number(cfg?.valorFeriado) || 1600,
-        datasBloqueadas: Array.isArray(cfg?.datasBloqueadas) ? cfg.datasBloqueadas.length : 0,
-        totalReservas: Number(metricas?.totalReservas) || 0,
-      });
-    });
+    fetch("/casarosa/api/public/status")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelado || !data?.status) return;
+        const st = data.status;
+        setStatusCasaRosa({
+          carregado: true,
+          valorFimDeSemana: Number(st.valorPadraoFimDeSemana) || 1200,
+          valorFeriado: Number(st.valorFeriado) || 1600,
+          datasBloqueadas: Number(st.datasBloqueadas) || 0,
+          totalReservas: Number(st.totalReservas) || 0,
+        });
+      })
+      .catch(() => {});
     return () => {
       cancelado = true;
     };
   }, []);
+
+  function irParaCena(idx: number) {
+    setCenaAtiva(idx);
+    if (videoRef.current) {
+      videoRef.current.currentTime = CENAS_KEYNOTE[idx].tempo;
+      videoRef.current.play().catch(() => {});
+    }
+  }
+
+  function alternarSomKeynote() {
+    if (!videoRef.current) return;
+    const novoSom = !comSomKeynote;
+    videoRef.current.muted = !novoSom;
+    if (novoSom) {
+      videoRef.current.play().catch(() => {});
+    }
+    setComSomKeynote(novoSom);
+  }
 
   useEffect(() => {
     let frameCount = 0;
@@ -247,6 +305,102 @@ export default function PerfilAllanClient() {
       </section>
 
       {/* ====================================================================
+          KEYNOTE SHOWCASE VIDEO (ESTILO APPLE / TESLA LAUNCH)
+          Projetos 3D, Dashboards e Portais rolando e sendo clicados
+          ==================================================================== */}
+      <section id="keynote-video" className="mt-10 glass-panel rounded-3xl p-5 sm:p-8 border border-cyan-500/35 shadow-2xl relative overflow-hidden">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[11px] font-mono font-bold uppercase tracking-wider">
+              🎬 APRESENTAÇÃO KEYNOTE · PROJETOS EM AÇÃO NO NAVEGADOR
+            </span>
+            <h2 className="text-xl sm:text-3xl font-black text-white mt-2">
+              Veja os Sites 3D, os Dashboards e os Portais Funcionando na Prática
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+              Assista aos projetos rolando e sendo clicados em tempo real (com trilha sonora de apresentação) ou clique em qualquer cena abaixo para navegar direto.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <button
+              type="button"
+              onClick={alternarSomKeynote}
+              className={`px-4 py-2.5 rounded-xl text-xs font-black border transition-all cursor-pointer flex items-center gap-2 ${
+                comSomKeynote
+                  ? "bg-amber-400 text-slate-950 border-amber-300 shadow-lg"
+                  : "bg-white/[0.06] text-amber-300 border-amber-500/40 hover:border-amber-400"
+              }`}
+            >
+              <span>{comSomKeynote ? "🔊 Música Keynote Ativa" : "🔈 Ativar Trilha Sonora"}</span>
+            </button>
+            <a
+              href="/vitrine/keynote-allan-3d.mp4"
+              download="Keynote-Projetos-Allan-Candido.mp4"
+              className="btn-secondary-glass px-4 py-2.5 rounded-xl text-xs font-bold text-slate-200 border-white/15 hover:border-white/40"
+            >
+              ⬇ Baixar Vídeo (.MP4)
+            </a>
+          </div>
+        </div>
+
+        {/* PLAYER DE VÍDEO KEYNOTE */}
+        <div className="rounded-2xl overflow-hidden border border-white/15 bg-slate-950 shadow-2xl relative">
+          <video
+            ref={videoRef}
+            src="/vitrine/keynote-allan-3d.mp4"
+            autoPlay
+            loop
+            muted={!comSomKeynote}
+            playsInline
+            controls
+            onTimeUpdate={(e) => {
+              const tAtual = e.currentTarget.currentTime;
+              const idx = Math.min(CENAS_KEYNOTE.length - 1, Math.floor(tAtual / 3.5));
+              if (idx !== cenaAtiva) setCenaAtiva(idx);
+            }}
+            className="w-full h-auto max-h-[540px] object-contain mx-auto"
+          />
+        </div>
+
+        {/* SELETOR DE CENAS DO KEYNOTE (CLIQUE PARA PULAR OU ABRIR O PROJETO) */}
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {CENAS_KEYNOTE.map((c, idx) => {
+            const ativo = cenaAtiva === idx;
+            return (
+              <div
+                key={c.titulo}
+                onClick={() => irParaCena(idx)}
+                className={`rounded-2xl p-3.5 border transition-all cursor-pointer flex flex-col justify-between ${
+                  ativo
+                    ? "bg-cyan-500/15 border-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.2)]"
+                    : "bg-white/[0.03] border-white/10 hover:border-white/30"
+                }`}
+              >
+                <div>
+                  <span className="text-[10px] font-mono font-bold text-cyan-300 uppercase block">{c.tag}</span>
+                  <p className="text-sm font-black text-white mt-1">{c.titulo}</p>
+                  <p className="text-[11px] text-slate-300 mt-1 leading-snug">{c.sub}</p>
+                </div>
+                <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-amber-300">{ativo ? "▶ Passando agora" : "⏭ Ver no vídeo"}</span>
+                  <a
+                    href={c.href}
+                    target={c.href.startsWith("http") ? "_blank" : undefined}
+                    rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    onClick={(e) => e.stopPropagation()}
+                    className="text-cyan-300 hover:underline font-bold"
+                  >
+                    Abrir site ↗
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ====================================================================
           FRENTE 1: O QUE EU DEIXO PRONTO E FUNCIONANDO PARA O SEU NEGÓCIO
           (Linguagem clara para empresários e leigos, focada nos resultados reais)
           ==================================================================== */}
@@ -319,7 +473,7 @@ export default function PerfilAllanClient() {
                     </div>
                     <div>
                       <span className="text-slate-400 block">Capacidade</span>
-                      <strong className="text-white">Até 18 pessoas</strong>
+                      <strong className="text-white">Até 20 hóspedes</strong>
                     </div>
                     <div>
                       <span className="text-slate-400 block">Comissão</span>
@@ -417,30 +571,30 @@ export default function PerfilAllanClient() {
               </div>
             </div>
 
-            {/* ENTREGA PRONTA 4: O CAMPUS, ÁREA DE MEMBROS & CATÁLOGOS DE MILHARES DE ITENS */}
+            {/* ENTREGA PRONTA 4: CATÁLOGOS VIVOS, MOTORES 3D & E-COMMERCE DIRETO */}
             <div className="glass-panel rounded-3xl p-6 sm:p-7 border border-emerald-500/30 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
                   <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold uppercase">
-                    🎓 PARA ESCOLAS, MENTORIAS, INFOPRODUTOS & LOJAS ONLINE
+                    🛒 PARA COMÉRCIO LOCAL, DISTRIBUIDORAS E LOJAS
                   </span>
-                  <span className="text-xs font-mono text-emerald-300 font-bold">Sem mensalidade de plataforma</span>
+                  <span className="text-xs font-mono text-emerald-300 font-bold">Sem taxas sobre suas vendas</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-black text-white">
-                  4. O Campus (Área de Alunos Interativa), Livros Digitais & Catálogos de Lojas
+                  4. Catálogos Vivos, Motores 3D &amp; Plataformas Comerciais
                 </h3>
                 <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  <strong>O que você recebe pronto:</strong> Uma plataforma de ensino e demonstração estilo <strong>O Campus</strong> ou uma vitrine comercial para milhares de produtos. Seus alunos ou clientes acessam aulas, apostilas interativas, calculadoras práticas e demonstrações ao vivo direto no navegador, ou compram produtos do seu catálogo com rapidez — tudo seu, sem ficar refém de mensalidades caras.
+                  <strong>O que você recebe pronto:</strong> Uma plataforma comercial rápida e moderna com catálogo organizado, busca instantânea e cenários 3D sob medida no navegador. Seus clientes encontram peças, produtos ou serviços em segundos e fecham o pedido direto no seu WhatsApp ou Pix — sem intermediários nem mensalidades abusivas de marketplaces.
                 </p>
                 <ul className="mt-4 space-y-1.5 text-xs text-slate-200">
-                  <li>✓ Leitor de livros e materiais didáticos online com sumário inteligente</li>
-                  <li>✓ Laboratório interativo onde o aluno testa ferramentas em tempo real</li>
-                  <li>✓ Vitrine comercial organizada para +5.000 itens com busca instantânea</li>
+                  <li>✓ Fachada interativa e cenários 3D fiéis à sua loja real</li>
+                  <li>✓ Catálogo com busca veloz por categoria, modelo ou código da peça</li>
+                  <li>✓ Botão de orçamento e SOS que cai direto no WhatsApp do balcão</li>
                 </ul>
               </div>
               <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between flex-wrap gap-3">
                 <span className="text-xs text-slate-400">
-                  Prova real: <strong className="text-white">Economize Moto Peças (Fachada 3D)</strong>
+                  Prova real: <strong className="text-white">Economize Moto Peças (Litoral Leste)</strong>
                 </span>
                 <Link
                   href="/economize"
@@ -719,7 +873,7 @@ export default function PerfilAllanClient() {
               VITRINE DE SITES COM PRINT AUTOMÁTICO · PROVAS REAIS NO AR
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white mt-1">
-              Projetos 3D, Portais, Dashboards & O Campus Construídos por Mim
+              Projetos 3D, Portais, Dashboards &amp; Plataformas Construídos por Mim
             </h2>
             <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-3xl">
               Clique em qualquer card abaixo para abrir o projeto funcionando ao vivo. <strong>Nota:</strong> qualquer viajante ou dono de negócio (físico ou 100% online) também pode adicionar os links dos seus próprios sites no cadastro do JobPago e ter cards com print automático exatamente como estes!
@@ -753,7 +907,7 @@ export default function PerfilAllanClient() {
               href: "/casarosa?ref=allan",
               imagem: "/vitrine/casarosa-real.webp",
               cor: "border-pink-500/40",
-              desc: `Tour interativo do chalé na Prainha (Aquiraz/CE) com vídeos reais, som ambiente e reserva direta no Pix sem comissão de plataformas (Pacote FDS R$ ${statusCasaRosa.valorFimDeSemana.toLocaleString("pt-BR")} · até 18 pessoas).`,
+              desc: `Tour interativo do chalé na Prainha (Aquiraz/CE) com vídeos reais, som ambiente e reserva direta no Pix sem comissão de plataformas (Pacote FDS R$ ${statusCasaRosa.valorFimDeSemana.toLocaleString("pt-BR")} · até 20 hóspedes).`,
               cta: "Abrir Site Casa Rosa →",
               externo: false,
               temBastidores: true,
@@ -800,39 +954,6 @@ export default function PerfilAllanClient() {
               cor: "border-cyan-500/40",
               desc: "Portal turístico com mapa interativo de praias, falésias, pousadas e passeios em Prado, Cumuruxatiba e Corumbau (BA).",
               cta: "Visitar Portal ao Vivo ↗",
-              externo: true,
-            },
-            {
-              tag: "LANÇAMENTO 3D TÁTIL · VISTA EXPLODIDA",
-              titulo: "BLIP® Pocket Arcade · Console 3D",
-              url: "allancandido.com/sites/blip",
-              href: "https://allancandido.com/sites/blip",
-              imagem: "/vitrine/blip-3d.webp",
-              cor: "border-orange-500/45",
-              desc: "Console 3D interativo no navegador: gire em 360°, separe 7 camadas internas em vista explodida, troque entre 5 cores ao vivo e jogue na tela 1-bit.",
-              cta: "Abrir Console BLIP 3D ↗",
-              externo: true,
-            },
-            {
-              tag: "RISOGRAFIA 4 TINTAS · SHADER HALFTONE",
-              titulo: "SUNBIRD® Casa de Chás · Narrativa Tátil",
-              url: "allancandido.com/sites/sunbird",
-              href: "https://allancandido.com/sites/sunbird",
-              imagem: "/vitrine/sunbird-3d.webp",
-              cor: "border-rose-500/45",
-              desc: "Experiência editorial em 4 tintas sobre papel com shader halftone GLSL que reage no scroll e bule interativo.",
-              cta: "Abrir História SUNBIRD ↗",
-              externo: true,
-            },
-            {
-              tag: "MUNDO PROCEDURAL 3D POR SEED · AURORA",
-              titulo: "NORTHING® Ilha 3D · Amanhecer à Noite",
-              url: "allancandido.com/sites/northing",
-              href: "https://allancandido.com/sites/northing",
-              imagem: "/vitrine/northing-3d.webp",
-              cor: "border-teal-500/45",
-              desc: "Ilha 3D gerada em Three.js a partir de um número seed: cada seed cria relevo, pinheiros e farol com ciclo de aurora boreal.",
-              cta: "Explorar Ilha NORTHING ↗",
               externo: true,
             },
           ].map((proj) => (
@@ -900,6 +1021,93 @@ export default function PerfilAllanClient() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* ====================================================================
+            LABORATÓRIO 3D & CONCEITOS EXPERIMENTAIS
+            (Estudos de interação WebGL, shaders e física procedural)
+            ==================================================================== */}
+        <div className="mt-12 rounded-3xl p-6 sm:p-8 bg-slate-950/70 border border-white/10 relative overflow-hidden">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-xs font-mono font-bold uppercase tracking-wider">
+                🧪 LABORATÓRIO 3D · CONCEITOS INTERATIVOS
+              </span>
+              <h3 className="text-xl sm:text-2xl font-black text-white mt-2">
+                Conceitos em Three.js, Shaders GLSL &amp; Procedural
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+                Projetos conceituais e estudos de interação WebGL desenvolvidos para testar limites de shaders, física e renderização a 120 FPS no navegador.
+              </p>
+            </div>
+            <a
+              href="https://allancandido.com/sites"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary-glass px-4 py-2.5 rounded-xl text-xs font-bold text-cyan-300 border-cyan-500/35 hover:border-cyan-400 shrink-0 flex items-center gap-1.5"
+            >
+              <span>Ver Todos os Conceitos em AllanCandido.com/sites ↗</span>
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                tag: "CONSOLE 3D · VISTA EXPLODIDA",
+                titulo: "BLIP® Pocket Arcade",
+                url: "allancandido.com/sites/blip",
+                href: "https://allancandido.com/sites/blip",
+                imagem: "/vitrine/blip-3d.webp",
+                desc: "Console 3D com 7 camadas mecânicas em vista explodida, 5 paletas de cor e tela 1-bit jogável.",
+              },
+              {
+                tag: "RISOGRAFIA · SHADER HALFTONE",
+                titulo: "SUNBIRD® Casa de Chás",
+                url: "allancandido.com/sites/sunbird",
+                href: "https://allancandido.com/sites/sunbird",
+                imagem: "/vitrine/sunbird-3d.webp",
+                desc: "Narrativa tátil em 4 tintas sobre papel com shader halftone GLSL e bule 3D interativo.",
+              },
+              {
+                tag: "MUNDO PROCEDURAL · SEED",
+                titulo: "NORTHING® Ilha 3D",
+                url: "allancandido.com/sites/northing",
+                href: "https://allancandido.com/sites/northing",
+                imagem: "/vitrine/northing-3d.webp",
+                desc: "Relevo e ecossistema gerados por seed matemático com ciclo de aurora boreal e iluminação em tempo real.",
+              },
+            ].map((lab) => (
+              <a
+                key={lab.titulo}
+                href={lab.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-2xl bg-slate-900/60 border border-white/10 hover:border-cyan-500/40 p-4 flex flex-col justify-between transition-all"
+              >
+                <div>
+                  <div className="h-32 w-full rounded-xl overflow-hidden bg-slate-950 relative mb-3">
+                    <img
+                      src={lab.imagem}
+                      alt={lab.titulo}
+                      className="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-300"
+                      loading="lazy"
+                    />
+                    <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-slate-950/90 text-[9px] font-mono text-cyan-300 font-bold uppercase">
+                      {lab.tag}
+                    </span>
+                  </div>
+                  <h4 className="text-sm font-black text-white group-hover:text-cyan-300 transition-colors">
+                    {lab.titulo}
+                  </h4>
+                  <p className="mt-1 text-xs text-slate-400 leading-relaxed">{lab.desc}</p>
+                </div>
+                <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                  <span className="truncate max-w-[170px]">{lab.url}</span>
+                  <span className="text-cyan-300 group-hover:translate-x-0.5 transition-transform">↗</span>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
