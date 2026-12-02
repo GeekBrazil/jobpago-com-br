@@ -31,6 +31,9 @@ export async function generateMetadata(): Promise<Metadata> {
     "Local businesses along the route find people for photos, Instagram, menus, freight and travel support, with direct Pix and no commission. Free town reports and the places visited by the Fortaleza → Paraty Expedition.");
   return {
   metadataBase: new URL("https://www.jobpago.com.br"),
+  verification: {
+    google: "qgUbMfKVdbOM_jqPJMjJtLEbjIFE6xN_Yrgde2fTQ8k",
+  },
   title,
   description,
   alternates: { canonical: "https://www.jobpago.com.br" },
