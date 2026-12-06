@@ -39,7 +39,7 @@ export default async function PlanosParceiroPage() {
 
         {/* ── ABERTURA ── */}
         <header className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[10px] sm:text-xs font-black tracking-widest uppercase">
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[13px] sm:text-xs font-black tracking-widest uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
             Fortaleza → Paraty
           </span>
@@ -99,12 +99,12 @@ export default async function PlanosParceiroPage() {
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
-                      className={`text-[10px] font-black uppercase tracking-wider border px-2.5 py-0.5 rounded-full ${a.chip}`}
+                      className={`text-[13px] font-black uppercase tracking-wider border px-2.5 py-0.5 rounded-full ${a.chip}`}
                     >
                       {t("Nível", "Nivel", "Level")} {p.nivel}
                     </span>
                     {p.destaque && (
-                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-300">
+                      <span className="text-[13px] font-black uppercase tracking-wider text-amber-300">
                         {t("Mais procurado", "El más elegido", "Most popular")}
                       </span>
                     )}

@@ -135,10 +135,10 @@ export default async function ExpedicaoPage() {
           <div className="mt-6 glass-panel rounded-3xl p-5 sm:p-6 border border-pink-500/40 bg-gradient-to-r from-pink-500/12 via-slate-950/85 to-cyan-500/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="px-3 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-300 text-[11px] font-mono font-bold uppercase">
+                <span className="px-3 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-300 text-[13px] font-mono font-bold uppercase">
                   🏡 {t("Refúgio Verificado · Trecho 01 (Fortaleza → Aquiraz/CE)", "Refugio Verificado · Tramo 01 (Fortaleza → Aquiraz/CE)", "Verified Refuge · Leg 01 (Fortaleza → Aquiraz/CE)")}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-[10px] font-mono font-bold uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-[13px] font-mono font-bold uppercase">
                   Case 3D · Allan Cândido
                 </span>
               </div>

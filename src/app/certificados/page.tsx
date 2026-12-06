@@ -25,7 +25,7 @@ export default async function CertificadosPage() {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         {/* HERO */}
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-400/30 text-amber-300 text-[10px] sm:text-xs font-black tracking-widest uppercase">
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-400/30 text-amber-300 text-[13px] sm:text-xs font-black tracking-widest uppercase">
             <Icon name="shield" width={30} height={30} /> {t("Registro de visita", "Registro de visita", "Visit record")}
           </span>
 

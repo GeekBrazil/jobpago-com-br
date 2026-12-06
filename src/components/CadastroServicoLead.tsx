@@ -137,7 +137,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
         <div className="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center mx-auto mb-6 shadow-[0_0_30px_rgba(245,158,11,0.3)]">
           <Icon name="check" width={56} height={56} />
         </div>
-        <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-400">
+        <span className="text-[13px] font-mono font-bold uppercase tracking-widest text-amber-400">
           {L(idioma, "Despacho Protocolado", "Envío registrado", "Request logged")}
         </span>
         <h3 className="text-2xl sm:text-3xl font-black text-white mt-2 tracking-tight">
@@ -185,7 +185,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
       {/* ── COLUNA ESQUERDA: DIRETRIZ EDITORIAL & PROPOSTA DE VALOR ── */}
       <div className="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-28">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] font-mono font-bold tracking-wider uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[13px] font-mono font-bold tracking-wider uppercase mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
             {L(idioma, "Cadastro de serviços · despacho direto", "Registro de servicios · envío directo", "Service sign-up · direct dispatch")}
           </div>
@@ -200,7 +200,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
         {/* TIMELINE EM 3 FASES */}
         <div className="flex flex-col gap-4 border-l border-white/10 pl-5 my-2">
           <div className="relative">
-            <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest block">
+            <span className="text-[13px] font-mono font-bold text-amber-400 uppercase tracking-widest block">
               {L(idioma, "Fase 01", "Fase 01", "Step 01")}
             </span>
             <h2 className="text-sm font-black text-white mt-0.5">{L(idioma, "Cadastro e validação", "Registro y validación", "Sign-up & validation")}</h2>
@@ -210,7 +210,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
           </div>
 
           <div className="relative">
-            <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest block">
+            <span className="text-[13px] font-mono font-bold text-amber-400 uppercase tracking-widest block">
               {L(idioma, "Fase 02", "Fase 02", "Step 02")}
             </span>
             <h2 className="text-sm font-black text-white mt-0.5">{L(idioma, "Envio pelo JobPago", "Envío por JobPago", "Sent by JobPago")}</h2>
@@ -220,7 +220,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
           </div>
 
           <div className="relative">
-            <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest block">
+            <span className="text-[13px] font-mono font-bold text-amber-400 uppercase tracking-widest block">
               {L(idioma, "Fase 03", "Fase 03", "Step 03")}
             </span>
             <h2 className="text-sm font-black text-white mt-0.5">{L(idioma, "PIX instantâneo", "PIX instantáneo", "Instant PIX")}</h2>
@@ -235,7 +235,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
           <Icon name="lock" width={40} height={40} className="text-amber-400 shrink-0" />
           <div>
             <h3 className="text-xs font-bold text-white">{L(idioma, "Privacidade e LGPD", "Privacidad y LGPD", "Privacy & LGPD")}</h3>
-            <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+            <p className="text-[13px] text-slate-400 mt-0.5 leading-relaxed">
               {L(idioma, "Tratamento exclusivo para intermediação conforme a Lei nº 13.709/2018. Seus dados nunca são vendidos a terceiros.", "Uso exclusivo para la intermediación según la Ley nº 13.709/2018 (LGPD). Tus datos nunca se venden.", "Used only for matching under Brazil's data law (LGPD, 13.709/2018). Your data is never sold.")}
             </p>
           </div>
@@ -279,7 +279,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           {/* IDENTIFICAÇÃO DO CONTRATADO */}
           <div className="flex flex-col gap-4">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
+            <span className="text-[13px] font-mono font-bold uppercase tracking-wider text-amber-400">
               {isContratante ? L(idioma, "01. Seus dados de contato", "01. Tus datos de contacto", "01. Your contact details") : L(idioma, "01. Quem está oferecendo o serviço", "01. Quién ofrece el servicio", "01. Who is offering the service")}
             </span>
 
@@ -334,7 +334,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
 
           {/* DESTINATÁRIO: CONTRATANTE OU PERFIL DO PROFISSIONAL */}
           <div className="flex flex-col gap-4 pt-4 border-t border-white/5">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
+            <span className="text-[13px] font-mono font-bold uppercase tracking-wider text-amber-400">
               {isContratante ? L(idioma, "02. Que profissional você precisa", "02. Qué profesional necesitás", "02. What professional you need") : L(idioma, "02. Para quem é o serviço", "02. Para quién es el servicio", "02. Who the service is for")}
             </span>
 
@@ -356,7 +356,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
                 onChange={(e) => setNomeOuPerfilContratante(e.target.value)}
                 className="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors"
               />
-              <span className="text-[11px] text-slate-400 mt-1 block">
+              <span className="text-[13px] text-slate-400 mt-1 block">
                 {isContratante
                   ? L(idioma, "Nós buscamos na rede um profissional qualificado com esse perfil.", "Buscamos en la red un profesional calificado con ese perfil.", "We look for a qualified professional with that profile in the network.")
                   : L(idioma, "Nós enviamos os serviços para o contratante de acordo com o perfil que você indicar.", "Enviamos los servicios a quien contrata según el perfil que indiques.", "We send your services to clients matching the profile you give.")}
@@ -366,7 +366,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
 
           {/* DETALHES DO SERVIÇO */}
           <div className="flex flex-col gap-4 pt-4 border-t border-white/5">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-400">
+            <span className="text-[13px] font-mono font-bold uppercase tracking-wider text-amber-400">
               {L(idioma, "03. Detalhes", "03. Detalles", "03. Details")}
             </span>
 
@@ -405,7 +405,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
                   ))}
                 </select>
                 {avisoCategoria(idioma, categoria) && (
-                  <p className="mt-2 text-[11px] text-amber-200/80 leading-snug">{avisoCategoria(idioma, categoria)}</p>
+                  <p className="mt-2 text-[13px] text-amber-200/80 leading-snug">{avisoCategoria(idioma, categoria)}</p>
                 )}
               </div>
 
@@ -446,7 +446,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
                 <label htmlFor="cortesia-solidaria" className="text-xs font-black text-amber-300 flex items-center gap-1.5 cursor-pointer">
                   <Icon name="shield" width={30} height={30} /> {L(idioma, "Cortesia solidária (grátis)", "Cortesía solidaria (gratis)", "Free, solidarity help")}
                 </label>
-                <span className="text-[10px] text-slate-400 block">
+                <span className="text-[13px] text-slate-400 block">
                   {L(idioma, "Ponto de apoio na rota, recarga elétrica ou mentoria voluntária.", "Punto de apoyo en la ruta, carga eléctrica o mentoría voluntaria.", "A support stop along the route, power top-up or volunteer mentoring.")}
                 </span>
               </div>
@@ -505,7 +505,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
               onChange={(e) => setLgpdConsent(e.target.checked)}
               className="w-5 h-5 mt-0.5 accent-amber-500 cursor-pointer shrink-0"
             />
-            <label htmlFor="lgpdConsentInput" className="text-[11px] text-slate-300 leading-relaxed cursor-pointer">
+            <label htmlFor="lgpdConsentInput" className="text-[13px] text-slate-300 leading-relaxed cursor-pointer">
               <strong className="text-white font-bold">{L(idioma, "Consentimento LGPD (Lei nº 13.709/2018):", "Consentimiento LGPD (Ley nº 13.709/2018):", "LGPD consent (Law 13.709/2018):")}</strong> {L(idioma, "Autorizo expressamente o JobPago a tratar meus dados de contato para a finalidade exclusiva de intermediação e envio de serviços. Conheço a", "Autorizo expresamente a JobPago a tratar mis datos de contacto solo para intermediar y enviar servicios. Conozco la", "I expressly allow JobPago to process my contact details solely to match and send services. I have read the")}{" "}
               <Link href="/privacidade" target="_blank" className="text-amber-400 underline hover:text-amber-300">
                 {L(idioma, "Política de Privacidade", "Política de Privacidad", "Privacy Policy")}

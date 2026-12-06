@@ -227,7 +227,7 @@ export default function PerfilAllanClient() {
                 <button
                   type="button"
                   onClick={() => setXrayActive(!xrayActive)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold border transition-all cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-[13px] font-mono font-bold border transition-all cursor-pointer ${
                     xrayActive
                       ? "bg-cyan-400 text-slate-950 border-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.5)]"
                       : "bg-white/[0.06] text-cyan-300 border-cyan-500/30 hover:border-cyan-400"
@@ -311,7 +311,7 @@ export default function PerfilAllanClient() {
       <section id="keynote-video" className="mt-10 glass-panel rounded-3xl p-5 sm:p-8 border border-cyan-500/35 shadow-2xl relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
           <div>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[11px] font-mono font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[13px] font-mono font-bold uppercase tracking-wider">
               🎬 APRESENTAÇÃO KEYNOTE · PROJETOS EM AÇÃO NO NAVEGADOR
             </span>
             <h2 className="text-xl sm:text-3xl font-black text-white mt-2">
@@ -378,11 +378,11 @@ export default function PerfilAllanClient() {
                 }`}
               >
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-cyan-300 uppercase block">{c.tag}</span>
+                  <span className="text-[13px] font-mono font-bold text-cyan-300 uppercase block">{c.tag}</span>
                   <p className="text-sm font-black text-white mt-1">{c.titulo}</p>
-                  <p className="text-[11px] text-slate-300 mt-1 leading-snug">{c.sub}</p>
+                  <p className="text-[13px] text-slate-300 mt-1 leading-snug">{c.sub}</p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+                <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[13px] font-mono">
                   <span className="text-amber-300">{ativo ? "▶ Passando agora" : "⏭ Ver no vídeo"}</span>
                   <a
                     href={c.href}
@@ -456,17 +456,17 @@ export default function PerfilAllanClient() {
                 {/* TELEMETRIA AO VIVO DA CASA ROSA (CONECTADA À API /casarosa/api/admin/config) */}
                 <div className="mt-4 rounded-2xl bg-slate-950/85 border border-pink-500/35 p-3.5 text-xs">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 font-mono font-bold text-emerald-300 text-[11px] uppercase">
+                    <span className="inline-flex items-center gap-1.5 font-mono font-bold text-emerald-300 text-[13px] uppercase">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                       Status Ao Vivo · Prainha (Aquiraz/CE)
                     </span>
-                    <span className="font-mono text-[11px] text-pink-300 font-bold">
+                    <span className="font-mono text-[13px] text-pink-300 font-bold">
                       {statusCasaRosa.datasBloqueadas === 0
                         ? "✓ Datas Livres para Reserva"
                         : `${statusCasaRosa.datasBloqueadas} datas reservadas · Agenda Ativa`}
                     </span>
                   </div>
-                  <div className="mt-2 grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-[11px]">
+                  <div className="mt-2 grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-[13px]">
                     <div>
                       <span className="text-slate-400 block">Fim de Semana</span>
                       <strong className="text-white">R$ {statusCasaRosa.valorFimDeSemana.toLocaleString("pt-BR")}</strong>
@@ -962,7 +962,7 @@ export default function PerfilAllanClient() {
               className={`glass-panel rounded-3xl overflow-hidden border ${proj.cor} flex flex-col justify-between group hover:scale-[1.01] transition-all`}
             >
               <div>
-                <div className="px-4 py-2.5 bg-slate-950/80 border-b border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <div className="px-4 py-2.5 bg-slate-950/80 border-b border-white/10 flex items-center justify-between text-[13px] font-mono text-slate-400">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-rose-500" />
                     <span className="w-2 h-2 rounded-full bg-amber-400" />
@@ -980,7 +980,7 @@ export default function PerfilAllanClient() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
-                  <span className="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-white/15 text-[10px] font-mono font-bold text-amber-300 uppercase">
+                  <span className="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg bg-slate-950/85 border border-white/15 text-[13px] font-mono font-bold text-amber-300 uppercase">
                     {proj.tag}
                   </span>
                 </div>
@@ -1013,7 +1013,7 @@ export default function PerfilAllanClient() {
                   <button
                     type="button"
                     onClick={() => setModalBastidoresCasaRosa(true)}
-                    className="w-full py-2 px-3 rounded-xl text-[11px] font-mono font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 hover:border-cyan-400 cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full py-2 px-3 rounded-xl text-[13px] font-mono font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 hover:border-cyan-400 cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <span>💻 Ver Bastidores (Painel Micro-SaaS + Grupos FB)</span>
                   </button>
@@ -1092,7 +1092,7 @@ export default function PerfilAllanClient() {
                       className="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition-all duration-300"
                       loading="lazy"
                     />
-                    <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-slate-950/90 text-[9px] font-mono text-cyan-300 font-bold uppercase">
+                    <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-slate-950/90 text-[13px] font-mono text-cyan-300 font-bold uppercase">
                       {lab.tag}
                     </span>
                   </div>
@@ -1101,7 +1101,7 @@ export default function PerfilAllanClient() {
                   </h4>
                   <p className="mt-1 text-xs text-slate-400 leading-relaxed">{lab.desc}</p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <div className="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[13px] font-mono text-slate-400">
                   <span className="truncate max-w-[170px]">{lab.url}</span>
                   <span className="text-cyan-300 group-hover:translate-x-0.5 transition-transform">↗</span>
                 </div>
@@ -1162,7 +1162,7 @@ export default function PerfilAllanClient() {
           >
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
               <div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/15 border border-pink-500/35 text-pink-300 text-[11px] font-mono font-bold uppercase">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/15 border border-pink-500/35 text-pink-300 text-[13px] font-mono font-bold uppercase">
                   💻 BASTIDORES DO SISTEMA · CASA ROSA MICRO-SAAS
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black text-white mt-2">
@@ -1183,7 +1183,7 @@ export default function PerfilAllanClient() {
 
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="rounded-2xl bg-white/[0.04] border border-pink-500/30 p-4">
-                <span className="text-[10px] font-mono font-bold text-pink-300 uppercase">Módulo 01 · Reservas Pix</span>
+                <span className="text-[13px] font-mono font-bold text-pink-300 uppercase">Módulo 01 · Reservas Pix</span>
                 <h4 className="text-sm font-black text-white mt-1">Controle de Sinais 50% &amp; Comprovantes</h4>
                 <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
                   Gera protocolo único, calcula o sinal de 50% no Pix do proprietário, recebe o comprovante anexado e etiqueta reservas vindas por <code className="text-cyan-300">?ref=allan</code>.
@@ -1191,7 +1191,7 @@ export default function PerfilAllanClient() {
               </div>
 
               <div className="rounded-2xl bg-white/[0.04] border border-cyan-500/30 p-4">
-                <span className="text-[10px] font-mono font-bold text-cyan-300 uppercase">Módulo 02 · Agenda &amp; Preços</span>
+                <span className="text-[13px] font-mono font-bold text-cyan-300 uppercase">Módulo 02 · Agenda &amp; Preços</span>
                 <h4 className="text-sm font-black text-white mt-1">Tarifário &amp; Bloqueio em Tempo Real</h4>
                 <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
                   O proprietário altera o valor do pacote de fim de semana (atual: <strong>R$ {statusCasaRosa.valorFimDeSemana.toLocaleString("pt-BR")}</strong>) e bloqueia datas com 1 clique pelo celular.
@@ -1199,7 +1199,7 @@ export default function PerfilAllanClient() {
               </div>
 
               <div className="rounded-2xl bg-white/[0.04] border border-emerald-500/30 p-4">
-                <span className="text-[10px] font-mono font-bold text-emerald-300 uppercase">Módulo 03 · Divulgação</span>
+                <span className="text-[13px] font-mono font-bold text-emerald-300 uppercase">Módulo 03 · Divulgação</span>
                 <h4 className="text-sm font-black text-white mt-1">Publicador de Grupos do Facebook &amp; WhatsApp</h4>
                 <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
                   Gera textos persuasivos anti-bloqueio, baixa o kit de fotos reais e controla a fila diária de grupos do Facebook para lotar os fins de semana.

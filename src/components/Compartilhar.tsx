@@ -102,7 +102,7 @@ export default function Compartilhar({ card, titulo, link, compacto = false }: {
 
             <div className="pt-2 border-t border-black/10 flex flex-wrap gap-1.5">
               {FORMATOS.map(([f, rotulo]) => (
-                <button key={f} type="button" onClick={() => baixarCard(f)} className="px-2.5 py-1.5 rounded-lg bg-slate-200/80 text-[11px] font-semibold text-slate-800">
+                <button key={f} type="button" onClick={() => baixarCard(f)} className="px-2.5 py-1.5 rounded-lg bg-slate-200/80 text-[13px] font-semibold text-slate-800">
                   ⬇ {rotulo}
                 </button>
               ))}

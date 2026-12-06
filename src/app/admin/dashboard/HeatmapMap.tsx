@@ -97,7 +97,7 @@ export default function HeatmapMap({
     baseMarker.bindPopup(`
       <div style="font-family: system-ui; padding: 4px;">
         <div style="font-weight: 800; font-size: 13px; color: #4f46e5;">📍 BASE / COMPUTADOR ALLAN</div>
-        <div style="font-size: 11px; color: #64748b; margin-top: 2px;">GPS: ${currentLat.toFixed(4)}, ${currentLon.toFixed(4)}</div>
+        <div style="font-size: 13px; color: #64748b; margin-top: 2px;">GPS: ${currentLat.toFixed(4)}, ${currentLon.toFixed(4)}</div>
       </div>
     `);
     layersRef.current.push(baseMarker);
@@ -123,12 +123,12 @@ export default function HeatmapMap({
       const popupHtml = `
         <div style="font-family: system-ui; min-width: 230px; padding: 4px;">
           <div style="font-weight: 800; font-size: 13px; color: #0f172a;">${p.nome}</div>
-          <div style="font-size: 10px; font-weight: bold; color: #dc2626; margin: 4px 0;">🚫 SEM SITE • 🏛️ ZERO LICITAÇÕES</div>
-          <div style="font-size: 11px; color: #475569;">📏 <b>${p.distanciaM} m</b> de distância</div>
-          <div style="font-size: 11px; color: #475569;">📍 ${p.endereco} (${p.municipio})</div>
-          <div style="font-size: 11px; color: #475569;">💰 Capital: R$ ${Number(p.capitalSocial).toLocaleString("pt-BR")}</div>
-          <div style="font-size: 11px; color: #475569; margin-bottom: 6px;">🏷️ ${p.cnae}</div>
-          <button id="btn-lead-${p.cnpj}" style="width: 100%; padding: 6px 10px; border-radius: 6px; background: #4f46e5; color: #fff; border: none; font-weight: bold; cursor: pointer; font-size: 11px;">Carregar Diagnóstico Completo →</button>
+          <div style="font-size: 13px; font-weight: bold; color: #dc2626; margin: 4px 0;">🚫 SEM SITE • 🏛️ ZERO LICITAÇÕES</div>
+          <div style="font-size: 13px; color: #475569;">📏 <b>${p.distanciaM} m</b> de distância</div>
+          <div style="font-size: 13px; color: #475569;">📍 ${p.endereco} (${p.municipio})</div>
+          <div style="font-size: 13px; color: #475569;">💰 Capital: R$ ${Number(p.capitalSocial).toLocaleString("pt-BR")}</div>
+          <div style="font-size: 13px; color: #475569; margin-bottom: 6px;">🏷️ ${p.cnae}</div>
+          <button id="btn-lead-${p.cnpj}" style="width: 100%; padding: 6px 10px; border-radius: 6px; background: #4f46e5; color: #fff; border: none; font-weight: bold; cursor: pointer; font-size: 13px;">Carregar Diagnóstico Completo →</button>
         </div>
       `;
       pin.bindPopup(popupHtml);

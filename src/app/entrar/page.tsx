@@ -66,7 +66,7 @@ function FormularioEntrar() {
             )}
             <div className="flex items-center gap-3 my-2">
               <div className="h-px bg-white/10 flex-1" />
-              <span className="text-[10px] text-slate-500 uppercase font-mono">{t("ou", "o", "or")}</span>
+              <span className="text-[13px] text-slate-500 uppercase font-mono">{t("ou", "o", "or")}</span>
               <div className="h-px bg-white/10 flex-1" />
             </div>
           </div>

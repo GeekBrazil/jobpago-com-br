@@ -97,7 +97,7 @@ export default function PainelIndicacao() {
             <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               {[[String(d.cliques ?? 0), L(idioma, "cliques", "clics", "clicks")], [String(d.indicados?.length ?? 0), L(idioma, "indicados", "recomendados", "referrals")],
                 [brl(d.totais?.aguardando ?? 0), L(idioma, "aguardando 30 dias", "esperando 30 días", "waiting 30 days")], [brl((d.totais?.liberada ?? 0)), L(idioma, "a receber", "a cobrar", "to be paid")]].map(([v, r]) => (
-                <div key={r} className="rounded-2xl border border-white/10 p-3"><p className="text-lg font-black text-white">{v}</p><p className="text-[11px] text-slate-400">{r}</p></div>
+                <div key={r} className="rounded-2xl border border-white/10 p-3"><p className="text-lg font-black text-white">{v}</p><p className="text-[13px] text-slate-400">{r}</p></div>
               ))}
             </div>
           </div>

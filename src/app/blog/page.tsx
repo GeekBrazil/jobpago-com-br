@@ -52,7 +52,7 @@ export default async function BlogPage() {
       <BlogAdminIngestion />
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[10px] sm:text-xs font-black tracking-widest uppercase">
+        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[13px] sm:text-xs font-black tracking-widest uppercase">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
           {t("Conteúdo Autoral & Rota", "Contenido propio y ruta", "Original content & route")}
         </span>
@@ -83,10 +83,10 @@ export default async function BlogPage() {
                   </div>
                 )}
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                  <span className="text-[13px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
                     {article.category}
                   </span>
-                  <span className="text-[11px] text-slate-500 font-mono">
+                  <span className="text-[13px] text-slate-500 font-mono">
                     {new Date(article.publishedAt).toLocaleDateString(i === "en" ? "en-GB" : i === "es" ? "es-AR" : "pt-BR")}
                   </span>
                 </div>

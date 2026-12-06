@@ -30,7 +30,7 @@ export default async function ComoFuncionaPage() {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         {/* HERO */}
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[10px] sm:text-xs font-black tracking-widest uppercase">
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[13px] sm:text-xs font-black tracking-widest uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
             {t("Guia Rápido", "Guía rápida", "Quick guide")}
           </span>
@@ -102,23 +102,23 @@ export default async function ComoFuncionaPage() {
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-400">
+              <span className="text-[13px] font-mono font-bold uppercase tracking-widest text-amber-400">
                 {t("Caminho 01", "Camino 01", "Path 01")}
               </span>
               <h3 className="text-base font-black text-white mt-1">{t("Tarefa do negócio", "Tarea del negocio", "Business task")}</h3>
               <div className="flex flex-col gap-4 border-l border-white/10 pl-5 mt-4">
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 1</span>
+                  <span className="text-[13px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 1</span>
                   <p className="text-sm text-white font-bold mt-0.5">{t("Tarefa publicada", "Tarea publicada", "Task posted")}</p>
                   <p className="text-xs text-slate-400 mt-1">{t("O negócio diz o que precisa, o prazo e a faixa de valor.", "El negocio dice qué necesita, el plazo y el rango de valor.", "The business says what it needs, the deadline and the price range.")}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 2</span>
+                  <span className="text-[13px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 2</span>
                   <p className="text-sm text-white font-bold mt-0.5">{t("A gente chama quem faz", "Llamamos a quien lo hace", "We call someone to do it")}</p>
                   <p className="text-xs text-slate-400 mt-1">{t("Quem cadastrou serviço naquela área recebe o contato. Sem vitrine: ninguém fica com o telefone exposto.", "Quien registró su servicio en esa área recibe el contacto. Sin vidriera: nadie queda con el teléfono expuesto.", "People who registered a service in that area get the contact. No public listing: nobody's phone is exposed.")}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 3</span>
+                  <span className="text-[13px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 3</span>
                   <p className="text-sm text-white font-bold mt-0.5">{t("Combinado & PIX direto", "Acuerdo y PIX directo", "Agreed & direct PIX")}</p>
                   <p className="text-xs text-slate-400 mt-1">{t("Valor, prazo e entrega são negociados entre vocês. O PIX vai direto pra sua chave.", "Valor, plazo y entrega se negocian entre ustedes. El PIX va directo a tu clave.", "Price, deadline and delivery are agreed between you. The PIX goes straight to your key.")}</p>
                 </div>
@@ -126,23 +126,23 @@ export default async function ComoFuncionaPage() {
             </div>
 
             <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-400">
+              <span className="text-[13px] font-mono font-bold uppercase tracking-widest text-amber-400">
                 {t("Caminho 02", "Camino 02", "Path 02")}
               </span>
               <h3 className="text-base font-black text-white mt-1">{t("Cadastro & Despacho", "Registro y envío", "Sign-up & dispatch")}</h3>
               <div className="flex flex-col gap-4 border-l border-white/10 pl-5 mt-4">
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 1</span>
+                  <span className="text-[13px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 1</span>
                   <p className="text-sm text-white font-bold mt-0.5">{t("Cadastro & validação", "Registro y validación", "Sign-up & validation")}</p>
                   <p className="text-xs text-slate-400 mt-1">{t("WhatsApp com DDD e e-mail validados, pra contato direto dos dois lados.", "WhatsApp y e-mail validados, para un contacto directo de los dos lados.", "Validated WhatsApp and e-mail, for direct contact on both sides.")}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 2</span>
+                  <span className="text-[13px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 2</span>
                   <p className="text-sm text-white font-bold mt-0.5">{t("Envio pelo JobPago", "Envío por JobPago", "Sent by JobPago")}</p>
                   <p className="text-xs text-slate-400 mt-1">{t("A gente lê o pedido e despacha no WhatsApp pra rede que bate com o perfil que você descreveu.", "Leemos el pedido y lo enviamos por WhatsApp a la red que coincide con el perfil que describiste.", "We read the request and send it on WhatsApp to the people matching the profile you described.")}</p>
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 3</span>
+                  <span className="text-[13px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 3</span>
                   <p className="text-sm text-white font-bold mt-0.5">{t("PIX instantâneo", "PIX instantáneo", "Instant PIX")}</p>
                   <p className="text-xs text-slate-400 mt-1">{t("Negociação de valor e entrega combinada, sem taxa de intermediação.", "Valor y entrega acordados, sin tarifa de intermediación.", "Price and delivery agreed, no middleman fee.")}</p>
                 </div>
@@ -203,7 +203,7 @@ export default async function ComoFuncionaPage() {
                 <Icon name={cat.icone} width={56} height={56} />
                 <h3 className="text-sm font-black text-white mt-3">{tCategoria(i, cat.id, cat.nome)}</h3>
                 <p className="text-xs text-slate-400 mt-1">{tCategoriaDesc(i, cat.id, cat.descricao)}</p>
-                {cat.aviso && <p className="text-[11px] text-amber-200/80 mt-2 leading-snug">{cat.aviso[i]}</p>}
+                {cat.aviso && <p className="text-[13px] text-amber-200/80 mt-2 leading-snug">{cat.aviso[i]}</p>}
               </div>
             ))}
           </div>

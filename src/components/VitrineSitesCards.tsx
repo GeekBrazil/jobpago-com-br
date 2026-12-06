@@ -72,7 +72,7 @@ export function CardSiteComPrint({
     <div className="glass-panel rounded-3xl overflow-hidden border border-cyan-500/35 flex flex-col justify-between group hover:scale-[1.01] transition-all bg-slate-950/60">
       <div>
         {/* Barra Superior de Navegador (igual ao jobpago.com.br/allan) */}
-        <div className="px-4 py-2.5 bg-slate-950/90 border-b border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <div className="px-4 py-2.5 bg-slate-950/90 border-b border-white/10 flex items-center justify-between text-[13px] font-mono text-slate-400">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-rose-500" />
             <span className="w-2 h-2 rounded-full bg-amber-400" />
@@ -106,7 +106,7 @@ export function CardSiteComPrint({
             }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent" />
-          <span className="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg bg-slate-950/90 border border-white/20 text-[10px] font-mono font-bold text-cyan-200 uppercase">
+          <span className="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg bg-slate-950/90 border border-white/20 text-[13px] font-mono font-bold text-cyan-200 uppercase">
             PRINT AO VIVO
           </span>
         </div>
@@ -200,7 +200,7 @@ export function CampoSitesPortfolio({
         <span className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">
           📸 VITRINE DE SITES COM PRINT AUTOMÁTICO
         </span>
-        <span className="text-[11px] font-mono text-slate-400">{sites.length}/9 cards</span>
+        <span className="text-[13px] font-mono text-slate-400">{sites.length}/9 cards</span>
       </div>
       <p className="text-sm font-bold text-white mt-1">{rotulo}</p>
       <p className="text-xs text-slate-300 mt-1 leading-relaxed">{subtitulo}</p>

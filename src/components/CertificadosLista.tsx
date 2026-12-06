@@ -59,10 +59,10 @@ export default function CertificadosLista() {
               <div key={r.id} className="glass-card glass-amber rounded-3xl p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-1.5 mb-3">
-                    <span className="text-[10px] font-black px-2 py-1 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1">
+                    <span className="text-[13px] font-black px-2 py-1 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1">
                       <Icon name="shield" width={26} height={26} /> {t("Lugar para dormir", "Lugar para dormir", "Place to sleep")}
                     </span>
-                    <span className={`text-[10px] font-black px-2 py-1 rounded-xl border ${h.cor}`}>{tHonra(i, h.id, "nome", h.nome)}</span>
+                    <span className={`text-[13px] font-black px-2 py-1 rounded-xl border ${h.cor}`}>{tHonra(i, h.id, "nome", h.nome)}</span>
                   </div>
                   <h3 className="text-base font-black text-white leading-snug">{r.nome}</h3>
                   <p className="text-xs text-slate-400 mt-1">{tTipo(i, r.tipo, NOME_TIPO[r.tipo] ?? r.tipo)}{r.preco_noite ? ` · ${t("noite", "noche", "night")} ${r.preco_noite}` : ""}</p>

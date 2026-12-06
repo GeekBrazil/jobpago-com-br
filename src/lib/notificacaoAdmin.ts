@@ -78,7 +78,7 @@ export async function notificarAdminNovoCadastro(params: NotificacaoLeadParams):
         ${tipo ? `<tr><td style="padding: 8px 0; color: #94a3b8;">Categoria:</td><td style="color: #fff;">${tipo}</td></tr>` : ""}
         ${detalhes ? `<tr><td style="padding: 8px 0; color: #94a3b8; vertical-align: top;">Detalhes:</td><td style="color: #cbd5e1; line-height: 1.5;">${detalhes}</td></tr>` : ""}
       </table>
-      <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: #64748b;">
+      <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 14px; color: #64748b;">
         JobPago · Sistema Automático de Notificações
       </div>
     </div>

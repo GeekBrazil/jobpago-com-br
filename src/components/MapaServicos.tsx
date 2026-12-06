@@ -170,7 +170,7 @@ export default function MapaServicos({
       dica.textContent = tRef.current("Use 2 dedos pra mover o mapa", "Usá 2 dedos para mover el mapa", "Use 2 fingers to move the map");
       dica.style.cssText =
         "position:absolute;left:50%;bottom:14px;transform:translateX(-50%);" +
-        "background:rgba(0,0,0,0.8);color:#fff;font-size:11px;font-weight:700;" +
+        "background:rgba(0,0,0,0.8);color:#fff;font-size:13px;font-weight:700;" +
         "padding:6px 12px;border-radius:999px;z-index:1500;pointer-events:none;" +
         "opacity:0;transition:opacity 200ms ease;white-space:nowrap;";
       container.appendChild(dica);
@@ -320,7 +320,7 @@ export default function MapaServicos({
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 11px;
+          font-size: 13px;
           cursor: pointer;
           transition: transform 0.2s;
         "></div>
@@ -339,7 +339,7 @@ export default function MapaServicos({
       const popupContent = document.createElement("div");
       popupContent.className = "p-2 min-w-[200px]";
       popupContent.innerHTML = `
-        <div style="font-size: 11px; font-weight: 800; color: ${color}; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">
+        <div style="font-size: 13px; font-weight: 800; color: ${color}; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">
           ${nomeCategoriaRef.current(pt.category)}
         </div>
         <div style="font-size: 14px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 6px;">
@@ -348,7 +348,7 @@ export default function MapaServicos({
         <div style="font-size: 13px; font-weight: 900; color: #10b981; margin-bottom: 8px;">
           R$ ${pt.budget.toLocaleString("pt-BR")} ${tRef.current("via PIX", "por PIX", "via PIX")}
         </div>
-        <div style="font-size: 11px; color: #9ca3af; margin-bottom: 10px; display:flex; align-items:center; gap:4px;">
+        <div style="font-size: 13px; color: #9ca3af; margin-bottom: 10px; display:flex; align-items:center; gap:4px;">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.5a7 7 0 1 0-14 0C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
           ${pt.location}
         </div>
@@ -357,7 +357,7 @@ export default function MapaServicos({
           background: linear-gradient(90deg, #10b981, #06b6d4);
           color: #000;
           font-weight: 800;
-          font-size: 11px;
+          font-size: 13px;
           padding: 6px 12px;
           border-radius: 8px;
           border: none;
@@ -446,13 +446,13 @@ export default function MapaServicos({
           popup.className = "p-2 min-w-[200px]";
           popup.innerHTML = `
             <img src="${p.foto_url}" style="width:100%; border-radius:8px; margin-bottom:8px; max-height:140px; object-fit:cover;" />
-            <div style="font-size: 10px; font-weight: 800; color: ${cor}; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">
+            <div style="font-size: 13px; font-weight: 800; color: ${cor}; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">
               ${LABEL_TIPO[p.tipo_contribuidor] || tRef.current("Comunidade", "Comunidad", "Community")}
             </div>
             <div style="font-size: 14px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 4px;">
               ${p.titulo}
             </div>
-            ${p.descricao ? `<div style="font-size: 12px; color: #9ca3af;">${p.descricao}</div>` : ""}
+            ${p.descricao ? `<div style="font-size: 14px; color: #9ca3af;">${p.descricao}</div>` : ""}
           `;
           marker.bindPopup(popup);
           marker.addTo(layer);
@@ -552,7 +552,7 @@ export default function MapaServicos({
       html: `<div style="
         width: 26px; height: 26px; border-radius: 50%;
         background: #fbbf24; border: 3px solid #78350f;
-        color: #1c1005; font-weight: 900; font-size: 12px;
+        color: #1c1005; font-weight: 900; font-size: 14px;
         display: flex; align-items: center; justify-content: center;
         box-shadow: 0 0 10px rgba(251,191,36,0.6);
       ">${numero}</div>`,
@@ -677,7 +677,7 @@ export default function MapaServicos({
               {t("Mapa de Serviços GPS", "Mapa de servicios GPS", "GPS services map")}
             </span>
           </div>
-          <p className="text-[11px] text-zinc-400 mt-1">
+          <p className="text-[13px] text-zinc-400 mt-1">
             {visiblePointsCount} {t("pontos disponíveis na região", "puntos disponibles en la región", "points available in the area")}
           </p>
         </div>
@@ -780,14 +780,14 @@ export default function MapaServicos({
 
       {/* Legenda de Categorias Rápidas */}
       <div className="absolute bottom-4 left-4 z-[1000] hidden sm:flex items-center gap-2 bg-[#08080c]/90 backdrop-blur-md border border-white/10 rounded-2xl p-2.5 shadow-xl">
-        <span className="text-[10px] font-bold text-zinc-400 uppercase px-1">{t("Legenda:", "Leyenda:", "Legend:")}</span>
-        <div className="flex items-center gap-1.5 text-[11px] text-zinc-300">
+        <span className="text-[13px] font-bold text-zinc-400 uppercase px-1">{t("Legenda:", "Leyenda:", "Legend:")}</span>
+        <div className="flex items-center gap-1.5 text-[13px] text-zinc-300">
           <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span> {tCategoria(idioma, "vanlife", "Nômade & Infra")}
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-zinc-300">
+        <div className="flex items-center gap-1.5 text-[13px] text-zinc-300">
           <span className="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> {tCategoria(idioma, "devs", "Tecnologia & TI")}
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-zinc-300">
+        <div className="flex items-center gap-1.5 text-[13px] text-zinc-300">
           <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span> {tCategoria(idioma, "estrada", "Estrada & Cargas")}
         </div>
       </div>

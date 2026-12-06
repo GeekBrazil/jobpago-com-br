@@ -102,7 +102,7 @@ export default function Home() {
               <span className="text-xl sm:text-2xl font-black tracking-tight text-white leading-none">
                 JobPago<span className="text-amber-400">.</span>
               </span>
-              <span className="hidden sm:block text-[9px] font-mono font-bold tracking-wider text-slate-400 uppercase mt-0.5">
+              <span className="hidden sm:block text-[13px] font-mono font-bold tracking-wider text-slate-400 uppercase mt-0.5">
                 {L(idioma, "renda na viagem", "ingresos en el viaje", "income on the go")}
               </span>
             </div>
@@ -139,10 +139,10 @@ export default function Home() {
             >
               <Icon name="shield" width={20} height={20} />
               <div className="flex flex-col text-left">
-                <span className="text-[11px] font-black text-white leading-tight truncate max-w-[65px] sm:max-w-[110px]">
+                <span className="text-[13px] font-black text-white leading-tight truncate max-w-[65px] sm:max-w-[110px]">
                   {viajante ? viajante.nome.split(" ")[0] : L(idioma, "Viajante", "Viajero", "Traveller")}
                 </span>
-                <span className="text-[9px] text-amber-400 font-bold leading-tight">
+                <span className="text-[13px] text-amber-400 font-bold leading-tight">
                   {viajante ? `${L(idioma, "Nível", "Nivel", "Level")} ${viajante.nivel}` : L(idioma, "Pontuar", "Sumar puntos", "Earn points")}
                 </span>
               </div>
@@ -174,7 +174,7 @@ export default function Home() {
       <section className="relative hero-grid-pattern pt-6 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center overflow-hidden">
         <div className="text-center max-w-4xl mx-auto relative z-10">
           {/* BADGE DE CONFIANÇA PIX DIRETO */}
-          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[10px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase mb-5 sm:mb-6 shadow-xl">
+          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[13px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase mb-5 sm:mb-6 shadow-xl">
             <span className="w-2 h-2 rounded-full bg-amber-400 motion-safe:animate-pulse shrink-0"></span>
             <span>{L(idioma, "PIX COMBINADO DIRETO ENTRE AS PARTES · 0% DE COMISSÕES", "PIX ACORDADO DIRECTO ENTRE LAS PARTES · 0% DE COMISIONES", "PIX PAID DIRECTLY BETWEEN THE PARTIES · 0% COMMISSION")}</span>
           </div>
@@ -193,7 +193,7 @@ export default function Home() {
           <div className="mt-8 sm:mt-10 grid gap-4 sm:grid-cols-2 text-left">
             <div className="glass-panel rounded-3xl p-5 sm:p-7 border border-amber-500/25 flex flex-col justify-between">
               <div>
-                <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-400">{L(idioma, "Tenho um negócio", "Tengo un negocio", "I have a business")}</p>
+                <p className="text-[13px] font-mono font-bold uppercase tracking-widest text-amber-400">{L(idioma, "Tenho um negócio", "Tengo un negocio", "I have a business")}</p>
                 <h2 className="mt-1.5 text-xl sm:text-2xl font-black text-white">{L(idioma, "Mais clientes no bairro e na rota", "Más clientes en el barrio y en la ruta", "More customers in the neighbourhood and along the route")}</h2>
                 <p className="mt-2 text-sm text-slate-300 leading-relaxed">
                   {L(idioma, "Diga a tarefa (fotos, Instagram, cardápio, frete, atendimento) e encontre quem faz, com Pix direto. Receba o registro de visita da expedição.", "Contá la tarea (fotos, Instagram, menú, flete, atención) y encontrá quién la hace, con Pix directo. Recibí el registro de visita de la expedición.", "Describe the task (photos, Instagram, menu, freight, customer service) and find who does it, paid by Pix. Get an expedition visit record.")}
@@ -212,7 +212,7 @@ export default function Home() {
             </div>
             <div className="glass-panel rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
               <div>
-                <p className="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-400">{L(idioma, "Quero renda", "Quiero ingresos", "I want income")}</p>
+                <p className="text-[13px] font-mono font-bold uppercase tracking-widest text-amber-400">{L(idioma, "Quero renda", "Quiero ingresos", "I want income")}</p>
                 <h2 className="mt-1.5 text-xl sm:text-2xl font-black text-white">{L(idioma, "Trabalho de verdade, pago por Pix", "Trabajo de verdad, pagado por Pix", "Real work, paid by Pix")}</h2>
                 <p className="mt-2 text-sm text-slate-300 leading-relaxed">
                   {L(idioma, "Conte o que você faz e de onde atende (na sua cidade, remoto ou na estrada). Quando uma empresa precisar do seu serviço, o chamado vai direto para o seu WhatsApp.", "Contá qué hacés y desde dónde atendés (en tu ciudad, remoto o en la ruta). Cuando una empresa necesite tu servicio, el contacto va directo a tu WhatsApp.", "Tell us what you do and where you operate from (in town, remotely or on the road). When a business needs your work, the lead goes straight to your WhatsApp.")}
@@ -301,22 +301,22 @@ export default function Home() {
               <div className="glass-card p-3 rounded-2xl text-center flex flex-col items-center">
                 <Icon name="shower" width={52} height={52} className="mb-1 text-amber-400" />
                 <span className="text-xs font-bold text-white block">{L(idioma, "Chuveiro quente", "Ducha caliente", "Hot shower")}</span>
-                <span className="text-[10px] text-slate-400">{L(idioma, "Banhos privativos", "Duchas privadas", "Private showers")}</span>
+                <span className="text-[13px] text-slate-400">{L(idioma, "Banhos privativos", "Duchas privadas", "Private showers")}</span>
               </div>
               <div className="glass-card p-3 rounded-2xl text-center flex flex-col items-center">
                 <Icon name="plug" width={52} height={52} className="mb-1 text-amber-400" />
                 <span className="text-xs font-bold text-white block">Carga 110V/220V/32A</span>
-                <span className="text-[10px] text-slate-400">{L(idioma, "Vans & baterias", "Vans y baterías", "Vans & batteries")}</span>
+                <span className="text-[13px] text-slate-400">{L(idioma, "Vans & baterias", "Vans y baterías", "Vans & batteries")}</span>
               </div>
               <div className="glass-card p-3 rounded-2xl text-center flex flex-col items-center">
                 <Icon name="van" width={52} height={52} className="mb-1 text-amber-400" />
                 <span className="text-xs font-bold text-white block">{L(idioma, "Motorhome & garagem", "Motorhome y garaje", "Motorhome & parking")}</span>
-                <span className="text-[10px] text-slate-400">{L(idioma, "Pernoite", "Pernocte", "Overnight")}</span>
+                <span className="text-[13px] text-slate-400">{L(idioma, "Pernoite", "Pernocte", "Overnight")}</span>
               </div>
               <div className="glass-card p-3 rounded-2xl text-center flex flex-col items-center">
                 <Icon name="wifi" width={52} height={52} className="mb-1 text-amber-400" />
                 <span className="text-xs font-bold text-white block">Internet</span>
-                <span className="text-[10px] text-slate-400">{L(idioma, "Velocidade medida", "Velocidad medida", "Measured speed")}</span>
+                <span className="text-[13px] text-slate-400">{L(idioma, "Velocidade medida", "Velocidad medida", "Measured speed")}</span>
               </div>
             </div>
 
@@ -364,7 +364,7 @@ export default function Home() {
                   <p className="mt-3 text-sm font-bold text-white">{tHonra(idioma, n.id, "como", n.como)}</p>
                   <p className="mt-1 text-xs text-slate-300 leading-relaxed">{tHonra(idioma, n.id, "desc", n.desc)}</p>
                 </div>
-                <p className="mt-4 pt-3 border-t border-white/10 text-[11px] text-amber-200/90 leading-relaxed">{tHonra(idioma, n.id, "ganha", n.ganha)}</p>
+                <p className="mt-4 pt-3 border-t border-white/10 text-[13px] text-amber-200/90 leading-relaxed">{tHonra(idioma, n.id, "ganha", n.ganha)}</p>
               </div>
             ))}
           </div>
@@ -395,7 +395,7 @@ export default function Home() {
 
         {/* espaço limpo: aqui o cenário 3D do fundo enquadra o ponto de apoio (ilustração, não um lugar real) */}
         <div className="min-h-[70vh] sm:min-h-[80vh]" aria-hidden="true" />
-        <p className="text-center text-[11px] text-slate-400">
+        <p className="text-center text-[13px] text-slate-400">
           {L(idioma, "Ilustração. Os primeiros lugares para dormir serão visitados na Expedição nº 01 · Fortaleza → Paraty, pelo litoral", "Ilustración. Los primeros lugares para dormir se visitarán en la Expedición nº 01 · Fortaleza → Paraty, por la costa", "Illustration. The first places to sleep will be visited on Expedition no. 01 · Fortaleza → Paraty, along the coast")}
         </p>
 
@@ -492,7 +492,7 @@ export default function Home() {
 
             <div className="bg-black/40 border border-white/10 p-4 rounded-2xl mb-6 flex items-center justify-between">
               <div>
-                <span className="text-[10px] text-slate-400 uppercase block font-mono">{L(idioma, "Valor combinado", "Valor acordado", "Agreed price")}</span>
+                <span className="text-[13px] text-slate-400 uppercase block font-mono">{L(idioma, "Valor combinado", "Valor acordado", "Agreed price")}</span>
                 <span className="text-2xl font-black text-amber-400 font-mono flex items-center gap-2">
                   {selectedJob.budget === 0 ? (<><Icon name="shield" width={40} height={40} /> {L(idioma, "CORTESIA", "CORTESÍA", "FREE")}</>) : `R$ ${selectedJob.budget.toLocaleString("pt-BR")}`}
                 </span>
@@ -543,7 +543,7 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <p className="max-w-7xl mx-auto mt-4 text-[11px] text-slate-400 leading-relaxed">62.685.514 ALLAN CANDIDO · CNPJ 62.685.514/0001-85 · Rua Leontino Antonio de Souza, 85, Água Santa, Angra dos Reis/RJ, CEP 23915-505</p>
+        <p className="max-w-7xl mx-auto mt-4 text-[13px] text-slate-400 leading-relaxed">62.685.514 ALLAN CANDIDO · CNPJ 62.685.514/0001-85 · Rua Leontino Antonio de Souza, 85, Água Santa, Angra dos Reis/RJ, CEP 23915-505</p>
       </footer>
 
       {/* ── DOCK INFERIOR ESTILO iOS (MOBILE) ── */}

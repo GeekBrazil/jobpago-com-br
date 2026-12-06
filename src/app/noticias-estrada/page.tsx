@@ -24,7 +24,7 @@ export default async function NoticiasEstradaPage() {
       <TopoSimples />
 
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[10px] sm:text-xs font-black tracking-widest uppercase">
+        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[13px] sm:text-xs font-black tracking-widest uppercase">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
           {t("Expedição Fortaleza → Paraty", "Expedición Fortaleza → Paraty", "Fortaleza → Paraty Expedition")}
         </span>
@@ -57,7 +57,7 @@ export default async function NoticiasEstradaPage() {
           ) : (
             NOTICIAS_ESTRADA.map((post) => (
               <article key={post.id} className="glass-card rounded-3xl p-6 sm:p-8">
-                <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-widest">
+                <span className="text-[13px] font-mono font-bold text-amber-400 uppercase tracking-widest">
                   {post.data}
                 </span>
                 <h2 className="text-xl font-black text-white mt-1">{post.titulo}</h2>

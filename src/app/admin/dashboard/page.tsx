@@ -554,7 +554,7 @@ export default function DashboardPage() {
                         <div className="text-xl font-bold text-indigo-600 mt-1">
                           {territorio.raioPerimetro.densidade500m}
                         </div>
-                        <div className="text-[10px] text-slate-400">mesmo ramo</div>
+                        <div className="text-[13px] text-slate-400">mesmo ramo</div>
                       </div>
 
                       <div className="p-3 bg-slate-50 rounded-lg border border-slate-100">
@@ -562,7 +562,7 @@ export default function DashboardPage() {
                         <div className="text-xl font-bold text-indigo-600 mt-1">
                           {territorio.raioPerimetro.densidade1km}
                         </div>
-                        <div className="text-[10px] text-slate-400">no perímetro</div>
+                        <div className="text-[13px] text-slate-400">no perímetro</div>
                       </div>
 
                       <div className="p-3 bg-slate-50 rounded-lg border border-slate-100">
@@ -570,7 +570,7 @@ export default function DashboardPage() {
                         <div className="text-xl font-bold text-indigo-600 mt-1">
                           {territorio.raioPerimetro.densidade3km}
                         </div>
-                        <div className="text-[10px] text-slate-400">polo regional</div>
+                        <div className="text-[13px] text-slate-400">polo regional</div>
                       </div>
                     </div>
 
@@ -583,7 +583,7 @@ export default function DashboardPage() {
                         {territorio.raioPerimetro.concorrentesProximos?.map((c: any, i: number) => (
                           <div key={i} className="p-2.5 rounded-lg border border-slate-100 bg-slate-50">
                             <div className="font-bold text-slate-900">{c.nome}</div>
-                            <div className="text-[11px] text-slate-500 mt-0.5">{c.bairro} • {c.cnae}</div>
+                            <div className="text-[13px] text-slate-500 mt-0.5">{c.bairro} • {c.cnae}</div>
                           </div>
                         ))}
                       </div>
@@ -597,7 +597,7 @@ export default function DashboardPage() {
                       <ol className="space-y-1.5 text-xs text-slate-600">
                         {territorio.raioPerimetro.radarRotaProspeccao?.map((r: any, idx: number) => (
                           <li key={idx} className="flex items-start gap-2">
-                            <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center shrink-0 text-[11px]">
+                            <span className="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center shrink-0 text-[13px]">
                               {r.ordem}
                             </span>
                             <span><b>{r.tipo}:</b> {r.acao}</span>

@@ -112,7 +112,7 @@ export function molduraJobPago(titulo: string, corpoHtml: string, rodapeHtml?: s
           </tr>
           <!-- Rodapé -->
           <tr>
-            <td style="padding:24px 32px;font-size:12px;color:#64748b;background-color:#090d16;border-top:1px solid #1e293b;line-height:1.5">
+            <td style="padding:24px 32px;font-size:14px;color:#64748b;background-color:#090d16;border-top:1px solid #1e293b;line-height:1.5">
               ${rodape}
             </td>
           </tr>

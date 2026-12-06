@@ -24,7 +24,7 @@ export default async function ContribuirPage() {
 
       <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[10px] sm:text-xs font-black tracking-widest uppercase">
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[13px] sm:text-xs font-black tracking-widest uppercase">
             <Icon name="pin" width={30} height={30} /> {t("Camada da Comunidade", "Capa de la Comunidad", "Community Layer")}
           </span>
 

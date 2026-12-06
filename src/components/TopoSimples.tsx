@@ -15,7 +15,7 @@ export default async function TopoSimples() {
           </div>
           <div className="flex flex-col">
             <span className="text-lg sm:text-2xl font-black tracking-tight text-white leading-none">JobPago<span className="text-amber-400">.</span></span>
-            <span className="hidden sm:block text-[9px] font-mono font-bold tracking-wider text-slate-400 uppercase mt-0.5">{L(i, "renda na viagem", "ingresos en el viaje", "income on the go")}</span>
+            <span className="hidden sm:block text-[13px] font-mono font-bold tracking-wider text-slate-400 uppercase mt-0.5">{L(i, "renda na viagem", "ingresos en el viaje", "income on the go")}</span>
           </div>
         </Link>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">

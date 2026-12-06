@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
     `<p>Olá, <strong>${nome}</strong>.</p>
      <p>${corpo}</p>
      <p style="margin:20px 0;"><a href="${linkFinal}" style="background:#f59e0b;color:#090d16;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold;">${labelBotao}</a></p>
-     <p style="font-size:12px;color:#64748b;">Link direto: ${linkFinal}</p>`,
+     <p style="font-size:14px;color:#64748b;">Link direto: ${linkFinal}</p>`,
   );
   await enviarEmail(email, assunto, htmlGuia, `Olá ${nome}, ${corpo} Acesse: ${linkFinal}`).catch(() => false);
 

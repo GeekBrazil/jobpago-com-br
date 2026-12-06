@@ -275,7 +275,7 @@ export default function EcossistemaIANegocios({ idioma }: Props) {
             {/* Dor vs Solução */}
             <div className="space-y-3">
               <div className="rounded-2xl bg-rose-950/20 border border-rose-500/20 p-4">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-rose-400 font-bold block mb-1">
+                <span className="text-[13px] font-mono uppercase tracking-wider text-rose-400 font-bold block mb-1">
                   {L(idioma, "ONDE O NEGÓCIO PERDE VENDA", "DÓNDE PIERDE VENTAS EL NEGOCIO", "WHERE SALES ARE LOST")}
                 </span>
                 <p className="text-xs sm:text-sm text-rose-200/90 leading-relaxed">
@@ -284,7 +284,7 @@ export default function EcossistemaIANegocios({ idioma }: Props) {
               </div>
 
               <div className="rounded-2xl bg-emerald-950/25 border border-emerald-500/30 p-4">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold block mb-1">
+                <span className="text-[13px] font-mono uppercase tracking-wider text-emerald-400 font-bold block mb-1">
                   {L(idioma, "COMO RESOLVEMOS NO WHATSAPP", "CÓMO LO RESOLVEMOS EN WHATSAPP", "HOW IT WORKS ON WHATSAPP")}
                 </span>
                 <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed font-medium">
@@ -326,7 +326,7 @@ export default function EcossistemaIANegocios({ idioma }: Props) {
                     <span className="text-xs font-mono font-bold text-amber-400">
                       {p.etapa}
                     </span>
-                    <span className="w-5 h-5 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-[10px] font-mono text-amber-300">
+                    <span className="w-5 h-5 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-[13px] font-mono text-amber-300">
                       {idx + 1}
                     </span>
                   </div>

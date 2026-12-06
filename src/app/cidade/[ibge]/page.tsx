@@ -151,10 +151,10 @@ export default async function RelatorioCidadePage({ params }: Props) {
           <div className="mt-6 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-pink-500/15 via-slate-900/90 to-cyan-500/10 border border-pink-500/40 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 shadow-xl">
             <div className="max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="px-3 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-300 text-[11px] font-mono font-bold uppercase">
+                <span className="px-3 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-300 text-[13px] font-mono font-bold uppercase">
                   🏡 Hospedagem Parceira Verificada · Prainha (Aquiraz/CE)
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[10px] font-mono font-bold uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[13px] font-mono font-bold uppercase">
                   Case Oficial 3D · Allan Cândido
                 </span>
               </div>

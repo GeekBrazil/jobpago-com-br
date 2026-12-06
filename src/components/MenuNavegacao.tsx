@@ -182,7 +182,7 @@ export default function MenuNavegacao() {
           >
             <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/10 sticky top-0 bg-[#07090e]/95 backdrop-blur-xl z-10 pt-1">
               <div>
-                <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-400">
+                <p className="text-[13px] font-mono font-bold uppercase tracking-widest text-amber-400">
                   JobPago · {L(idioma, "Navegação Completa", "Navegación Completa", "Full Navigation")}
                 </p>
                 <h2 className="text-lg font-black text-white">
@@ -202,7 +202,7 @@ export default function MenuNavegacao() {
             <div className="mt-5 space-y-6">
               {secoes.map((secao) => (
                 <div key={secao.titulo}>
-                  <h3 className="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-400/90 mb-2.5">
+                  <h3 className="text-[13px] font-mono font-bold uppercase tracking-widest text-amber-400/90 mb-2.5">
                     {secao.titulo}
                   </h3>
                   <div className="space-y-2">

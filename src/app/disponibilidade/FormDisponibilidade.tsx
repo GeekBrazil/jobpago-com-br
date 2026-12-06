@@ -119,7 +119,7 @@ export default function FormDisponibilidade() {
           ))}
         </div>
         {[...new Set(f.categorias.map((id) => avisoCategoria(idioma, id)).filter(Boolean))].map((aviso) => (
-          <p key={aviso} className="mt-2 text-[11px] text-amber-200/80 leading-snug">{aviso}</p>
+          <p key={aviso} className="mt-2 text-[13px] text-amber-200/80 leading-snug">{aviso}</p>
         ))}
         <textarea maxLength={500} value={f.faz} onChange={(e) => setF({ ...f, faz: e.target.value })} rows={3}
           placeholder={L(idioma, "Em uma frase: ex. edito vídeo curto para Instagram, tenho drone, faço frete de retorno SP–RJ…", "En una frase: ej. edito videos cortos para Instagram, tengo dron, hago fletes de vuelta SP–RJ…", "In one line: e.g. I edit short videos for Instagram, I have a drone, I do return freight SP–RJ…")} className={campo + " mt-3"} />

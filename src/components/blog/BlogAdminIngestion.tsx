@@ -285,7 +285,7 @@ export default function BlogAdminIngestion() {
                 <p className="text-xs font-bold leading-tight">
                   Painel de Ingestão de Blog • {adminUser?.name || "Allan Candido"}
                 </p>
-                <p className="text-[10px] text-amber-400 font-mono">
+                <p className="text-[13px] text-amber-400 font-mono">
                   {adminUser?.email || "angravirtualpro@gmail.com"} (Reconhecido como Admin)
                 </p>
               </div>
@@ -332,7 +332,7 @@ export default function BlogAdminIngestion() {
 
           {localArticles.length > 0 && (
             <div className="max-w-6xl mx-auto mt-4 p-4 rounded-2xl bg-black/40 border border-white/5">
-              <p className="text-[10px] font-bold tracking-wider uppercase text-slate-400 mb-3">
+              <p className="text-[13px] font-bold tracking-wider uppercase text-slate-400 mb-3">
                 Artigos Prontos para Ingestão e Exclusão Automática da Pasta Local ({localArticles.length}):
               </p>
               <div className="grid gap-3">
@@ -343,10 +343,10 @@ export default function BlogAdminIngestion() {
                   >
                     <div className="flex-1 min-w-[280px]">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                        <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
                           {item.parsed.category}
                         </span>
-                        <span className="text-[11px] text-slate-500 font-mono">{item.name}</span>
+                        <span className="text-[13px] text-slate-500 font-mono">{item.name}</span>
                       </div>
                       <h4 className="text-sm font-bold text-white mb-0.5">{item.parsed.title}</h4>
                       <p className="text-xs text-slate-400 line-clamp-1">{item.parsed.summary}</p>
@@ -442,7 +442,7 @@ export default function BlogAdminIngestion() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest">
+              <span className="text-[13px] font-bold text-amber-400 uppercase tracking-widest">
                 Prévia • {previewArticle.category}
               </span>
               <button onClick={() => setPreviewArticle(null)} className="text-slate-400 hover:text-white">✕</button>

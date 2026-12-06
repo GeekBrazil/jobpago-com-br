@@ -158,7 +158,7 @@ export default function ContribuirFotoForm() {
             }}
             className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-black file:font-bold file:text-xs"
           />
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[13px] text-slate-500 mt-1">
             {t("Se a foto tiver GPS (a maioria das câmeras de celular tem), a localização é automática.", "Si la foto tiene GPS (la mayoría de las cámaras de celular lo tienen), la ubicación es automática.", "If the photo has GPS (most phone cameras do), the location is automatic.")}
           </p>
         </div>

@@ -410,7 +410,7 @@ export default function PainelViajante() {
           <div className="mt-8 glass-panel rounded-3xl p-6 border border-amber-500/30">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-400">
+                <span className="text-[13px] font-mono font-bold uppercase tracking-widest text-amber-400">
                   {idioma === "es" ? "Tu perfil profissional" : idioma === "en" ? "Your professional profile" : "Seu Perfil Profissional"}
                 </span>
                 <h2 className="text-xl font-black text-white mt-0.5">
@@ -503,7 +503,7 @@ export default function PainelViajante() {
           <div className="mt-8 glass-panel rounded-3xl p-6 border border-emerald-500/30">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-400">
+                <span className="text-[13px] font-mono font-bold uppercase tracking-widest text-emerald-400">
                   {idioma === "es" ? "Hospedaje & Punto de Apoyo" : idioma === "en" ? "Lodging & Support Point" : "Hospedagem & Ponto de Apoio"}
                 </span>
                 <h2 className="text-xl font-black text-white mt-0.5">
@@ -554,7 +554,7 @@ export default function PainelViajante() {
                         {est.oferece.map((o) => (
                           <span
                             key={o}
-                            className="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-white/[0.06] text-slate-300 border border-white/10 uppercase"
+                            className="text-[13px] font-bold px-2 py-0.5 rounded-lg bg-white/[0.06] text-slate-300 border border-white/10 uppercase"
                           >
                             ✓ {o}
                           </span>
@@ -807,7 +807,7 @@ export default function PainelViajante() {
                   placeholder="Ex: Faço edição de vídeo, fotos com drone e gestão de Instagram para pousadas e restaurantes..."
                   className="w-full rounded-2xl bg-slate-950/80 border border-white/15 p-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400 leading-relaxed"
                 />
-                <span className="text-[11px] text-slate-500 block text-right mt-1">
+                <span className="text-[13px] text-slate-500 block text-right mt-1">
                   {editServico.faz.length}/1200 caracteres
                 </span>
               </div>

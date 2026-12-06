@@ -53,7 +53,7 @@ export default function ReguaContribuicao() {
                   className="absolute -translate-x-1/2 flex flex-col items-center"
                 >
                   <span
-                    className={`text-[9px] font-black px-1.5 py-0.5 rounded-lg border whitespace-nowrap transition-all ${
+                    className={`text-[13px] font-black px-1.5 py-0.5 rounded-lg border whitespace-nowrap transition-all ${
                       atingida ? `${tom.bg} ${tom.texto} ${tom.borda}` : "bg-white/5 text-slate-500 border-white/10"
                     }`}
                   >
