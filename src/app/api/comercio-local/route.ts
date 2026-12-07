@@ -37,7 +37,6 @@ const IGNORED_PUBLIC_DIRS = new Set([
   "cenario",
   "leaflet",
   "speedtest",
-  "campus",
   "icones-rodoviarios",
 ]);
 

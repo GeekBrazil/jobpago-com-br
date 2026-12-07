@@ -5,12 +5,8 @@ import { join } from "path";
 export const runtime = "nodejs";
 
 const LOCAL_MAP: Array<{ match: string; file: string }> = [
-  { match: "northing", file: "public/vitrine/northing-3d.webp" },
-  { match: "sunbird", file: "public/vitrine/sunbird-3d.webp" },
-  { match: "blip", file: "public/vitrine/blip-3d.webp" },
   { match: "casarosa", file: "public/vitrine/cassarosa-hero.webp" },
   { match: "cassarosa", file: "public/vitrine/cassarosa-hero.webp" },
-  { match: "campus", file: "public/vitrine/campus-cards.webp" },
   { match: "visiteprado", file: "public/vitrine/visiteprado-720.webp" },
   { match: "masterclass-3d", file: "public/vitrine/masterclass-3d.webp" },
   { match: "carbontrace", file: "public/vitrine/carbontrace-earthrise.webp" },
