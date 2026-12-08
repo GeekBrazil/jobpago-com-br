@@ -27,7 +27,7 @@ export const COMERCIOS_LOCAIS_INICIAIS: ComercioLocalItem[] = [
     cidade: "Cascavel, Pindoretama e Beberibe · CE",
     descricao:
       "Capacetes ASX, viseiras camaleão, pneus, troca de óleo e peças com atendimento rápido no balcão nas três unidades do litoral leste.",
-    siteUrl: "https://allancandido.com/economize",
+    siteUrl: "https://jobpago.com.br/economize",
     imagemUrl: "/vitrine/economize-motopecas.webp",
     whatsapp: "5585994222029",
     instagram: "economizemotopecas",

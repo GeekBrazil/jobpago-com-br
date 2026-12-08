@@ -217,7 +217,7 @@ export default async function ExpedicaoPage() {
           </section>
         )}
 
-        <footer className="mt-14 border-t border-white/10 pt-6 text-xs text-slate-400 space-y-1">
+        <footer className="relative z-30 mt-14 pb-24 border-t border-white/10 pt-6 text-xs text-slate-400 space-y-2 pointer-events-auto">
           <p>
             {t("Traçado: OSRM sobre OpenStreetMap. Acostamento e tipo de pista: OpenStreetMap (colaborativo, extrato Geofabrik). Pedágios: Agência Nacional de Transportes Terrestres. Gerado em",
               "Trazado: OSRM sobre OpenStreetMap. Banquina y tipo de ruta: OpenStreetMap (colaborativo, extracto Geofabrik). Peajes: Agencia Nacional de Transportes Terrestres. Generado el",
