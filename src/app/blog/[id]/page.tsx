@@ -1,31 +1,16 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { readFileSync } from "fs";
-import { join } from "path";
+import { getArticleById } from "@/lib/articles";
 import { idiomaServidor } from "@/lib/idiomaServidor";
 import { L } from "@/lib/i18n";
 
-interface Article {
-  id: string;
-  title: string;
-  summary: string;
-  category: string;
-  content: string;
-  coverImage?: string;
-  publishedAt: string;
-  status: "published" | "draft";
-}
+/* Artigo novo do admin aparece na hora, sem rebuild (mesmo padrão do
+   visiteaquiraz.com.br). */
+export const dynamic = "force-dynamic";
 
-function getArticleById(id: string): Article | null {
-  try {
-    const raw = readFileSync(join(process.cwd(), "public/data/articles.json"), "utf-8");
-    const list: Article[] = JSON.parse(raw);
-    return list.find((a) => a.id === id && a.status === "published") ?? null;
-  } catch {
-    return null;
-  }
-}
+const SITE = "https://www.jobpago.com.br";
+
 
 export async function generateMetadata(
   { params }: { params: Promise<{ id: string }> }
@@ -33,7 +18,31 @@ export async function generateMetadata(
   const { id } = await params;
   const article = getArticleById(id);
   if (!article) return { title: L(await idiomaServidor(), "Artigo não encontrado", "Artículo no encontrado", "Article not found") + " · JobPago" };
-  return { title: `${article.title} · JobPago`, description: article.summary };
+  const url = `/blog/${article.id}`;
+  return {
+    title: `${article.title} · JobPago`,
+    description: article.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: article.title,
+      description: article.summary,
+      siteName: "JobPago",
+      locale: "pt_BR",
+      publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt || article.publishedAt,
+      authors: [article.author || "Allan Candido"],
+      section: article.category,
+      images: article.coverImage ? [{ url: article.coverImage }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.summary,
+      images: article.coverImage ? [article.coverImage] : undefined,
+    },
+  };
 }
 
 export default async function ArticlePage(
@@ -45,8 +54,35 @@ export default async function ArticlePage(
   const article = getArticleById(id);
   if (!article) notFound();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.summary,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt || article.publishedAt,
+    image: article.coverImage ? [article.coverImage] : undefined,
+    author: { "@type": "Person", name: article.author || "Allan Candido" },
+    publisher: {
+      "@type": "Organization",
+      name: "JobPago",
+      url: SITE,
+      logo: { "@type": "ImageObject", url: `${SITE}/icon-192.png` },
+    },
+    articleSection: article.category,
+    inLanguage: "pt-BR",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${SITE}/blog/${article.id}`,
+    },
+  };
+
   return (
     <div className="min-h-screen text-slate-100 selection:bg-amber-500 selection:text-black">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <header className="sticky top-0 z-40 glass-panel border-b border-white/5 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link href="/blog" className="flex items-center gap-3">

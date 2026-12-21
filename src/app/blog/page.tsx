@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { readFileSync } from "fs";
-import { join } from "path";
+import { getArticles } from "@/lib/articles";
 import BlogAdminIngestion from "@/components/blog/BlogAdminIngestion";
 import TopoSimples from "@/components/TopoSimples";
 import { idiomaServidor } from "@/lib/idiomaServidor";
@@ -15,34 +14,19 @@ export async function generateMetadata(): Promise<Metadata> {
       "Artigos, análises de rotas, infraestrutura rodoviária e notícias da expedição pelo Brasil.",
       "Artículos, análisis de rutas, infraestructura vial y noticias de la expedición por Brasil (artículos en portugués).",
       "Articles, route analysis, road infrastructure and expedition news across Brazil (articles in Portuguese)."),
+    alternates: { canonical: "/blog" },
     robots: { index: true, follow: true },
   };
 }
 
-interface Article {
-  id: string;
-  title: string;
-  summary: string;
-  category: string;
-  coverImage?: string;
-  publishedAt: string;
-  status: "published" | "draft";
-  featured?: boolean;
-}
 
-function getArticles(): Article[] {
-  try {
-    const raw = readFileSync(join(process.cwd(), "public/data/articles.json"), "utf-8");
-    return (JSON.parse(raw) as Article[]).filter((a) => a.status === "published");
-  } catch {
-    return [];
-  }
-}
+/* Lista lida da fonte de dados a cada requisição: artigo novo aparece sem deploy. */
+export const dynamic = "force-dynamic";
 
 export default async function BlogPage() {
   const i = await idiomaServidor();
   const t = (pt: string, es: string, en: string) => L(i, pt, es, en);
-  const articles = getArticles();
+  const articles = getArticles(true);
 
   return (
     <div className="min-h-screen text-slate-100 selection:bg-amber-500 selection:text-black">

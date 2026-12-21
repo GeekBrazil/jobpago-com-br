@@ -24,6 +24,12 @@ ENV HOSTNAME=0.0.0.0
 
 RUN addgroup -g 1001 -S nodejs && adduser -S nextjs -u 1001
 
+# Artigos do admin fora da imagem: ARTICLES_FILE_PATH aponta para /app/data,
+# que no Coolify precisa ser um volume persistente (senao o deploy volta
+# para a copia do repositorio e apaga os artigos criados no servidor).
+ENV ARTICLES_FILE_PATH=/app/data/articles.json
+RUN mkdir -p /app/data && chown nextjs:nodejs /app/data
+
 COPY --from=build /app/public ./public
 COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static

@@ -1,9 +1,12 @@
 import { MetadataRoute } from "next";
 import { CIDADES_DESTAQUE } from "@/lib/relatorioCidade";
-import { readFileSync } from "fs";
-import { join } from "path";
+import { getArticles } from "@/lib/articles";
 
 const BASE = "https://www.jobpago.com.br";
+
+/* Dinâmico: lê a fonte de dados a cada requisição, então artigo novo do
+   admin entra no sitemap sozinho, sem deploy (padrão do visiteaquiraz). */
+export const dynamic = "force-dynamic";
 
 const staticRoutes = [
   { path: "", priority: 1.0, changeFrequency: "daily" as const },
@@ -70,21 +73,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // Artigos publicados do blog
-  try {
-    const raw = readFileSync(join(process.cwd(), "public/data/articles.json"), "utf-8");
-    const list = JSON.parse(raw) as Array<{ id: string; status: string; publishedAt?: string }>;
-    for (const a of list) {
-      if (a.status === "published" && a.id) {
-        entries.push({
-          url: `${BASE}/blog/${a.id}`,
-          lastModified: a.publishedAt ? new Date(a.publishedAt) : now,
-          changeFrequency: "monthly",
-          priority: 0.75,
-        });
-      }
-    }
-  } catch {}
+  // Artigos publicados do blog (fonte única, lida a cada requisição)
+  for (const a of getArticles(true)) {
+    if (!a.id) continue;
+    entries.push({
+      url: `${BASE}/blog/${a.id}`,
+      lastModified: new Date(a.updatedAt || a.publishedAt || now),
+      changeFrequency: "monthly",
+      priority: 0.75,
+    });
+  }
 
   return entries;
 }
