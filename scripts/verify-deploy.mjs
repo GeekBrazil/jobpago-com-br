@@ -14,7 +14,7 @@ const TARGETS = [
       "renda na viagem",
       "PIX COMBINADO DIRETO ENTRE AS PARTES",
       "Tenho um negócio",
-      "Oferecer meu serviço",
+      "Oferecer serviço",
       "Onde dormir",
       "Disque 100"
     ],

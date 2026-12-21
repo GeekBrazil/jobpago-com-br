@@ -12,6 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: L(i, "Política de Privacidade", "Política de Privacidad", "Privacy Policy") + " · JobPago.com.br",
     description: L(i, "Política de Privacidade e tratamento de dados pessoais no JobPago.com.br.", "Política de privacidad y tratamiento de datos personales en JobPago.com.br.", "Privacy policy and personal data processing at JobPago.com.br."),
+    alternates: { canonical: "/privacidade" },
     robots: { index: true, follow: true },
   };
 }

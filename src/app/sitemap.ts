@@ -76,9 +76,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Artigos publicados do blog (fonte única, lida a cada requisição)
   for (const a of getArticles(true)) {
     if (!a.id) continue;
+    /* Data inválida no artigo não pode derrubar o sitemap (500):
+       cai para a data atual. */
+    const parsed = new Date(a.updatedAt || a.publishedAt || now);
     entries.push({
       url: `${BASE}/blog/${a.id}`,
-      lastModified: new Date(a.updatedAt || a.publishedAt || now),
+      lastModified: Number.isNaN(parsed.getTime()) ? now : parsed,
       changeFrequency: "monthly",
       priority: 0.75,
     });

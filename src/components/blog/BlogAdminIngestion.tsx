@@ -23,6 +23,7 @@ export default function BlogAdminIngestion() {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [loginSecret, setLoginSecret] = useState("");
   const [loginError, setLoginError] = useState("");
+  const [googleClientId, setGoogleClientId] = useState<string | null>(null);
   
   // File system state
   const [dirHandle, setDirHandle] = useState<any>(null);
@@ -45,6 +46,11 @@ export default function BlogAdminIngestion() {
       } catch {}
     }
 
+    fetch("/api/admin/auth/google")
+      .then((r) => r.json())
+      .then((d) => setGoogleClientId(d.clientId || null))
+      .catch(() => setGoogleClientId(null));
+
     if (!document.getElementById("google-gsi-script")) {
       const script = document.createElement("script");
       script.id = "google-gsi-script";
@@ -56,6 +62,10 @@ export default function BlogAdminIngestion() {
   }, []);
 
   const handleGoogleLogin = () => {
+    if (!googleClientId) {
+      setMessage({ type: "info", text: "Login Google não configurado neste site. Use a chave mestra admin." });
+      return;
+    }
     if (typeof window === "undefined" || !(window as any).google?.accounts?.id) {
       setMessage({ type: "info", text: "Carregando serviço Google... Se persistir, use a chave admin." });
       return;
@@ -63,7 +73,7 @@ export default function BlogAdminIngestion() {
 
     const google = (window as any).google;
     google.accounts.id.initialize({
-      client_id: "1057404494951-mock.apps.googleusercontent.com",
+      client_id: googleClientId,
       callback: async (response: any) => {
         if (response.credential) {
           try {
@@ -399,6 +409,7 @@ export default function BlogAdminIngestion() {
               </div>
             )}
 
+            {googleClientId && (
             <button
               onClick={handleGoogleLogin}
               className="w-full bg-white text-slate-800 text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow hover:bg-slate-100 transition-colors mb-4"
@@ -411,6 +422,7 @@ export default function BlogAdminIngestion() {
               </svg>
               Entrar com Google (OAuth)
             </button>
+            )}
 
             <form onSubmit={handleSecretLogin} className="space-y-3">
               <input

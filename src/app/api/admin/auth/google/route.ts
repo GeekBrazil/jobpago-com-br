@@ -1,72 +1,91 @@
 import { NextRequest, NextResponse } from "next/server";
+import {
+  createAdminSessionToken,
+  getGoogleClientId,
+  verifyGoogleCredential,
+} from "@/lib/admin-auth";
 
-const ADMIN_SECRET = process.env.ADMIN_SECRET;
-const ALLOWED_EMAILS = [
-  "angravirtualpro@gmail.com",
-  "allan@allancandido.com",
-];
+/*
+ * Login admin via Google.
+ * - GET: devolve o client_id público configurado (env runtime
+ *   GOOGLE_CLIENT_ID no Coolify), para o front inicializar o botão sem
+ *   rebuild. Sem client_id, o front esconde o botão Google.
+ * - POST: exige a credencial (ID token) do Google e verifica no servidor
+ *   (assinatura via tokeninfo + audiência/emissor/expiração/email_verified
+ *   em src/lib/admin-auth.ts). E-mail sozinho NÃO autentica. Devolve token
+ *   de sessão assinado, nunca o ADMIN_SECRET.
+ */
+
+export async function GET() {
+  return NextResponse.json({ clientId: getGoogleClientId() || null });
+}
 
 export async function POST(req: NextRequest) {
+  let body: Record<string, unknown>;
   try {
-    const body = await req.json();
-    const { credential, email: directEmail } = body;
+    body = (await req.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json({ error: "Corpo inválido." }, { status: 400 });
+  }
 
-    let verifiedEmail = "";
-    let verifiedName = "Allan Candido";
-    let verifiedPicture = "";
+  const credential =
+    typeof body.credential === "string" ? body.credential : "";
+  if (!credential) {
+    return NextResponse.json(
+      {
+        error:
+          "Credencial do Google é obrigatória. E-mail sozinho não autentica.",
+      },
+      { status: 401 }
+    );
+  }
 
-    if (credential) {
-      const googleRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`, {
-        cache: "no-store",
-      });
+  const result = await verifyGoogleCredential(credential);
 
-      if (googleRes.ok) {
-        const payload = await googleRes.json();
-        verifiedEmail = (payload.email || "").toLowerCase().trim();
-        verifiedName = payload.name || verifiedName;
-        verifiedPicture = payload.picture || "";
-      } else {
-        const parts = credential.split(".");
-        if (parts.length === 3) {
-          const payload = JSON.parse(Buffer.from(parts[1], "base64").toString("utf-8"));
-          verifiedEmail = (payload.email || "").toLowerCase().trim();
-          verifiedName = payload.name || verifiedName;
-          verifiedPicture = payload.picture || "";
-        }
-      }
-    } else if (directEmail) {
-      verifiedEmail = String(directEmail).toLowerCase().trim();
-    }
-
-    if (!verifiedEmail || !ALLOWED_EMAILS.includes(verifiedEmail)) {
+  if (!result.ok) {
+    if (result.reason === "not_configured") {
       return NextResponse.json(
-        { error: "Acesso negado. Apenas o e-mail do administrador tem permissão para publicar artigos." },
+        {
+          error:
+            "Login Google não configurado neste site. Use a chave mestra admin.",
+        },
+        { status: 503 }
+      );
+    }
+    if (result.reason === "forbidden") {
+      return NextResponse.json(
+        {
+          error:
+            "Acesso negado. Apenas o e-mail do administrador tem permissão para publicar artigos.",
+        },
         { status: 403 }
       );
     }
-
-    const response = NextResponse.json({
-      success: true,
-      authed: true,
-      token: ADMIN_SECRET,
-      user: {
-        email: verifiedEmail,
-        name: verifiedName,
-        picture: verifiedPicture,
-        role: "admin",
-      },
-    });
-
-    response.cookies.set("admin_logged", "true", {
-      path: "/",
-      httpOnly: false,
-      secure: process.env.NODE_ENV === "production",
-      maxAge: 60 * 60 * 24 * 30,
-      sameSite: "lax",
-    });
-
-    return response;
-  } catch (err: any) {
-    return NextResponse.json({ error: "Erro ao processar autenticação Google." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Credencial do Google inválida ou expirada." },
+      { status: 401 }
+    );
   }
+
+  let token: string;
+  try {
+    token = createAdminSessionToken(result.email);
+  } catch {
+    return NextResponse.json(
+      { error: "Admin não configurado no servidor." },
+      { status: 503 }
+    );
+  }
+
+  return NextResponse.json({
+    success: true,
+    authed: true,
+    token,
+    user: {
+      email: result.email,
+      name: result.name,
+      picture: result.picture,
+      role: "admin",
+    },
+  });
 }

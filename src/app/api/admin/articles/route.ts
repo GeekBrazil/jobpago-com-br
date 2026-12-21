@@ -1,25 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAllArticles, upsertArticle, deleteArticle } from "@/lib/articles";
-
-const ADMIN_SECRET = process.env.ADMIN_SECRET;
+import { isAdminRequest } from "@/lib/admin-auth";
 
 /* Gravação via src/lib/articles.ts: escrita atômica, backup com carimbo a
    cada salvamento e suporte a ARTICLES_FILE_PATH em volume persistente,
-   para o deploy não apagar os artigos criados no admin. */
+   para o deploy não apagar os artigos criados no admin.
+   Autenticação (src/lib/admin-auth.ts): chave mestra ADMIN_SECRET ou token
+   de sessão assinado do login Google, em x-admin-secret ou Bearer,
+   com comparação em tempo constante. */
 
 function auth(req: NextRequest): boolean {
-  const secret = req.headers.get("x-admin-secret") || "";
-  if (ADMIN_SECRET && secret === ADMIN_SECRET) return true;
-
-  const authHeader = req.headers.get("authorization") || "";
-  if (authHeader.startsWith("Bearer ") && ADMIN_SECRET && authHeader.slice(7).trim() === ADMIN_SECRET) return true;
-
-  const adminEmail = req.headers.get("x-admin-email") || "";
-  if ((adminEmail === "angravirtualpro@gmail.com" || adminEmail === "allan@allancandido.com") && ADMIN_SECRET && secret === ADMIN_SECRET) {
-    return true;
-  }
-
-  return false;
+  return isAdminRequest(req);
 }
 
 export async function GET(req: NextRequest) {
