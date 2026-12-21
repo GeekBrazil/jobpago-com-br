@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const ADMIN_SECRET = process.env.ADMIN_SECRET || "";
+const ADMIN_SECRET = process.env.ADMIN_SECRET;
 const ALLOWED_EMAILS = [
   "angravirtualpro@gmail.com",
   "allan@allancandido.com",

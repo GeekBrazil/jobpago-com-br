@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAllArticles, upsertArticle, deleteArticle } from "@/lib/articles";
 
-const ADMIN_SECRET = process.env.ADMIN_SECRET || "";
+const ADMIN_SECRET = process.env.ADMIN_SECRET;
 
 /* Gravação via src/lib/articles.ts: escrita atômica, backup com carimbo a
    cada salvamento e suporte a ARTICLES_FILE_PATH em volume persistente,
