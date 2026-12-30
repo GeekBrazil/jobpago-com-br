@@ -71,7 +71,7 @@ export default async function PrivacidadePage() {
             <section>
               <h2 className="text-lg font-bold text-white mb-2">3. Compartilhamento e Ausência de Dados Bancários</h2>
               <p>
-                Como o JobPago é um marketplace passivo e não processa pagamentos, a plataforma <strong>não armazena nem processa dados de cartão de crédito, senhas bancárias ou chaves PIX privadas</strong>. Os dados de contato não ficam expostos em vitrine pública: são usados só para pôr as duas partes em contato, que então combinam o serviço diretamente.
+                A plataforma <strong>não armazena nem processa dados de cartão de crédito, senhas bancárias ou chaves PIX privadas</strong>. Os dados de contato não ficam expostos em vitrine pública: são usados só para pôr as duas partes em contato, que então combinam o serviço diretamente.
               </p>
             </section>
 

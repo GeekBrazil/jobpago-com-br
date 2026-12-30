@@ -78,7 +78,7 @@ const esc = (s: string) =>
 export function molduraJobPago(titulo: string, corpoHtml: string, rodapeHtml?: string): string {
   const rodape =
     rodapeHtml ||
-    `JobPago · Plataforma de serviços e trabalho sob demanda sem intermediários.<br>
+    `JobPago · Plataforma de serviços e trabalho sob demanda, com contato direto no WhatsApp.<br>
      Dúvidas ou suporte: WhatsApp (24) 99332-6966 · contato@allancandido.com`;
 
   return `<!doctype html>
@@ -180,7 +180,7 @@ export async function enviarEmailBoasVindasLead(dados: DadosBoasVindasLead): Pro
         2. Faremos a introdução direta pelo seu WhatsApp <strong>(${esc(whatsapp)})</strong> para vocês alinharem os detalhes finais.
       </p>
       <p style="margin:0 0 20px 0">
-        3. O pagamento é acertado direto entre vocês via Pix, com zero taxa de intermediação. A JobPago não cobra comissão sobre o valor do serviço.
+        3. Valor, prazo e entrega são combinados direto no WhatsApp. A JobPago não cobra comissão sobre o valor do serviço.
       </p>
 
       <p style="margin:24px 0 0 0;color:#94a3b8">
@@ -205,7 +205,7 @@ Resumo da solicitação:
 Próximos passos:
 1. Nossa equipe avalia os requisitos e localiza na rede o profissional mais alinhado à sua demanda.
 2. Faremos a introdução direta pelo seu WhatsApp (${whatsapp}) para vocês alinharem os detalhes finais.
-3. O pagamento é acertado direto entre vocês via Pix, com zero taxa de intermediação. A JobPago não cobra comissão sobre o valor do serviço.
+3. Valor, prazo e entrega são combinados direto no WhatsApp. A JobPago não cobra comissão sobre o valor do serviço.
 
 Qualquer ajuste necessário no pedido, basta responder a este e-mail ou falar pelo WhatsApp (24) 99332-6966.
 
@@ -245,7 +245,7 @@ JobPago`;
         Quando um contratante ou empresa da sua região (ou demanda remota) publicar uma tarefa que combina com o que você faz, nós entramos em contato direto pelo seu WhatsApp <strong>(${esc(whatsapp)})</strong>.
       </p>
       <p style="margin:0 0 20px 0">
-        O pagamento é combinado diretamente entre vocês, via Pix, e 100% do valor vai para o seu bolso. Não cobramos comissão sobre o seu ganho.
+        Valor, prazo e entrega são combinados direto no WhatsApp. Não cobramos comissão sobre o seu ganho.
       </p>
 
       <p style="margin:24px 0 0 0;color:#94a3b8">
@@ -270,7 +270,7 @@ Dados do serviço cadastrado:
 Como você recebe trabalhos:
 Na JobPago você não fica exposto em vitrine pública. Seus dados de contato ficam guardados com segurança.
 Quando um contratante ou empresa da sua região (ou demanda remota) publicar uma tarefa que combina com o que você faz, nós entramos em contato direto pelo seu WhatsApp (${whatsapp}).
-O pagamento é combinado diretamente entre vocês, via Pix, e 100% do valor vai para o seu bolso. Não cobramos comissão sobre o seu ganho.
+Valor, prazo e entrega são combinados direto no WhatsApp. Não cobramos comissão sobre o seu ganho.
 
 Para conferir valores de referência praticados para sua área, acesse:
 https://jobpago.com.br/#renda-na-cidade
@@ -318,7 +318,7 @@ export async function enviarEmailBoasVindasDisponibilidade(dados: {
       Seu contato não fica público. Assim que um negócio ou contratante publicar uma tarefa compatível com o seu perfil, nós chamamos você direto no WhatsApp para combinar a entrega.
     </p>
     <p style="margin:0 0 20px 0">
-      O acerto é feito por Pix diretamente entre as partes, com 0% de taxa.
+      O contato é direto no WhatsApp, com 0% de comissão sobre o seu trabalho.
     </p>
 
     <p style="margin:24px 0 0 0;color:#94a3b8">
@@ -336,7 +336,7 @@ Nome: ${nome}
 WhatsApp: ${whatsapp}
 ${cidade ? `Localidade: ${cidade}${uf ? ` / ${uf}` : ""}\n` : ""}${faz ? `Atividade: ${faz}\n` : ""}
 Seu contato não fica público. Assim que um negócio ou contratante publicar uma tarefa compatível com o seu perfil, nós chamamos você direto no WhatsApp para combinar a entrega.
-O acerto é feito por Pix diretamente entre as partes, com 0% de taxa.
+O contato é direto no WhatsApp, com 0% de comissão sobre o seu trabalho.
 
 Atenciosamente,
 Allan Candido

@@ -346,7 +346,7 @@ export default function MapaServicos({
           ${pt.title}
         </div>
         <div style="font-size: 13px; font-weight: 900; color: #10b981; margin-bottom: 8px;">
-          R$ ${pt.budget.toLocaleString("pt-BR")} ${tRef.current("via PIX", "por PIX", "via PIX")}
+          R$ ${pt.budget.toLocaleString("pt-BR")}
         </div>
         <div style="font-size: 13px; color: #9ca3af; margin-bottom: 10px; display:flex; align-items:center; gap:4px;">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.6 7-11.5a7 7 0 1 0-14 0C5 14.4 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>

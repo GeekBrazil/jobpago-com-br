@@ -13,9 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: L(i, "Como Funciona · JobPago.com.br", "Cómo funciona · JobPago.com.br", "How it works · JobPago.com.br"),
     description: L(i,
-      "Entenda como o JobPago conecta quem precisa contratar e quem presta serviço na viagem, sem comissão e com pagamento direto por PIX.",
-      "Entendé cómo JobPago conecta a quien necesita contratar con quien presta servicios en la ruta, sin comisión y con pago directo por PIX.",
-      "How JobPago connects people who need to hire with people who provide services while travelling — no commission, paid directly via PIX."),
+      "Entenda como o JobPago conecta quem precisa contratar e quem presta serviço na viagem, com contato direto no WhatsApp e sem comissão.",
+      "Entendé cómo JobPago conecta a quien necesita contratar con quien presta servicios en la ruta, con contacto directo por WhatsApp y sin comisión.",
+      "How JobPago connects people who need to hire with people who provide services while travelling — direct WhatsApp contact, no commission."),
     robots: { index: true, follow: true },
   };
 }
@@ -40,7 +40,7 @@ export default async function ComoFuncionaPage() {
           </h1>
 
           <p className="mt-5 text-sm sm:text-base text-slate-300 leading-relaxed">
-            {t("A JobPago liga o negócio local e da rota a quem resolve a tarefa: fotos, Instagram, cardápio, frete e apoio na viagem. Sem comissão sobre o seu trabalho e sem checkout na plataforma: o valor é combinado e pago direto por PIX entre as duas partes.", "JobPago conecta el negocio del barrio y de la ruta con quien hace la tarea: fotos, Instagram, menú, flete, apoyo en la ruta. Sin comisión sobre tu trabajo y sin checkout en la plataforma: el valor se acuerda y se paga directo por PIX entre las dos partes.", "JobPago connects local and roadside businesses with the people who do the tasks: photos, Instagram, menus, freight, roadside help. No commission on your work and no checkout on the platform: the price is agreed and paid directly via PIX between the two parties.")}
+            {t("A JobPago liga o negócio local e da rota a quem resolve a tarefa: fotos, Instagram, cardápio, frete e apoio na viagem. O contato é direto no WhatsApp, sem comissão sobre o seu trabalho: valor, prazo e entrega são combinados na conversa.", "JobPago conecta el negocio del barrio y de la ruta con quien hace la tarea: fotos, Instagram, menú, flete, apoyo en la ruta. El contacto es directo por WhatsApp, sin comisión sobre tu trabajo: valor, plazo y entrega se acuerdan en la conversación.", "JobPago connects local and roadside businesses with the people who do the tasks: photos, Instagram, menus, freight, roadside help. Contact is direct on WhatsApp, with no commission on your work: price, deadline and delivery are agreed in the conversation.")}
           </p>
         </div>
 
@@ -119,8 +119,8 @@ export default async function ComoFuncionaPage() {
                 </div>
                 <div>
                   <span className="text-[13px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 3</span>
-                  <p className="text-sm text-white font-bold mt-0.5">{t("Combinado & PIX direto", "Acuerdo y PIX directo", "Agreed & direct PIX")}</p>
-                  <p className="text-xs text-slate-400 mt-1">{t("Valor, prazo e entrega são negociados entre vocês. O PIX vai direto pra sua chave.", "Valor, plazo y entrega se negocian entre ustedes. El PIX va directo a tu clave.", "Price, deadline and delivery are agreed between you. The PIX goes straight to your key.")}</p>
+                  <p className="text-sm text-white font-bold mt-0.5">{t("Combinado no WhatsApp", "Acuerdo por WhatsApp", "Agreed on WhatsApp")}</p>
+                  <p className="text-xs text-slate-400 mt-1">{t("Valor, prazo e entrega são negociados entre vocês no WhatsApp.", "Valor, plazo y entrega se negocian entre ustedes por WhatsApp.", "Price, deadline and delivery are agreed between you on WhatsApp.")}</p>
                 </div>
               </div>
             </div>
@@ -143,24 +143,24 @@ export default async function ComoFuncionaPage() {
                 </div>
                 <div>
                   <span className="text-[13px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Passo 3</span>
-                  <p className="text-sm text-white font-bold mt-0.5">{t("PIX instantâneo", "PIX instantáneo", "Instant PIX")}</p>
-                  <p className="text-xs text-slate-400 mt-1">{t("Negociação de valor e entrega combinada, sem taxa de intermediação.", "Valor y entrega acordados, sin tarifa de intermediación.", "Price and delivery agreed, no middleman fee.")}</p>
+                  <p className="text-sm text-white font-bold mt-0.5">{t("Combinado sem comissão", "Acuerdo sin comisión", "Agreed, no commission")}</p>
+                  <p className="text-xs text-slate-400 mt-1">{t("Negociação de valor e entrega combinada no WhatsApp, sem comissão sobre o seu trabalho.", "Valor y entrega acordados por WhatsApp, sin comisión sobre tu trabajo.", "Price and delivery agreed on WhatsApp, no commission on your work.")}</p>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* PIX DIRETO, SEM COMISSÃO */}
+        {/* SEM COMISSÃO */}
         <section className="mt-16 glass-panel border border-amber-500/20 rounded-3xl p-6 sm:p-10">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0">
               <Icon name="bolt" width={44} height={44} className="text-amber-400" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-black text-white">{t("PIX direto, sem comissão", "PIX directo, sin comisión", "Direct PIX, no commission")}</h2>
+              <h2 className="text-lg sm:text-xl font-black text-white">{t("Sem comissão sobre o seu trabalho", "Sin comisión sobre tu trabajo", "No commission on your work")}</h2>
               <p className="mt-3 text-sm text-slate-300 leading-relaxed max-w-2xl">
-                {t("O JobPago não guarda seu dinheiro nem cobra porcentagem sobre o que você ganha. Não existe checkout dentro da plataforma: o valor combinado é pago direto na chave PIX de quem prestou o serviço, sem passar pela mão de ninguém no meio.", "JobPago no guarda tu dinero ni cobra porcentaje sobre lo que ganás. No hay checkout dentro de la plataforma: el valor acordado se paga directo a la clave PIX de quien prestó el servicio, sin intermediarios.", "JobPago doesn't hold your money or take a cut of what you earn. There's no checkout on the platform: the agreed price is paid straight to the provider's PIX key, with no one in between.")}
+                {t("O JobPago conecta quem precisa contratar com quem presta o serviço e não cobra porcentagem sobre o que você ganha. Valor, prazo e entrega são combinados direto no WhatsApp.", "JobPago conecta a quien necesita contratar con quien presta el servicio y no cobra porcentaje sobre lo que ganás. Valor, plazo y entrega se acuerdan directo por WhatsApp.", "JobPago connects people who need to hire with people who provide the service and takes no percentage of what you earn. Price, deadline and delivery are agreed directly on WhatsApp.")}
               </p>
             </div>
           </div>

@@ -159,10 +159,10 @@ export default async function RelatorioCidadePage({ params }: Props) {
                 </span>
               </div>
               <h2 className="text-lg sm:text-xl font-black text-white">
-                Casa Rosa · Chalé &amp; Refúgio Pé na Areia 3D (Até 18 pessoas · Pix Direto)
+                Casa Rosa · Chalé &amp; Refúgio Pé na Areia 3D (Até 18 pessoas)
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                Explore o chalé em 3D com som do mar da Prainha, piscina privativa, sinuca, pebolim e reserva direta no Pix sem comissão. Sistema 3D e Micro-SaaS desenvolvidos por Allan Cândido.
+                Explore o chalé em 3D com som do mar da Prainha, piscina privativa, sinuca, pebolim e reserva direta sem comissão. Sistema 3D e Micro-SaaS desenvolvidos por Allan Cândido.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -358,7 +358,7 @@ export default async function RelatorioCidadePage({ params }: Props) {
           </div>
           <div className="glass-panel rounded-3xl p-7">
             <p className="text-xs font-mono font-bold uppercase tracking-widest text-amber-400">{t("Quero renda", "Quiero ingresos", "I want income")}</p>
-            <h2 className="mt-2 text-2xl font-black">{t("Trabalho de verdade, pago por Pix", "Trabajo de verdad, pagado por Pix", "Real work, paid by Pix")}</h2>
+            <h2 className="mt-2 text-2xl font-black">{t("Trabalho de verdade, chamado no WhatsApp", "Trabajo de verdad, contacto por WhatsApp", "Real work, leads on WhatsApp")}</h2>
             <p className="mt-2 text-slate-300">{t("Os negócios que abriram aqui precisam de gente. Diga o que você sabe fazer e de onde você trabalha.", "Los negocios que abrieron acá necesitan gente. Contá qué sabés hacer y desde dónde trabajás.", "The businesses opening here need people. Tell us what you can do and where you work from.")}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/disponibilidade" className="btn-primary-amalfi rounded-2xl px-6 py-3 text-sm font-black">{t("Cadastrar meu serviço", "Registrar mi servicio", "Register my service")}</Link>

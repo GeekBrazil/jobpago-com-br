@@ -12,7 +12,7 @@ const TARGETS = [
     expectedStatus: 200,
     mustContain: [
       "renda na viagem",
-      "PIX COMBINADO DIRETO ENTRE AS PARTES",
+      "0% DE COMISSÕES · CONTATO DIRETO NO WHATSAPP",
       "Tenho um negócio",
       "Oferecer serviço",
       "Onde dormir",

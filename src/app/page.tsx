@@ -173,10 +173,10 @@ export default function Home() {
       {/* ── HERO BANNER REFINED OBSIDIAN & EMERALD ── */}
       <section className="relative hero-grid-pattern pt-6 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center overflow-hidden">
         <div className="text-center max-w-4xl mx-auto relative z-10">
-          {/* BADGE DE CONFIANÇA PIX DIRETO */}
+          {/* BADGE DE CONFIANÇA */}
           <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full glass-panel border border-amber-500/30 text-amber-300 text-[13px] sm:text-xs font-bold tracking-wider sm:tracking-widest uppercase mb-5 sm:mb-6 shadow-xl">
             <span className="w-2 h-2 rounded-full bg-amber-400 motion-safe:animate-pulse shrink-0"></span>
-            <span>{L(idioma, "PIX COMBINADO DIRETO ENTRE AS PARTES · 0% DE COMISSÕES", "PIX ACORDADO DIRECTO ENTRE LAS PARTES · 0% DE COMISIONES", "PIX PAID DIRECTLY BETWEEN THE PARTIES · 0% COMMISSION")}</span>
+            <span>{L(idioma, "0% DE COMISSÕES · CONTATO DIRETO NO WHATSAPP", "0% DE COMISIONES · CONTACTO DIRECTO POR WHATSAPP", "0% COMMISSION · DIRECT WHATSAPP CONTACT")}</span>
           </div>
 
           {/* HEADLINE PRINCIPAL */}
@@ -186,7 +186,7 @@ export default function Home() {
 
           {/* SUBHEADLINE */}
           <p className="mt-4 sm:mt-5 text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
-            {L(idioma, "De devs e criadores remotos a caminhoneiros, motorhomes e vans: quem trabalha e quem vive viajando, no mesmo lugar. PIX combinado direto entre as partes, sem taxa de intermediação.", "De devs y creadores remotos a camioneros, motorhomes y vans: quien trabaja y quien vive en la ruta, en un mismo lugar. PIX acordado directo entre las partes, sin comisión de intermediación.", "From remote devs and creators to truckers, motorhomes and vans: people who work and live on the move, in one place. PIX paid directly between the parties, no middleman fee.")}
+            {L(idioma, "De devs e criadores remotos a caminhoneiros, motorhomes e vans: quem trabalha e quem vive viajando, no mesmo lugar. Contato direto no WhatsApp, sem comissão sobre o seu trabalho.", "De devs y creadores remotos a camioneros, motorhomes y vans: quien trabaja y quien vive en la ruta, en un mismo lugar. Contacto directo por WhatsApp, sin comisión sobre tu trabajo.", "From remote devs and creators to truckers, motorhomes and vans: people who work and live on the move, in one place. Direct WhatsApp contact, no commission on your work.")}
           </p>
 
           {/* OS DOIS PÚBLICOS: quem paga (negócio) e quem faz (renda) */}
@@ -196,7 +196,7 @@ export default function Home() {
                 <p className="text-[13px] font-mono font-bold uppercase tracking-widest text-amber-400">{L(idioma, "Tenho um negócio", "Tengo un negocio", "I have a business")}</p>
                 <h2 className="mt-1.5 text-xl sm:text-2xl font-black text-white">{L(idioma, "Mais clientes no bairro e na rota", "Más clientes en el barrio y en la ruta", "More customers in the neighbourhood and along the route")}</h2>
                 <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                  {L(idioma, "Diga a tarefa (fotos, Instagram, cardápio, frete, atendimento) e encontre quem faz, com Pix direto. Receba o registro de visita da expedição.", "Contá la tarea (fotos, Instagram, menú, flete, atención) y encontrá quién la hace, con Pix directo. Recibí el registro de visita de la expedición.", "Describe the task (photos, Instagram, menu, freight, customer service) and find who does it, paid by Pix. Get an expedition visit record.")}
+                  {L(idioma, "Diga a tarefa (fotos, Instagram, cardápio, frete, atendimento) e encontre quem faz. Receba o registro de visita da expedição.", "Contá la tarea (fotos, Instagram, menú, flete, atención) y encontrá quién la hace. Recibí el registro de visita de la expedición.", "Describe the task (photos, Instagram, menu, freight, customer service) and find who does it. Get an expedition visit record.")}
                 </p>
               </div>
               <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-2.5">
@@ -213,7 +213,7 @@ export default function Home() {
             <div className="glass-panel rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
               <div>
                 <p className="text-[13px] font-mono font-bold uppercase tracking-widest text-amber-400">{L(idioma, "Quero renda", "Quiero ingresos", "I want income")}</p>
-                <h2 className="mt-1.5 text-xl sm:text-2xl font-black text-white">{L(idioma, "Trabalho de verdade, pago por Pix", "Trabajo de verdad, pagado por Pix", "Real work, paid by Pix")}</h2>
+                <h2 className="mt-1.5 text-xl sm:text-2xl font-black text-white">{L(idioma, "Trabalho de verdade, chamado no WhatsApp", "Trabajo de verdad, contacto por WhatsApp", "Real work, leads on WhatsApp")}</h2>
                 <p className="mt-2 text-sm text-slate-300 leading-relaxed">
                   {L(idioma, "Conte o que você faz e de onde atende (na sua cidade, remoto ou na estrada). Quando uma empresa precisar do seu serviço, o chamado vai direto para o seu WhatsApp.", "Contá qué hacés y desde dónde atendés (en tu ciudad, remoto o en la ruta). Cuando una empresa necesite tu servicio, el contacto va directo a tu WhatsApp.", "Tell us what you do and where you operate from (in town, remotely or on the road). When a business needs your work, the lead goes straight to your WhatsApp.")}
                 </p>
@@ -498,7 +498,7 @@ export default function Home() {
                 </span>
               </div>
               <span className="text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40 px-3 py-1.5 rounded-xl flex items-center gap-1 font-mono">
-                <Icon name="bolt" width={30} height={30} /> {L(idioma, "PIX direto", "PIX directo", "Direct PIX")}
+                <Icon name="bolt" width={30} height={30} /> {L(idioma, "Contato no WhatsApp", "Contacto por WhatsApp", "WhatsApp contact")}
               </span>
             </div>
 

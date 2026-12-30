@@ -25,9 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const i = await idiomaServidor();
   const title = L(i, "JobPago · Renda na viagem para nômades e viajantes", "JobPago · Ingresos en el viaje para nómades y viajeros", "JobPago · Income on the go for nomads and travellers");
   const description = L(i,
-    "Negócios locais e da rota encontram quem resolve fotos, Instagram, cardápio, frete e apoio na viagem, com Pix direto e sem comissão. Relatório grátis da sua cidade e lugares visitados pela Expedição Fortaleza → Paraty.",
-    "Negocios locales y de la ruta encuentran quién hace la tarea (fotos, Instagram, menú, flete, apoyo en el viaje) con Pix directo y sin comisión. Informe gratis de tu ciudad y los lugares visitados por la Expedición Fortaleza → Paraty.",
-    "Local businesses along the route find people for photos, Instagram, menus, freight and travel support, with direct Pix and no commission. Free town reports and the places visited by the Fortaleza → Paraty Expedition.");
+    "Negócios locais e da rota encontram quem resolve fotos, Instagram, cardápio, frete e apoio na viagem, com contato direto no WhatsApp e sem comissão. Relatório grátis da sua cidade e lugares visitados pela Expedição Fortaleza → Paraty.",
+    "Negocios locales y de la ruta encuentran quién hace la tarea (fotos, Instagram, menú, flete, apoyo en el viaje) con contacto directo por WhatsApp y sin comisión. Informe gratis de tu ciudad y los lugares visitados por la Expedición Fortaleza → Paraty.",
+    "Local businesses along the route find people for photos, Instagram, menus, freight and travel support, with direct WhatsApp contact and no commission. Free town reports and the places visited by the Fortaleza → Paraty Expedition.");
   return {
   metadataBase: new URL("https://www.jobpago.com.br"),
   verification: {
@@ -50,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
         type: "image/jpeg",
         width: 1200,
         height: 630,
-        alt: "JobPago — Renda na viagem e comércio local com Pix direto",
+        alt: "JobPago — Renda na viagem e comércio local com contato direto no WhatsApp",
       },
     ],
   },
@@ -95,7 +95,7 @@ export default async function RootLayout({
         "@id": "https://www.jobpago.com.br/#website",
         url: "https://www.jobpago.com.br",
         name: "JobPago",
-        description: "Renda na viagem para nômades e viajantes, serviços locais com Pix direto e relatório oficial por cidade.",
+        description: "Renda na viagem para nômades e viajantes, serviços locais com contato direto no WhatsApp e relatório oficial por cidade.",
         inLanguage: ["pt-BR", "es", "en"],
         potentialAction: {
           "@type": "SearchAction",

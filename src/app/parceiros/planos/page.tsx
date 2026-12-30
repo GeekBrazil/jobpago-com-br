@@ -83,7 +83,7 @@ export default async function PlanosParceiroPage() {
             {t("Quatro formas de entrar", "Cuatro formas de entrar", "Four ways in")}
           </h2>
           <p className="mt-2 text-sm text-slate-400">
-            {t("Do que não custa dinheiro ao que é conversa. Todo acordo é fechado no WhatsApp — não há checkout aqui de propósito.", "Desde lo que no cuesta dinero hasta lo que es conversación. Todo acuerdo se cierra por WhatsApp; acá no hay checkout a propósito.", "From free to by-conversation. Every deal is closed on WhatsApp — there's no checkout here, on purpose.")}
+            {t("Do que não custa dinheiro ao que é conversa. Todo acordo é fechado no WhatsApp.", "Desde lo que no cuesta dinero hasta lo que es conversación. Todo acuerdo se cierra por WhatsApp.", "From free to by-conversation. Every deal is closed on WhatsApp.")}
           </p>
 
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -171,11 +171,11 @@ export default async function PlanosParceiroPage() {
             {t("O que este acordo não é", "Lo que este acuerdo no es", "What this agreement is not")}
           </h2>
           <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-            {t("Patrocínio e parceria são acordos comerciais diretos entre você e o JobPago, referentes a divulgação e verificação em campo. Não têm relação com os serviços anunciados na plataforma: ali o valor continua sendo",
-              "Patrocinio y alianza son acuerdos comerciales directos entre vos y JobPago, sobre difusión y verificación en el lugar. No tienen relación con los servicios publicados en la plataforma: ahí el valor sigue siendo",
-              "Sponsorship and partnership are direct commercial agreements between you and JobPago, covering promotion and on-site verification. They're unrelated to the services listed on the platform: there, the price is still")}{" "}
-            <strong className="text-white">{t("combinado e pago direto entre as partes", "acordado y pagado directo entre las partes", "agreed and paid directly between the parties")}</strong>,{" "}
-            {t("via PIX, sem comissão retida e sem custódia do JobPago. Ver os", "por PIX, sin comisión retenida y sin custodia de JobPago. Ver los", "via PIX, with no commission withheld and no custody by JobPago. See the")}{" "}
+            {t("Patrocínio e parceria são acordos comerciais diretos entre você e o JobPago, referentes a divulgação e verificação em campo. Não têm relação com os serviços anunciados na plataforma: ali o contato continua sendo",
+              "Patrocinio y alianza son acuerdos comerciales directos entre vos y JobPago, sobre difusión y verificación en el lugar. No tienen relación con los servicios publicados en la plataforma: ahí el contacto sigue siendo",
+              "Sponsorship and partnership are direct commercial agreements between you and JobPago, covering promotion and on-site verification. They're unrelated to the services listed on the platform: there, contact is still")}{" "}
+            <strong className="text-white">{t("direto no WhatsApp entre quem contrata e quem presta o serviço", "directo por WhatsApp entre quien contrata y quien presta el servicio", "direct on WhatsApp between whoever hires and whoever provides the service")}</strong>,{" "}
+            {t("sem comissão sobre o trabalho. Ver os", "sin comisión sobre el trabajo. Ver los", "with no commission on the work. See the")}{" "}
             <Link href="/termos" className="text-amber-400 hover:underline font-medium">
               {t("Termos de Uso", "Términos de Uso", "Terms of Use")}
             </Link>

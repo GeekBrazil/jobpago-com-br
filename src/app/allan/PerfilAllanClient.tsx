@@ -17,9 +17,9 @@ function abrirWhats(msg: string) {
 const CENAS_KEYNOTE = [
   {
     tempo: 0,
-    tag: "01 · RÉPLICA 3D + PIX DIRETO",
+    tag: "01 · RÉPLICA 3D + RESERVA DIRETA",
     titulo: "Casa Rosa 3D",
-    sub: "Seu cliente gira o chalé em 3D, ouve o mar e reserva no seu Pix sem comissão",
+    sub: "Seu cliente gira o chalé em 3D, ouve o mar e reserva direto sem comissão",
     href: "/casarosa?ref=allan",
   },
   {
@@ -47,7 +47,7 @@ const CENAS_KEYNOTE = [
     tempo: 14.0,
     tag: "05 · PLATAFORMA & MAPA GPS",
     titulo: "JobPago.com.br",
-    sub: "Conexão entre viajantes e negócios locais com mapa ao vivo e pagamento direto",
+    sub: "Conexão entre viajantes e negócios locais com mapa ao vivo e contato direto no WhatsApp",
     href: "/",
   },
 ];
@@ -152,7 +152,7 @@ export default function PerfilAllanClient() {
           </span>
           <span>BASTIDORES TÉCNICOS: <strong>Next.js + Three.js WebGL + Blender</strong></span>
           <span>SERVIDOR PRÓPRIO: <strong>Docker + VPS Dedicada</strong></span>
-          <span>RECEBIMENTO: <strong>PIX Direto (0% comissão)</strong></span>
+          <span>CONTATO: <strong>WhatsApp direto</strong></span>
         </div>
       )}
 
@@ -195,9 +195,9 @@ export default function PerfilAllanClient() {
 
             <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
               {t(
-                "Você não precisa entender de programação para ter um sistema de alto nível trabalhando pela sua empresa. Eu entrego tudo pronto, testado e rodando no seu próprio endereço: desde sites onde seu cliente gira sua pousada ou produto em 3D e paga direto no seu Pix (sem pagar comissão para plataformas), até assistentes que respondem áudios no WhatsApp e atendem ligações 24h por dia, somados a filmagens aéreas com Drone 4K e Tours Virtuais 360°.",
-                "No necesitás saber de programación para tener un sistema de primer nivel trabajando para tu empresa. Entrego todo listo y funcionando: desde sitios donde tu cliente gira tu posada o producto en 3D y paga directo por Pix, hasta asistentes que responden audios por WhatsApp las 24h, filmación con Dron 4K y Tours Virtuales 360°.",
-                "You don't need to know tech jargon to have a world-class system working for your business. I deliver everything ready and running on your own domain: from 3D interactive websites with direct Pix booking (zero platform commissions) to 24/7 WhatsApp & phone AI receptionists, plus 4K Drone filming and 360° Virtual Tours."
+                "Você não precisa entender de programação para ter um sistema de alto nível trabalhando pela sua empresa. Eu entrego tudo pronto, testado e rodando no seu próprio endereço: desde sites onde seu cliente gira sua pousada ou produto em 3D e reserva direto com você (sem pagar comissão para plataformas), até assistentes que respondem áudios no WhatsApp e atendem ligações 24h por dia, somados a filmagens aéreas com Drone 4K e Tours Virtuais 360°.",
+                "No necesitás saber de programación para tener un sistema de primer nivel trabajando para tu empresa. Entrego todo listo y funcionando: desde sitios donde tu cliente gira tu posada o producto en 3D y reserva directo con vos, hasta asistentes que responden audios por WhatsApp las 24h, filmación con Dron 4K y Tours Virtuales 360°.",
+                "You don't need to know tech jargon to have a world-class system working for your business. I deliver everything ready and running on your own domain: from 3D interactive websites with direct booking (zero platform commissions) to 24/7 WhatsApp & phone AI receptionists, plus 4K Drone filming and 360° Virtual Tours."
               )}
             </p>
 
@@ -243,8 +243,8 @@ export default function PerfilAllanClient() {
                   <strong className="text-white">100% Online ou Na Rota</strong>
                 </p>
                 <p className="flex items-center justify-between">
-                  <span className="text-slate-400">Pagamento:</span>
-                  <strong className="text-amber-300">Pix Direto · 0% Comissão</strong>
+                  <span className="text-slate-400">Comissão:</span>
+                  <strong className="text-amber-300">0% sobre o trabalho</strong>
                 </p>
                 <p className="flex items-center justify-between">
                   <span className="text-slate-400">Rota Presencial:</span>
@@ -432,7 +432,7 @@ export default function PerfilAllanClient() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* ENTREGA PRONTA 1: MAQUETE 3D + RESERVA PIX DIRETO */}
+            {/* ENTREGA PRONTA 1: MAQUETE 3D + RESERVA DIRETA */}
             <div className="glass-panel rounded-3xl p-6 sm:p-7 border border-pink-500/30 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
@@ -442,15 +442,15 @@ export default function PerfilAllanClient() {
                   <span className="text-xs font-mono text-emerald-300 font-bold">Zero comissão de terceiros</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-black text-white">
-                  1. Site com Réplica 3D do Seu Espaço + Reserva Direta no Seu Pix
+                  1. Site com Réplica 3D do Seu Espaço + Reserva Direta no Seu Site
                 </h3>
                 <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  <strong>O que você recebe pronto:</strong> Eu recrio o seu chalé, pousada, barco ou produto em <strong>3D idêntico às suas fotos reais</strong>. Quando o cliente abre o seu site no celular, a câmera passeia pelo seu espaço conforme ele rola a tela, ele escuta o som ambiente (como o barulho do mar), assiste aos vídeos reais lado a lado e já clica para <strong>reservar e pagar direto no seu Pix</strong> — sem você perder 15% a 20% de comissão para sites de reserva.
+                  <strong>O que você recebe pronto:</strong> Eu recrio o seu chalé, pousada, barco ou produto em <strong>3D idêntico às suas fotos reais</strong>. Quando o cliente abre o seu site no celular, a câmera passeia pelo seu espaço conforme ele rola a tela, ele escuta o som ambiente (como o barulho do mar), assiste aos vídeos reais lado a lado e já clica para <strong>reservar direto com você</strong> — sem você perder 15% a 20% de comissão para sites de reserva.
                 </p>
                 <ul className="mt-4 space-y-1.5 text-xs text-slate-200">
                   <li>✓ Réplica 3D fiel da sua arquitetura que abre leve em qualquer celular</li>
                   <li>✓ Vídeos verticais lado a lado, galeria de fotos reais e som ambiente</li>
-                  <li>✓ Botões estilo jogo / aplicativo que levam o cliente direto para o seu WhatsApp e Pix</li>
+                  <li>✓ Botões estilo jogo / aplicativo que levam o cliente direto para o seu WhatsApp</li>
                 </ul>
 
                 {/* TELEMETRIA AO VIVO DA CASA ROSA (CONECTADA À API /casarosa/api/admin/config) */}
@@ -477,7 +477,7 @@ export default function PerfilAllanClient() {
                     </div>
                     <div>
                       <span className="text-slate-400 block">Comissão</span>
-                      <strong className="text-emerald-300">0% (Pix Direto)</strong>
+                      <strong className="text-emerald-300">0%</strong>
                     </div>
                   </div>
                 </div>
@@ -584,7 +584,7 @@ export default function PerfilAllanClient() {
                   4. Catálogos Vivos, Motores 3D &amp; Plataformas Comerciais
                 </h3>
                 <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  <strong>O que você recebe pronto:</strong> Uma plataforma comercial rápida e moderna com catálogo organizado, busca instantânea e cenários 3D sob medida no navegador. Seus clientes encontram peças, produtos ou serviços em segundos e fecham o pedido direto no seu WhatsApp ou Pix — sem intermediários nem mensalidades abusivas de marketplaces.
+                  <strong>O que você recebe pronto:</strong> Uma plataforma comercial rápida e moderna com catálogo organizado, busca instantânea e cenários 3D sob medida no navegador. Seus clientes encontram peças, produtos ou serviços em segundos e fecham o pedido direto no seu WhatsApp — sem mensalidades abusivas de marketplaces.
                 </p>
                 <ul className="mt-4 space-y-1.5 text-xs text-slate-200">
                   <li>✓ Fachada interativa e cenários 3D fiéis à sua loja real</li>
@@ -622,7 +622,7 @@ export default function PerfilAllanClient() {
                 Atendimento 24h no WhatsApp, Recepção no 1º Toque & Automação Operacional
               </h2>
               <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-3xl">
-                Esqueça aqueles robôs irritantes de "digite 1, digite 2". Eu deixo pronto um assistente inteligente treinado com os preços e regras da sua empresa que escuta áudios longos, responde clientes de madrugada, agenda horários e prepara o fechamento no seu Pix.
+                Esqueça aqueles robôs irritantes de "digite 1, digite 2". Eu deixo pronto um assistente inteligente treinado com os preços e regras da sua empresa que escuta áudios longos, responde clientes de madrugada, agenda horários e prepara o fechamento do pedido na conversa.
               </p>
             </div>
             <button
@@ -652,7 +652,7 @@ export default function PerfilAllanClient() {
                   Central Autônoma de Atendimento & Reservas no WhatsApp
                 </h3>
                 <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Treinado com as tarifas, fotos, regras e catálogo real do seu negócio. Escuta áudios de clientes em segundos, responde em português, espanhol ou inglês, calcula o valor exato da estadia ou serviço e encaminha o resumo pronto para você receber no Pix.
+                  Treinado com as tarifas, fotos, regras e catálogo real do seu negócio. Escuta áudios de clientes em segundos, responde em português, espanhol ou inglês, calcula o valor exato da estadia ou serviço e encaminha o resumo pronto para você fechar o pedido.
                 </p>
                 <ul className="mt-4 space-y-1.5 text-xs text-slate-300">
                   <li>✓ Ouve e entende mensagens de voz dos clientes</li>
@@ -725,7 +725,7 @@ export default function PerfilAllanClient() {
                 <ul className="mt-4 space-y-1.5 text-xs text-slate-300">
                   <li>✓ Encontra empresas do setor que você atende por cidade</li>
                   <li>✓ Envia relatórios, cobranças e avisos sem você precisar lembrar</li>
-                  <li>✓ Painel simples para acompanhar cada venda do início ao Pix</li>
+                  <li>✓ Painel simples para acompanhar cada venda do início ao fechamento</li>
                 </ul>
               </div>
               <button
@@ -787,7 +787,7 @@ export default function PerfilAllanClient() {
 
               <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-bold text-amber-300">
-                  💰 Pix direto ou permuta de estadias na rota
+                  💰 Permuta de estadias na rota aceita
                 </span>
                 <button
                   type="button"
@@ -901,13 +901,13 @@ export default function PerfilAllanClient() {
               externo: false,
             },
             {
-              tag: "RÉPLICA 3D + RESERVA DIRETA PIX",
+              tag: "RÉPLICA 3D + RESERVA DIRETA",
               titulo: "Casa Rosa · Refúgio Pé na Areia 3D",
               url: "jobpago.com.br/casarosa",
               href: "/casarosa?ref=allan",
               imagem: "/vitrine/casarosa-real.webp",
               cor: "border-pink-500/40",
-              desc: `Tour interativo do chalé na Prainha (Aquiraz/CE) com vídeos reais, som ambiente e reserva direta no Pix sem comissão de plataformas (Pacote FDS R$ ${statusCasaRosa.valorFimDeSemana.toLocaleString("pt-BR")} · até 20 hóspedes).`,
+              desc: `Tour interativo do chalé na Prainha (Aquiraz/CE) com vídeos reais, som ambiente e reserva direta sem comissão de plataformas (Pacote FDS R$ ${statusCasaRosa.valorFimDeSemana.toLocaleString("pt-BR")} · até 20 hóspedes).`,
               cta: "Abrir Site Casa Rosa →",
               externo: false,
               temBastidores: true,
@@ -941,7 +941,7 @@ export default function PerfilAllanClient() {
               href: "/",
               imagem: "/vitrine/jobpago-real.webp",
               cor: "border-amber-500/40",
-              desc: "Conecta viajantes, profissionais remotos e negócios locais com mapa GPS da rota, relatórios por cidade e pagamento direto no Pix.",
+              desc: "Conecta viajantes, profissionais remotos e negócios locais com mapa GPS da rota, relatórios por cidade e contato direto no WhatsApp.",
               cta: "Explorar Plataforma →",
               externo: false,
             },
@@ -1112,12 +1112,12 @@ export default function PerfilAllanClient() {
       </section>
 
       {/* ====================================================================
-          CTA FINAL DE CONTRATAÇÃO DIRETA NO PIX
+          CTA FINAL DE CONTRATAÇÃO DIRETA
           ==================================================================== */}
       <section className="mt-16 glass-panel rounded-3xl p-6 sm:p-10 border border-amber-500/40 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-2xl">
         <div className="max-w-2xl">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-amber-400">
-            CONTRATAÇÃO DIRETA · SEM INTERMEDIÁRIOS · PIX OU PERMUTA NA ROTA
+            CONTRATAÇÃO DIRETA NO WHATSAPP · PERMUTA NA ROTA ACEITA
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-white mt-2">
             Quer um site 3D, um painel automático, atendimento 24h no WhatsApp ou captação em Drone 4K e 360°?
@@ -1183,10 +1183,10 @@ export default function PerfilAllanClient() {
 
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="rounded-2xl bg-white/[0.04] border border-pink-500/30 p-4">
-                <span className="text-[13px] font-mono font-bold text-pink-300 uppercase">Módulo 01 · Reservas Pix</span>
+                <span className="text-[13px] font-mono font-bold text-pink-300 uppercase">Módulo 01 · Reservas</span>
                 <h4 className="text-sm font-black text-white mt-1">Controle de Sinais 50% &amp; Comprovantes</h4>
                 <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                  Gera protocolo único, calcula o sinal de 50% no Pix do proprietário, recebe o comprovante anexado e etiqueta reservas vindas por <code className="text-cyan-300">?ref=allan</code>.
+                  Gera protocolo único, calcula o sinal de 50%, recebe o comprovante anexado e etiqueta reservas vindas por <code className="text-cyan-300">?ref=allan</code>.
                 </p>
               </div>
 

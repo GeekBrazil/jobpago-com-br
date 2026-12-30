@@ -60,7 +60,7 @@ export default function RefugioConteudo() {
                 🏡 {L(idioma, "Hospedagem Oficial Verificada · Prainha (Aquiraz/CE)", "Hospedaje Oficial Verificado · Prainha (Aquiraz/CE)", "Verified Partner Lodging · Prainha (Aquiraz/CE)")}
               </span>
               <span className="px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-[13px] font-mono font-bold uppercase">
-                ⚡ Case 3D + Pix Direto
+                ⚡ Case 3D + Reserva Direta
               </span>
             </div>
             <h3 className="text-lg sm:text-xl font-black text-white">
@@ -69,9 +69,9 @@ export default function RefugioConteudo() {
             <p className="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed">
               {L(
                 idioma,
-                "Veja na prática como uma hospedagem parceira da rota recebe reservas diretas no Pix (0% comissão) com réplica 3D interativa, som do mar da Prainha e painel Micro-SaaS próprio desenvolvido por Allan Cândido.",
-                "Mirá en la práctica cómo un hospedaje socio de la ruta recibe reservas directas por Pix (0% comisión) con réplica 3D interactiva y panel propio desarrollado por Allan Cândido.",
-                "See in practice how a route partner lodging takes direct Pix bookings (0% commission) with an interactive 3D replica and custom Micro-SaaS built by Allan Cândido."
+                "Veja na prática como uma hospedagem parceira da rota recebe reservas diretas (0% comissão) com réplica 3D interativa, som do mar da Prainha e painel Micro-SaaS próprio desenvolvido por Allan Cândido.",
+                "Mirá en la práctica cómo un hospedaje socio de la ruta recibe reservas directas (0% comisión) con réplica 3D interactiva y panel propio desarrollado por Allan Cândido.",
+                "See in practice how a route partner lodging takes direct bookings (0% commission) with an interactive 3D replica and custom Micro-SaaS built by Allan Cândido."
               )}
             </p>
           </div>

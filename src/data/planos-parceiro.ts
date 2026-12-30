@@ -1,13 +1,13 @@
 /**
  * Níveis de parceria da Expedição JobPago (Fortaleza → Paraty, pelo litoral).
  *
- * Conteúdo informativo: não há checkout aqui, e é de propósito. Cada acordo é
+ * Conteúdo informativo: cada acordo é
  * fechado por conversa, porque o que define o nível é o que o estabelecimento
  * tem para oferecer em campo, não um botão.
  *
  * Regra que não pode ser quebrada: patrocínio é acordo comercial de divulgação
  * entre o estabelecimento e o JobPago. Não tem relação com os serviços
- * anunciados na plataforma, onde o PIX segue combinado direto entre as partes.
+ * anunciados na plataforma, onde o contato segue direto no WhatsApp.
  */
 export interface PlanoParceiro {
   id: string;

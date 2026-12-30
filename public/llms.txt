@@ -1,6 +1,6 @@
 # JobPago — Renda na viagem e dados oficiais por cidade
 
-> Plataforma brasileira que conecta viajantes, nômades digitais e prestadores de serviço a estabelecimentos locais ao longo da rota costeira (Fortaleza → Paraty e todo o Brasil), com pagamento via Pix direto e zero comissão.
+> Plataforma brasileira que conecta viajantes, nômades digitais e prestadores de serviço a estabelecimentos locais ao longo da rota costeira (Fortaleza → Paraty e todo o Brasil), com contato direto no WhatsApp e zero comissão.
 
 ## Principais Recursos e Mapas Públicos
 - [Mapa GPS da Rota](https://www.jobpago.com.br/#mapa-gps): Serviços presenciais e remotos, pontos de apoio nômade (água, energia, internet, pernoite) e fotos geolocalizadas.

@@ -65,9 +65,9 @@ export default function FormDisponibilidade() {
       <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight leading-[1.05]">{L(idioma, "Cadastre o seu serviço", "Registrá tu servicio", "Register your service")}</h1>
       <p className="mt-4 text-lg text-slate-300">
         {L(idioma,
-          "Sem vitrine: seu contato não fica exposto. Você diz o que sabe fazer e de onde trabalha; quando um negócio publicar uma tarefa que combina, a gente te chama no WhatsApp. O pagamento é combinado direto entre vocês, por Pix, sem comissão.",
-          "Sin vidriera: tu contacto no queda expuesto. Decís qué sabés hacer y desde dónde trabajás; cuando un negocio publique una tarea que encaje, te escribimos por WhatsApp. El pago se acuerda directo entre ustedes, por Pix, sin comisión.",
-          "No public listing: your contact isn't exposed. You say what you can do and where you work from; when a business posts a matching task, we message you on WhatsApp. Payment is agreed directly between you, via Pix, with no commission.")}
+          "Sem vitrine: seu contato não fica exposto. Você diz o que sabe fazer e de onde trabalha; quando um negócio publicar uma tarefa que combina, a gente te chama no WhatsApp. O contato é direto no WhatsApp, sem comissão sobre o seu trabalho.",
+          "Sin vidriera: tu contacto no queda expuesto. Decís qué sabés hacer y desde dónde trabajás; cuando un negocio publique una tarea que encaje, te escribimos por WhatsApp. El contacto es directo por WhatsApp, sin comisión sobre tu trabajo.",
+          "No public listing: your contact isn't exposed. You say what you can do and where you work from; when a business posts a matching task, we message you on WhatsApp. Contact is direct on WhatsApp, with no commission on your work.")}
       </p>
     </>
   );

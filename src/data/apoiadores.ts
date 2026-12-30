@@ -5,7 +5,7 @@
  * espalhada em outro lugar.
  *
  * Contribuição em si continua fechada no WhatsApp, igual aos planos de
- * parceiro — não tem checkout de propósito. O que muda por faixa é a
+ * parceiro. O que muda por faixa é a
  * recompensa: insígnia e/ou menção em /noticias-estrada.
  */
 export interface FaixaContribuicao {

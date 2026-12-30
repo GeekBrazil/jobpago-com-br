@@ -482,10 +482,10 @@ export default function PainelViajante() {
               <div className="mt-4 p-5 rounded-2xl bg-white/[0.03] border border-dashed border-white/15 text-center">
                 <p className="text-sm text-slate-300">
                   {idioma === "es"
-                    ? "Todavía no registraste qué sabés hacer. Contanos tus habilidades para recibir avisos de negocios y contrataciones directas por Pix."
+                    ? "Todavía no registraste qué sabés hacer. Contanos tus habilidades para recibir avisos de negocios y contrataciones."
                     : idioma === "en"
-                    ? "You haven't listed what you do yet. Tell us your skills to receive direct contract opportunities via Pix."
-                    : "Você ainda não cadastrou o que sabe fazer. Avise suas habilidades (vídeos, fotos, design, TI, frete) para receber propostas com Pix direto!"}
+                    ? "You haven't listed what you do yet. Tell us your skills to receive contract opportunities."
+                    : "Você ainda não cadastrou o que sabe fazer. Avise suas habilidades (vídeos, fotos, design, TI, frete) para receber propostas de trabalho!"}
                 </p>
                 <Link
                   href="/disponibilidade"

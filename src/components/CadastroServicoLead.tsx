@@ -193,7 +193,7 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
             {L(idioma, "Nós enviamos os serviços para o contratante.", "Nosotros enviamos los servicios a quien contrata.", "We send the services to whoever is hiring.")}
           </h1>
           <p className="mt-4 text-sm text-slate-300 leading-relaxed font-normal">
-            {L(idioma, "Sem muros de retenção, sem comissões sobre o seu trabalho. Faça o seu cadastro e nós conectamos você a oportunidades reais de contratação com pagamento direto por PIX.", "Sin muros ni comisiones sobre tu trabajo. Registrate y te conectamos con oportunidades reales, con pago directo por PIX.", "No walls, no commission on your work. Sign up and we connect you to real opportunities, paid directly via PIX.")}
+            {L(idioma, "Sem muros de retenção, sem comissões sobre o seu trabalho. Faça o seu cadastro e nós conectamos você a oportunidades reais de contratação, com contato direto no WhatsApp.", "Sin muros ni comisiones sobre tu trabajo. Registrate y te conectamos con oportunidades reales, con contacto directo por WhatsApp.", "No walls, no commission on your work. Sign up and we connect you to real opportunities, with direct WhatsApp contact.")}
           </p>
         </div>
 
@@ -223,9 +223,9 @@ export default function CadastroServicoLead({ onSuccess, tipoInicial = "prestado
             <span className="text-[13px] font-mono font-bold text-amber-400 uppercase tracking-widest block">
               {L(idioma, "Fase 03", "Fase 03", "Step 03")}
             </span>
-            <h2 className="text-sm font-black text-white mt-0.5">{L(idioma, "PIX instantâneo", "PIX instantáneo", "Instant PIX")}</h2>
+            <h2 className="text-sm font-black text-white mt-0.5">{L(idioma, "Combinado sem comissão", "Acuerdo sin comisión", "Agreed, no commission")}</h2>
             <p className="text-xs text-slate-400 mt-1">
-              {L(idioma, "Negociação de valor e entrega combinada sem taxas de intermediação.", "Precio y entrega acordados sin comisiones de intermediación.", "Price and delivery agreed with no middleman fees.")}
+              {L(idioma, "Negociação de valor e entrega combinada no WhatsApp, sem comissão sobre o seu trabalho.", "Precio y entrega acordados por WhatsApp, sin comisión sobre tu trabajo.", "Price and delivery agreed on WhatsApp, no commission on your work.")}
             </p>
           </div>
         </div>

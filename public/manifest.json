@@ -1,7 +1,7 @@
 {
   "name": "JobPago — Renda na Viagem & Serviços Locais",
   "short_name": "JobPago",
-  "description": "Renda na viagem para nômades e serviços locais com Pix direto e sem comissão.",
+  "description": "Renda na viagem para nômades e serviços locais com contato direto no WhatsApp e sem comissão.",
   "start_url": "/?utm_source=pwa",
   "scope": "/",
   "display": "standalone",

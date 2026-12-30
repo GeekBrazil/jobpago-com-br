@@ -25,7 +25,7 @@ export default function LeadMagnetModal() {
   const [cfg, setCfg] = useState<IscaCfg>({
     ativo: true,
     badge: "Relatório & Guia Gratuito",
-    titulo: "Antes de sair: receba o Guia de Renda na Viagem (Pix sem comissão)",
+    titulo: "Antes de sair: receba o Guia de Renda na Viagem",
     subtitulo:
       "Acesse o relatório da Expedição Fortaleza → Paraty e veja como viajantes e comércios locais fecham serviços direto pelo WhatsApp.",
     botao_texto: "Receber Guia Gratuito",

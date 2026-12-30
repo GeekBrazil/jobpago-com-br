@@ -147,9 +147,9 @@ export default async function ExpedicaoPage() {
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 mt-1">
                 {t(
-                  "Hospedagem parceira na largada da rota costeira com réplica 3D interativa, som do mar da Prainha e reserva direta no Pix (0% comissão) construída por Allan Cândido.",
-                  "Hospedaje socio en la largada de la ruta costera con réplica 3D interactiva y reserva directa por Pix construida por Allan Cândido.",
-                  "Partner lodging at the start of the coastal route with an interactive 3D replica and direct Pix booking built by Allan Cândido."
+                  "Hospedagem parceira na largada da rota costeira com réplica 3D interativa, som do mar da Prainha e reserva direta (0% comissão) construída por Allan Cândido.",
+                  "Hospedaje socio en la largada de la ruta costera con réplica 3D interactiva y reserva directa construida por Allan Cândido.",
+                  "Partner lodging at the start of the coastal route with an interactive 3D replica and direct booking built by Allan Cândido."
                 )}
               </p>
             </div>

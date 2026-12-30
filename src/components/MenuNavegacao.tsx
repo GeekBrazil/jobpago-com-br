@@ -82,7 +82,7 @@ export default function MenuNavegacao() {
           href: "/disponibilidade",
           icone: "🛠️",
           nome: L(idioma, "Oferecer Meu Serviço", "Ofrecer Mi Servicio", "Offer My Service"),
-          desc: L(idioma, "Avise onde você está e o que sabe fazer (Pix direto)", "Avisá dónde estás y qué sabés hacer", "List where you are and what you do (direct Pix)"),
+          desc: L(idioma, "Avise onde você está e o que sabe fazer", "Avisá dónde estás y qué sabés hacer", "List where you are and what you do"),
         },
         {
           href: "/viajante/indicar",

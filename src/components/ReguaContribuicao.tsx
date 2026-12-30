@@ -33,9 +33,9 @@ export default function ReguaContribuicao() {
   return (
     <div className="glass-panel border border-white/10 rounded-3xl p-6 sm:p-10">
       <p className="text-sm text-slate-400 max-w-2xl">
-        {t("Arraste pra escolher quanto quer contribuir com a Expedição. Cada faixa desbloqueia uma insígnia — combinado no WhatsApp, sem checkout.",
-          "Deslizá para elegir cuánto querés aportar a la Expedición. Cada franja desbloquea una insignia; se acuerda por WhatsApp, sin checkout.",
-          "Slide to choose how much you'd like to contribute to the Expedition. Each tier unlocks a badge — arranged on WhatsApp, no checkout.")}
+        {t("Arraste pra escolher quanto quer contribuir com a Expedição. Cada faixa desbloqueia uma insígnia — combinado no WhatsApp.",
+          "Deslizá para elegir cuánto querés aportar a la Expedición. Cada franja desbloquea una insignia; se acuerda por WhatsApp.",
+          "Slide to choose how much you'd like to contribute to the Expedition. Each tier unlocks a badge — arranged on WhatsApp.")}
       </p>
 
       <div className="mt-10 px-2">

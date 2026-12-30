@@ -39,14 +39,14 @@ const NEGOCIOS: NegocioTipo[] = [
       en: "Paying 18% to 25% in booking platform commissions and slow WhatsApp replies at night.",
     },
     solucaoIA: {
-      pt: "Atendimento 24h no WhatsApp envia fotos dos quartos disponíveis, calcula a diária e gera a chave Pix na hora.",
-      es: "Atención 24/7 en WhatsApp envía fotos de habitaciones, cotiza y cobra por Pix al instante.",
-      en: "24/7 WhatsApp booking sends room photos, calculates nightly rates, and collects instant Pix.",
+      pt: "Atendimento 24h no WhatsApp envia fotos dos quartos disponíveis, calcula a diária e organiza a reserva na conversa.",
+      es: "Atención 24/7 en WhatsApp envía fotos de habitaciones, cotiza y organiza la reserva en la conversación.",
+      en: "24/7 WhatsApp booking sends room photos, calculates nightly rates, and organises the booking in the chat.",
     },
     fluxo: [
       { etapa: "1. Contato", desc: { pt: "Cliente consulta datas no WhatsApp", es: "Huésped consulta fechas", en: "Guest asks for dates" } },
       { etapa: "2. Quartos", desc: { pt: "Checa vagas e envia fotos reais", es: "Verifica camas y envía fotos", en: "Checks inventory & photos" } },
-      { etapa: "3. Reserva", desc: { pt: "Gera Pix Copia e Cola direto", es: "Genera código Pix directo", en: "Generates direct Pix payment" } },
+      { etapa: "3. Reserva", desc: { pt: "Reserva organizada na conversa", es: "Reserva organizada en la conversación", en: "Booking organised in the chat" } },
       { etapa: "4. Check-in", desc: { pt: "Envia localização e guia da cidade", es: "Envía ubicación y guía local", en: "Sends location & local guide" } },
     ],
     economia: "Reservas diretas no WhatsApp sem comissão de plataforma",
@@ -78,7 +78,7 @@ const NEGOCIOS: NegocioTipo[] = [
       { etapa: "1. Áudio", desc: { pt: "Cliente manda áudio explicando o defeito", es: "Cliente envía audio del fallo", en: "Client sends audio of issue" } },
       { etapa: "2. Cálculo", desc: { pt: "Orça visita + quilometragem da rota", es: "Estima visita y kilometraje", en: "Estimates visit + km distance" } },
       { etapa: "3. Agenda", desc: { pt: "Reserva o horário no calendário", es: "Reserva hora en el calendario", en: "Locks time slot on schedule" } },
-      { etapa: "4. Recibo", desc: { pt: "Envia recibo Pix e termo de garantia", es: "Envía recibo Pix y garantía", en: "Sends Pix receipt & warranty" } },
+      { etapa: "4. Recibo", desc: { pt: "Envia recibo e termo de garantia", es: "Envía recibo y garantía", en: "Sends receipt & warranty" } },
     ],
     economia: "Agenda preenchida enquanto você executa o serviço",
   },
@@ -101,14 +101,14 @@ const NEGOCIOS: NegocioTipo[] = [
       en: "Up to 27% delivery app fees and message bottlenecks at lunch and dinner.",
     },
     solucaoIA: {
-      pt: "Cardápio direto no WhatsApp com cálculo de entrega por endereço e pagamento via Pix sem intermediário.",
-      es: "Menú directo en WhatsApp, cálculo de envío por dirección y cobro por Pix.",
-      en: "Direct WhatsApp menu with delivery calculation by address and Pix checkout.",
+      pt: "Cardápio direto no WhatsApp com cálculo de entrega por endereço e pedido organizado na conversa.",
+      es: "Menú directo en WhatsApp, cálculo de envío por dirección y pedido organizado en la conversación.",
+      en: "Direct WhatsApp menu with delivery calculation by address and the order organised in the chat.",
     },
     fluxo: [
       { etapa: "1. Cardápio", desc: { pt: "Mostra pratos do dia e adicionais", es: "Muestra platos del día y extras", en: "Shows daily dishes & add-ons" } },
       { etapa: "2. Entrega", desc: { pt: "Calcula taxa de entrega pelo endereço", es: "Calcula envío por dirección", en: "Calculates delivery by address" } },
-      { etapa: "3. Pix", desc: { pt: "Recebe direto na conta do restaurante", es: "Cobro directo sin comisión", en: "Direct Pix with 0% commission" } },
+      { etapa: "3. Pedido", desc: { pt: "Pedido confirmado na conversa", es: "Pedido confirmado en la conversación", en: "Order confirmed in the chat" } },
       { etapa: "4. Cozinha", desc: { pt: "Gera o pedido pronto para preparo", es: "Envía pedido listo a cocina", en: "Sends order ready for kitchen" } },
     ],
     economia: "Venda direta no WhatsApp sem taxa sobre o pedido",
@@ -132,17 +132,17 @@ const NEGOCIOS: NegocioTipo[] = [
       en: "No-shows leaving chairs empty during peak hours.",
     },
     solucaoIA: {
-      pt: "Agendamento com sinal via Pix, lembrete automático 2 horas antes e remarcação rápida pelo WhatsApp.",
-      es: "Reserva con seña por Pix, recordatorio 2h antes y reprogramación rápida.",
-      en: "Booking with Pix deposit, 2-hour reminder, and easy rescheduling.",
+      pt: "Agendamento com confirmação, lembrete automático 2 horas antes e remarcação rápida pelo WhatsApp.",
+      es: "Reserva con confirmación, recordatorio 2h antes y reprogramación rápida.",
+      en: "Booking with confirmation, 2-hour reminder, and easy rescheduling.",
     },
     fluxo: [
       { etapa: "1. Horário", desc: { pt: "Cliente escolhe profissional e horário", es: "Elige profesional y turno libre", en: "Client picks staff and time slot" } },
-      { etapa: "2. Sinal", desc: { pt: "Cobra sinal via Pix para confirmar vaga", es: "Cobra seña para confirmar turno", en: "Collects deposit to hold slot" } },
+      { etapa: "2. Sinal", desc: { pt: "Confirma o horário na conversa", es: "Confirma el turno en la conversación", en: "Confirms the slot in the chat" } },
       { etapa: "3. Lembrete", desc: { pt: "Aviso no WhatsApp 2h antes do atendimento", es: "Aviso 2h antes por WhatsApp", en: "WhatsApp alert 2 hours prior" } },
       { etapa: "4. Retorno", desc: { pt: "Convite para agendar o próximo retorno", es: "Aviso para agendar próximo turno", en: "Follow-up for next appointment" } },
     ],
-    economia: "Cadeiras ocupadas com horário confirmado por sinal",
+    economia: "Cadeiras ocupadas com horário confirmado na conversa",
   },
   {
     id: "fretes",
@@ -170,7 +170,7 @@ const NEGOCIOS: NegocioTipo[] = [
     fluxo: [
       { etapa: "1. Rota", desc: { pt: "Motorista informa cidade de saída e destino", es: "Conductor marca origen y destino", en: "Driver posts origin & destination" } },
       { etapa: "2. Chamado", desc: { pt: "Conecta pedidos de frete na mesma direção", es: "Conecta cargas en el camino", en: "Matches pickups along route" } },
-      { etapa: "3. Sinal", desc: { pt: "Pix combinado direto entre as partes", es: "Pix acordado entre las partes", en: "Direct Pix agreed between parties" } },
+      { etapa: "3. Combinado", desc: { pt: "Valor e prazo combinados no WhatsApp", es: "Valor y plazo acordados por WhatsApp", en: "Price and deadline agreed on WhatsApp" } },
       { etapa: "4. Entrega", desc: { pt: "Saldo quitado na entrega da carga", es: "Saldo al entregar la carga", en: "Balance paid upon delivery" } },
     ],
     economia: "Aproveitamento da viagem de volta com frete combinado",
@@ -201,7 +201,7 @@ const NEGOCIOS: NegocioTipo[] = [
     fluxo: [
       { etapa: "1. Vitrine", desc: { pt: "Página rápida encontrada na busca da cidade", es: "Página encontrada en búsquedas locales", en: "Fast page found in local search" } },
       { etapa: "2. Catálogo", desc: { pt: "Fotos e preços com botão para o WhatsApp", es: "Fotos y precios directos al chat", en: "Photos & prices with direct chat" } },
-      { etapa: "3. Pix", desc: { pt: "Pagamento no balcão ou na entrega", es: "Cobro en tienda o a domicilio", en: "In-store or delivery Pix payment" } },
+      { etapa: "3. Pedido", desc: { pt: "Pedido fechado no WhatsApp", es: "Pedido cerrado por WhatsApp", en: "Order closed on WhatsApp" } },
       { etapa: "4. Avaliação", desc: { pt: "Link direto para o cliente avaliar no Google", es: "Enlace para evaluar en Google", en: "Direct link for Google review" } },
     ],
     economia: "Presença nas buscas locais da cidade e da rota",
@@ -224,14 +224,14 @@ export default function EcossistemaIANegocios({ idioma }: Props) {
         </div>
 
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-          {L(idioma, "Atendimento 24h, Reservas e Pix Direto no WhatsApp", "Atención 24h, Reservas y Pix Directo en WhatsApp", "24/7 Support, Bookings & Direct Pix on WhatsApp")}
+          {L(idioma, "Atendimento 24h e Reservas no WhatsApp", "Atención 24h y Reservas en WhatsApp", "24/7 Support & Bookings on WhatsApp")}
         </h2>
         <p className="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
           {L(
             idioma,
-            "Página própria e atendimento automático no WhatsApp para responder clientes a qualquer hora, organizar reservas e receber por Pix sem comissão de aplicativo.",
-            "Página propia y atención automática en WhatsApp para responder a cualquier hora, organizar reservas y cobrar por Pix sin comisión.",
-            "Your own page and automated WhatsApp booking to answer customers anytime, manage reservations, and get paid via Pix with zero commission."
+            "Página própria e atendimento automático no WhatsApp para responder clientes a qualquer hora, organizar reservas sem comissão de aplicativo.",
+            "Página propia y atención automática en WhatsApp para responder a cualquier hora, organizar reservas sin comisión de aplicación.",
+            "Your own page and automated WhatsApp booking to answer customers anytime, manage reservations with zero app commission."
           )}
         </p>
       </div>
@@ -311,7 +311,7 @@ export default function EcossistemaIANegocios({ idioma }: Props) {
                 {L(idioma, "PASSO A PASSO DO ATENDIMENTO", "PASO A PASO DE LA ATENCIÓN", "STEP-BY-STEP WORKFLOW")}
               </span>
               <span className="text-xs font-mono text-emerald-400 font-bold">
-                {L(idioma, "Funciona 24h · Pix Direto", "Funciona 24h · Pix Directo", "24/7 · Direct Pix")}
+                {L(idioma, "Funciona 24h no WhatsApp", "Funciona 24h en WhatsApp", "24/7 on WhatsApp")}
               </span>
             </div>
 

@@ -149,7 +149,7 @@ A single minimalist geometric vector road sign pictogram of a crossed artist pai
 ---
 
 ### 09. PIX / Pagamento Imediato (Raio de Alta Tensão)
-**Uso**: Transações diretas, pagamentos rápidos sem intermediários e liquidação instantânea.
+**Uso**: Contato direto, negociação rápida no WhatsApp e fechamento na conversa.
 
 #### 🇧🇷 Prompt em Português (ChatGPT / DALL-E)
 ```text

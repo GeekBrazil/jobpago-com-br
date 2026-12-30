@@ -2,7 +2,7 @@
 
 # jobpago.com.br — Contexto para o Agente
 
-> **Plataforma de Microtarefas e Vagas Rápidas com Pagamento via PIX.**
+> **Plataforma de Microtarefas e Vagas Rápidas com contato direto no WhatsApp.**
 
 ## Deploy — build SEMPRE no PC do Allan (site no VPS — regra de 2026-09-25)
 
@@ -34,7 +34,7 @@ esta regra e compila na Vercel normalmente.
 
 ## Posicionamento de Produção
 
-- **Público-Alvo**: Renda Online + Vida Nômade (estrada / motorhome / van life). Marketplace passivo e pagamentos diretos via PIX sem taxas.
+- **Público-Alvo**: Renda Online + Vida Nômade (estrada / motorhome / van life). Conexão direta no WhatsApp, sem comissão sobre o trabalho.
 - **7 Categorias** — fonte única em `src/data/categorias.ts` (`CATEGORIAS`), não documentar de cabeça: esse arquivo é a verdade, isso aqui é só um resumo pra orientação rápida.
   1. 🚐 **Nômade & Infra**: Motorhomes, 220V & Camping.
   2. 🚛 **Estrada & Cargas**: Chapa, socorro mecânico, frete de retorno e guincho.
