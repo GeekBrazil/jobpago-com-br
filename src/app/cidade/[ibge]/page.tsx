@@ -159,7 +159,7 @@ export default async function RelatorioCidadePage({ params }: Props) {
                 </span>
               </div>
               <h2 className="text-lg sm:text-xl font-black text-white">
-                Casa Rosa · Chalé &amp; Refúgio Pé na Areia 3D (Até 18 pessoas)
+                Casa Rosa · Chalé &amp; Refúgio Pé na Areia 3D (Até 20 pessoas)
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 mt-1">
                 Explore o chalé em 3D com som do mar da Prainha, piscina privativa, sinuca, pebolim e reserva direta sem comissão. Sistema 3D e Micro-SaaS desenvolvidos por Allan Cândido.
